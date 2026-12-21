@@ -9,7 +9,7 @@ Open **preview.html** for a portable, offline, single-file reader preview (gener
 ## Preview locally using Quarto
 
 1. Install [Quarto](https://quarto.org/docs/get-started/) for your OS.
-2. Unzip the project, open a terminal in the project directory (the folder containing _quarto.yml).
+2. Unzip the project and open a terminal in the project directory (the folder containing _quarto.yml).
 3. Run:
 
    ```bash
