@@ -71,10 +71,6 @@ python scripts/verify_book.py
 
 **Important:** The original generator overwrites chapter prose and charts. The revised QMD files are the authoritative manuscript; do not run the original generator unless intentionally rebuilding the initial edition. The annotation script and text are preserved for provenance. Quarto rendering does not run these scripts.
 
-## Validation and release status
-
-This is an educational draft. Structural links, representative calculations and reader preview were structurally checked during preparation. Quarto itself was not installed in the authoring environment, so the Quarto build and remote deployment were not executed there; run `quarto preview` and inspect the GitHub Actions log. The reader preview uses an independent HTML renderer; browser layout and interactions should be checked on the target device. Excel instructions use CSV inputs rather than pre-completed .xlsx solution files; students build the calculations. Ribbon wording can vary by Excel version/platform, and formulas should be independently tested by the author in the intended edition. Review sources, attribution, author details, accessibility, exercise wording and licensing before release.
-
 ## Suggested Citation
 
 If you use this book or its accompanying educational materials,
