@@ -4,7 +4,7 @@
 *A practical Excel-first book for marketing, tourism and service management students*
 
 **Author:** Valério Rodrigues de Souza Neto  
-**Draft teaching edition · revised format · December 2026**
+**December 2026**
 
 ## Scope and objectives
 
@@ -54,4 +54,4 @@ For Excel's Mac version, menu wording and ribbon options may differ. Where a fea
 
 Every practice file is synthetic. Figures illustrate the stated assumptions and are not empirical findings about real brands, territories, consumers or firms. Use ethical data collection, obtain permission where required, preserve confidentiality, maintain analysis logs and avoid overinterpreting observed patterns.
 
-Draft note: the content and example datasets were developed with generative AI assistance and are intended for author review before public release. Verify formulas and exercise wording in your own Excel edition and make revisions as needed. The repository does not presently assign a public reuse licence; choose one before publication if appropriate.
+Note: The content and example datasets were developed with generative AI assistance (ChatGPT Model 6.2 Sol High), based on the author's instructions and revision.
