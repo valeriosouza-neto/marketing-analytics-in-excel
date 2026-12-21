@@ -1,3 +1,15 @@
+---
+google-scholar: true
+citation:
+  type: book
+  title: "Marketing Analytics: From Numbers to Decisions"
+  author: "Valério Souza-Neto"
+  issued: "2026-12-21"
+  url: "https://valeriosouza-neto.github.io/marketing-analytics-in-excel/"
+  publisher: "Self-published"
+  language: en
+---
+
 # Welcome {.unnumbered}
 
 **Marketing Analytics: From Numbers to Decisions**  
