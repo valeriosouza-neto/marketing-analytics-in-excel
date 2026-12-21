@@ -69,8 +69,26 @@ python -m pip install -r requirements.txt
 python scripts/verify_book.py
 ```
 
-**Important:** the original generator overwrites chapter prose and charts. The revised QMD files are the authoritative manuscript; do not run the original generator unless intentionally rebuilding the initial edition. The annotation script and text are preserved for provenance. Quarto rendering does not run these scripts.
+**Important:** The original generator overwrites chapter prose and charts. The revised QMD files are the authoritative manuscript; do not run the original generator unless intentionally rebuilding the initial edition. The annotation script and text are preserved for provenance. Quarto rendering does not run these scripts.
 
 ## Validation and release status
 
 This is an educational draft. Structural links, representative calculations and reader preview were structurally checked during preparation. Quarto itself was not installed in the authoring environment, so the Quarto build and remote deployment were not executed there; run `quarto preview` and inspect the GitHub Actions log. The reader preview uses an independent HTML renderer; browser layout and interactions should be checked on the target device. Excel instructions use CSV inputs rather than pre-completed .xlsx solution files; students build the calculations. Ribbon wording can vary by Excel version/platform, and formulas should be independently tested by the author in the intended edition. Review sources, attribution, author details, accessibility, exercise wording and licensing before release.
+
+## Suggested Citation
+
+If you use this book or its accompanying educational materials,
+please cite:
+
+Souza-Neto, V. R. (2026). *Marketing Analytics: From Numbers
+to Decisions*.
+https://valeriosouza-neto.github.io/marketing-analytics-in-excel/
+
+## Licence
+
+Except where otherwise noted, this book and its accompanying
+educational materials are licensed under a
+[Creative Commons Attribution 4.0 International Licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+Users are encouraged to share, adapt and reuse these materials
+with appropriate attribution to the original source.
