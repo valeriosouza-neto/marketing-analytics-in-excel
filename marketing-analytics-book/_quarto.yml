@@ -9,6 +9,7 @@ book:
   subtitle: A practical Excel-first guide to calculation, interpretation and critical
     reasoning
   author: Valério Souza-Neto
+  site-url: "https://valeriosouza-neto.github.io/marketing-analytics-in-excel/"
   sidebar:
     style: docked
     search: true
