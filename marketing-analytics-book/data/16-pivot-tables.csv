@@ -1,0 +1,9 @@
+﻿Visit,Ad,Segment,Minutes,Pages,Purchase,Value
+1,A,New,3,2,No,0
+2,A,New,9,5,Yes,120
+3,A,Returning,8,6,Yes,100
+4,A,Returning,2,1,No,0
+5,B,New,6,4,Yes,80
+6,B,Returning,5,3,No,0
+7,B,Returning,10,7,Yes,160
+8,B,New,4,2,No,0

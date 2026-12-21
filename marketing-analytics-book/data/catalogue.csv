@@ -1,0 +1,36 @@
+﻿Chapter,File,Title,Curriculum_connection,Rows
+1,01-data-quality.qmd,"Data organisation, cleaning and validation",Paper-inspired: Exercise 1,6
+2,02-formulas.qmd,"Excel formulas, references and standardisation",Paper-inspired: Exercise 1,3
+3,03-descriptive-statistics.qmd,Descriptive statistics and comparable measures,Paper-inspired: Exercise 2 (video exposure and conditional averages); expanded descriptive statistics,6
+4,04-sales-performance.qmd,Sales performance and salesperson productivity,Paper-inspired: Exercise 3,4
+5,05-profit.qmd,"Revenue, cost, profit and return on revenue",Paper-inspired: Exercise 4,6
+6,06-market-share.qmd,Market share and relative market share,Paper-inspired: Exercise 5,4
+7,07-growth.qmd,Growth rates and percentage-point changes,Paper-inspired: Exercise 5,5
+8,08-portfolio-matrix.qmd,Portfolio analysis: the BCG growth-share matrix,Paper-inspired: Exercise 5,4
+9,09-brand-positioning.qmd,Brand positioning and bubble charts,Paper-inspired: Exercise 6,5
+10,10-clv.qmd,Customer lifetime value (CLV),Paper-inspired: Exercise 7; simplified and finite-horizon models,12
+11,11-sensitivity.qmd,"What-if, sensitivity and scenario analysis",Paper-inspired: Exercises 7–11,5
+12,12-bass-diffusion.qmd,The Bass diffusion model,Paper-inspired: Exercise 8; Bass (1969),4
+13,13-revenue-management.qmd,Revenue and yield management,"Paper-inspired: Exercise 9; airline capacity, demand, refunds and overbooking",7
+14,14-grp.qmd,"Reach, frequency and advertising schedules",Paper-inspired: Exercise 10,6
+15,15-roi.qmd,Direct marketing return on investment,Paper-inspired: Exercise 11,1
+16,16-pivot-tables.qmd,PivotTables and segmented marketing analytics,Paper-inspired: Exercise 12,8
+17,17-ad-effectiveness.qmd,Comparing advertising effectiveness,Paper-inspired: Exercise 12; expanded campaign rate metrics,2
+18,18-retail-traffic.qmd,"Retail traffic, conversion and basket analysis",Paper-inspired: Exercise 13,8
+19,19-secondary-time-series.qmd,"Secondary data, time series and geographic comparison",Paper-inspired: Exercise 14,9
+20,20-consumer-profile.qmd,Behavioural profiling: streaming viewing dashboard,Paper-inspired: final project; 500 synthetic observations,500
+21,21-cac.qmd,Customer acquisition cost (CAC),Extension: acquisition efficiency,3
+22,22-retention-churn.qmd,Customer retention and churn rates,Extension: customer relationship dynamics,3
+23,23-break-even.qmd,Break-even and contribution analysis,Extension: minimum required sales volume,1
+24,24-elasticity.qmd,Price elasticity of demand,Extension: consumer price sensitivity; related to Exercise 9,2
+25,25-cagr.qmd,Compound annual growth rate (CAGR),Extension: multi-period growth,5
+26,26-penetration.qmd,Market penetration and adoption,Extension: adoption within a potential market,3
+27,27-csat-nps.qmd,Customer satisfaction and Net Promoter Score,Extension: customer experience metrics,10
+28,28-rfm.qmd,RFM customer segmentation,"Extension: recency, frequency and monetary value",9
+29,29-cohort-analysis.qmd,Cohort analysis and retention heatmaps,Extension: compare behavioural change across acquisition groups; related to Exercise 7,5
+30,30-dashboard.qmd,Marketing dashboards and metric systems,Extension: integrated decision support,3
+31,31-correlation.qmd,Correlation analysis,Extension: interpreting associations,10
+32,32-ab-testing.qmd,A/B testing and differences in proportions,Extension: randomised experiments,2
+33,33-regression.qmd,Simple linear regression,"Extension: relationships, coefficients and predictions",8
+34,34-significance.qmd,Statistical significance versus practical significance,Extension: evidence interpretation,4
+35,35-misleading-charts.qmd,Misleading data visualisation and analytical communication,Extension: critical visual literacy,2

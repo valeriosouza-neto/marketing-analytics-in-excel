@@ -1,0 +1,9 @@
+﻿Day_type,Hour,Visitors,Transactions,Items,Revenue
+Weekday,9,100,10,20,300
+Weekday,12,250,25,50,750
+Weekday,15,120,30,90,900
+Weekday,18,150,15,30,450
+Saturday,9,130,26,52,780
+Saturday,12,300,60,150,1800
+Saturday,15,240,72,216,2160
+Saturday,18,180,45,135,1350

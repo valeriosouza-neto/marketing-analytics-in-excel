@@ -1,0 +1,5 @@
+﻿Scenario,Market_potential,Innovation_p,Imitation_q,Initial_adopters
+Base,10000,0.03,0.38,0
+Slow_seed,10000,0.005,0.5,0
+Fast_innovation,10000,0.08,0.15,0
+Preseeded,10000,0.03,0.38,1000

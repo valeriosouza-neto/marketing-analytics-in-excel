@@ -1,0 +1,5 @@
+﻿Study,Estimate_pp,Lower95_pp,Upper95_pp
+"Large sample, small effect",0.3,0.1,0.5
+Imprecise promising effect,3.0,-0.5,6.5
+Relevant positive effect,3.5,2.4,4.6
+Uncertain small estimate,0.5,-0.8,1.8
