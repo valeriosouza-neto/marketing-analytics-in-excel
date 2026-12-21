@@ -1,0 +1,35 @@
+# Instructor guide, capstone and video production
+
+## Independent integrative capstone
+
+A hypothetical tourism experience operator wants to understand customer acquisition, retention, experience and profitability. Choose at least two datasets in the book or create a documented synthetic dataset with at least 150 observations. Do not combine incompatible datasets as if they represented a single firm. Design a coherent new dataset only when variables and joins have a consistent unit, customer ID and period.
+
+**Deliverables**
+
+1. A raw sheet and documented cleaning decisions.
+2. A calculated sheet with linked inputs, intermediate calculations and at least six metrics from three parts of the book.
+3. A dashboard with at least four labelled graphics (one comparison, one trend, one relationship or interval chart, one segment/cohort view).
+4. Two what-if scenarios with labelled assumptions, including a threshold or sensitivity check.
+5. An interpretation of no more than 750 words explaining units, practical significance, limitations and additional evidence needed.
+6. A reproducibility note: files, formula definitions, date of analysis, Excel version, and steps to reproduce.
+
+**Optional extension:** propose a randomised A/B test with a primary outcome, randomisation unit, prespecified sample size and stopping rule, smallest important effect, handling of missing outcomes and reporting plan. Do not use synthetic results as evidence for a real product decision.
+
+## Video companion structure
+
+Each chapter is designed to become one short video, though complex chapters (CLV, Bass, revenue management, A/B testing and regression) may benefit from two or more parts.
+
+| Time | Visual | Narration |
+|---:|---|---|
+| 0:00–0:20 | Decision question | “What are we trying to learn?” |
+| 0:20–0:55 | Definition and formula | Specify variables, denominator and unit |
+| 0:55–2:30 | Screen recording in Excel | Enter formula, fill, inspect result, recreate chart |
+| 2:30–3:30 | Figure and summary | Interpret numerical result and comparison |
+| 3:30–4:15 | Common error | Show a wrong interpretation and correct it |
+| 4:15–4:45 | Challenge and summary | Pause for independent work; direct students to chapter |
+
+Start your video from the Excel-ready CSV; do not reveal the answer until students have a chance to solve it. The figures directory includes high-resolution PNGs for slides and SVGs for scalable editing in compatible design software.
+
+## Teaching approach
+
+A scaffolded curriculum is not merely a list of exercises. Demonstrate a concept, engage in guided practice, check understanding, then progressively fade support. Use feedback on misconceptions and meaningful applications. Solutions are in collapsible sections to support independent retrieval and self-assessment. For assessment, supply fresh data and vary assumptions.

@@ -1,0 +1,57 @@
+# Welcome {.unnumbered}
+
+**Marketing Analytics: From Numbers to Decisions**  
+*A practical Excel-first book for marketing, tourism and service management students*
+
+**Author:** Valério Rodrigues de Souza Neto  
+**Draft teaching edition · revised format · December 2026**
+
+## Scope and objectives
+
+Marketing decisions increasingly depend on quantitative evidence. Yet knowing which button to press in Excel is not the same as understanding what a number means. A marketing analyst must know **the measure, its purpose, its calculation, the conclusions supported by evidence and the remaining uncertainty**.
+
+This book develops that competence progressively, combining practical spreadsheet skills, marketing concepts, worked examples and critical interpretations. It is suitable for undergraduate marketing and business analytics, introductory tourism and hospitality management, and postgraduate refreshers. No programming is required.
+
+## Relationship to previous scholarship
+
+The first twenty chapters are an **instructional adaptation and expansion** inspired by Weathers and Swain (2024), *A scaffolded learning approach to increasing student comfort with Microsoft Excel*, and its 59-page online supplementary appendix. Their course introduces spreadsheet skills through fourteen exercises and a consumer viewing project. This book does not reproduce their assignments or original course datasets. It builds new synthetic examples, explanatory material, figures, calculations and interpretation activities.
+
+Chapters 21–35 broaden that approach to acquisition metrics, relationship dynamics, pricing, segmentation, dashboards and introductory statistical inference. Correlation, A/B testing, regression and practical significance are **extensions**, not claims about topics taught in the authors' original Excel exercises.
+
+The source paper is available via its [DOI](https://doi.org/10.1057/s41270-024-00306-1); Appendix A maps the material to the source. The original appendix's order and subjects informed the curriculum, but instructional and quantitative conventions sometimes differ intentionally (e.g., time-zone handling, percentage formatting, weighted geographic rates and discounting in CLV).
+
+## How to learn with this book
+
+1. **Read the problem.** Identify the unit of observation, decision and relevant variables.
+2. **Learn the concept.** Define the metric, denominator, units, period, assumptions and what it is not.
+3. **Build in Excel.** Download the CSV linked in each chapter. Save it as an Excel workbook and construct the calculations using the guided instructions.
+4. **Check against the worked answer.** Recalculate independently; trace each intermediate result rather than copying an answer.
+5. **Recreate the figure.** Choose the correct chart type, label axes, verify scales and compare your chart with the teaching figure.
+6. **Explain and critique.** Use the interpretation and limitations sections to write your own evidence-based statement.
+7. **Practise independently.** Try the questions before revealing the suggested answers.
+
+Begin with the [introductory overview](introduction.qmd), then Chapters 1 and 2 if you are new to Excel. If you have prior experience, work through the rest in sequence or choose a particular topic. As support decreases, increasingly rely on earlier formulas, chart skills and verification strategies. For teaching, use an instructor demonstration, a guided practice session and an independently completed exercise.
+
+## What you need
+
+- A spreadsheet application; examples use Microsoft Excel with English function names. Most calculations work in older Excel editions; newer functions such as XLOOKUP and MAXIFS may need alternatives.
+- A web browser to read the book and download practice files. No account, paid marketing software or external datasets are necessary.
+- A willingness to question the meaning and validity of calculations.
+
+For Excel's Mac version, menu wording and ribbon options may differ. Where a feature cannot be used, reproduce the calculation with a standard formula or PivotTable and explain the difference. If regional settings use decimal commas or semicolon argument separators, adapt formulas accordingly. Save as .xlsx before creating formulas, PivotTables or charts.
+
+## Curriculum
+
+- **Part I — Spreadsheet and descriptive foundations:** data quality, formulas, descriptive metrics, sales productivity.
+- **Part II — Market and brand performance:** revenue, market share, growth, portfolio analysis, positioning.
+- **Part III — Customer economics and decision modelling:** lifetime value, what-if analysis, diffusion, revenue management.
+- **Part IV — Advertising and campaign analytics:** GRPs, ROI, PivotTables and effectiveness.
+- **Part V — Applied analytics:** retail, secondary data and behavioural profiling.
+- **Part VI — Extended marketing metrics:** CAC, churn, break-even, elasticity, CAGR, penetration, CSAT/NPS, RFM, cohorts and dashboards.
+- **Part VII — Statistical reasoning and critical communication:** correlation, A/B testing, regression, interpretation and misleading visualisation.
+
+## Responsible use of data
+
+Every practice file is synthetic. Figures illustrate the stated assumptions and are not empirical findings about real brands, territories, consumers or firms. Use ethical data collection, obtain permission where required, preserve confidentiality, maintain analysis logs and avoid overinterpreting observed patterns.
+
+Draft note: the content and example datasets were developed with generative AI assistance and are intended for author review before public release. Verify formulas and exercise wording in your own Excel edition and make revisions as needed. The repository does not presently assign a public reuse licence; choose one before publication if appropriate.

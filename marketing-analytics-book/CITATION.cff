@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Draft instructional materials; please cite the author-approved release and acknowledge the original source paper."
+title: "Marketing Analytics: From Numbers to Decisions"
+type: book
+authors:
+  - family-names: "Souza Neto"
+    given-names: "Valério Rodrigues de"
+version: "0.1-draft"
+date-released: 2026-12-21

@@ -1,0 +1,100 @@
+# What-if, sensitivity and scenario analysis
+
+**Analytical question:** What happens to a model when uncertain inputs change?
+
+**Curriculum source:** Paper-inspired: Exercises 7–11. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish inputs, calculations and outputs.
+- Perform one-way and two-way sensitivity analysis.
+- Identify thresholds and communicate scenarios without treating them as predictions.
+
+## Conceptual foundations
+
+Managers rarely know exact lifetime value, future demand or campaign response. A sensitivity analysis deliberately changes inputs to inspect output consequences, holding others constant. A scenario is a coherent combination of inputs (for example, high costs and low demand). A break-even threshold asks what input value makes a chosen outcome zero.
+
+## Measurement and calculation
+
+Using simplified CLV: CLV = monthly contribution / monthly churn − CAC. Holding contribution and CAC constant illustrates one-way sensitivity. A grid of contributions × churn illustrates two-way sensitivity. If CLV = 0 then churn = contribution / CAC (if CAC > 0), but any threshold outside the feasible domain is not meaningful.
+
+$$
+\operatorname{CLV}=\frac{c}{h}-CAC
+$$
+
+## Excel application
+
+[Download the practice dataset](data/11-sensitivity.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Churn | Contribution | CAC |
+| --- | --- | --- |
+| 0.02 | 25 | 100 |
+| 0.04 | 25 | 100 |
+| 0.06 | 25 | 100 |
+| 0.08 | 25 | 100 |
+| 0.1 | 25 | 100 |
+
+### Procedure in Excel
+
+1. D1 CLV; D2 `=IF(A2>0,B2/A2-C2,"")`; fill through D6. Format A as percentage and D as currency. Insert a line chart of churn against CLV.
+
+   The simplified CLV model uses contribution divided by monthly churn less acquisition cost. At churn .02, the estimate is 25/.02−100 = 1,150. The denominator guard prevents division by zero. Copy D2 through D6 and format rates. Use Insert → Scatter with straight lines (numeric churn on x) or line chart if evenly spaced and labelled.
+
+2. For a two-way grid, enter candidate contributions 20, 25, 30 across G1:I1 and churn fractions .02,.05,.10 in F2:F4.
+
+   The grid's column headings are possible monthly contribution values; its row headings are churn probabilities. Enter .02, .05 and .10 as numeric fractions and apply Percentage. Each interior cell needs to use a heading from its own row and column.
+
+3. In G2 enter `=IF($F2>0,G$1/$F2-$C$2,"")`; fill across and down. Apply a colour scale. Use row and column locks correctly.
+
+   In G2, G$1 fixes the contribution-header row but not the column; $F2 fixes the churn-header column but not the row; $C$2 fixes CAC throughout the grid. Click G2, type the formula and fill right to I2, then down to I4. The result at $20 and 5% churn is $300. Select G2:I4, Home → Conditional Formatting → Color Scales. Keep a labelled numeric table visible.
+
+4. Create a separate scenario input cell and model output if using Data > What-If Analysis > Goal Seek. Set CLV output to 0 by changing contribution or a feasible churn input; verify analytically.
+
+   Create a separate input churn cell, e.g. L2=.05, and L3 with `=IF(L2>0,$B$2/L2-$C$2,"")`. In desktop Excel choose Data → What-If Analysis → Goal Seek; Set cell L3, To value 0, By changing cell L2. The solution .25 satisfies 25/.25−100=0. Goal Seek changes one input at a time and can produce infeasible values; validate the result and restore the input.
+
+### Check your work
+
+At churn 2%, net CLV $1,150; 4% $525; 6% $316.67; 8% $212.50; 10% $150. At 5% churn and $20 contribution, CLV is $300. A $100 CAC with $25 contribution breaks even at 25% churn under the simple model.
+
+## Results and interpretation
+
+![Estimated net CLV under different churn assumptions.](figures/11.png){fig-alt="Estimated net CLV under different churn assumptions." width="95%"}
+
+The steepest changes occur near low churn, because value is inversely related to churn. A two-way grid shows whether some combinations reverse the decision. The chart is a deterministic model, not empirical evidence about retention interventions.
+
+
+![Two-way sensitivity of CLV to churn and monthly contribution.](figures/45.png){fig-alt="Two-way sensitivity of CLV to churn and monthly contribution." width="95%"}
+
+This heatmap mirrors the Excel grid. Both assumptions are hypothetical; the colour scale does not show probability.
+
+## Assumptions and limitations
+
+- Extreme input combinations may be impossible or implausible.
+- Changing a price can alter demand, churn and service costs simultaneously.
+- Do not present scenarios as probabilities unless probabilities are separately justified.
+- Goal Seek can produce infeasible outputs; validate the result.
+
+
+
+## Exercises
+
+1. Find CLV at $30 contribution and 6% churn.
+2. If CAC is $150 and churn is 5%, what monthly contribution breaks even?
+3. Explain how sensitivity differs from forecast validation.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. $400. 2. $7.50. 3. Sensitivity maps consequences of assumptions; validation compares predictions with independent observations.
+
+</details>
+
+## Chapter summary
+
+- Build models from editable inputs.
+- Compare one-way and multi-way cases with consistent definitions.
+- Distinguish conditional outputs from observed facts.

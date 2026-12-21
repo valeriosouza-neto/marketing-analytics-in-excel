@@ -1,0 +1,98 @@
+# PivotTables and segmented marketing analytics
+
+**Analytical question:** How can we summarise many customer-level records without writing hundreds of formulas?
+
+**Curriculum source:** Paper-inspired: Exercise 12. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Create a PivotTable with rows, columns, values and filters.
+- Choose sums, counts and averages deliberately.
+- Distinguish purchase share from conversion rate and average basket size.
+
+## Conceptual foundations
+
+A PivotTable dynamically summarises a rectangular dataset. Rows and columns define grouping dimensions; Values define the aggregation; Filters select a subset. A change from sum to mean changes the analytical question. When a purchase indicator equals 1 for purchase and 0 for no purchase, its average is the conversion rate if the unit is one eligible visit.
+
+## Measurement and calculation
+
+Total purchases = sum of 0/1 purchase indicator. Conversion rate = average indicator (when complete), or sum / count of eligible visits. Purchase share = group purchases / all purchases in the chosen total. Average order value (buyers only) excludes non-buyers; revenue per visit includes them as zero.
+
+## Excel application
+
+[Download the practice dataset](data/16-pivot-tables.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Visit | Ad | Segment | Minutes | Pages | Purchase | Value |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | A | New | 3 | 2 | No | 0 |
+| 2 | A | New | 9 | 5 | Yes | 120 |
+| 3 | A | Returning | 8 | 6 | Yes | 100 |
+| 4 | A | Returning | 2 | 1 | No | 0 |
+| 5 | B | New | 6 | 4 | Yes | 80 |
+| 6 | B | Returning | 5 | 3 | No | 0 |
+| 7 | B | Returning | 10 | 7 | Yes | 160 |
+| 8 | B | New | 4 | 2 | No | 0 |
+
+### Procedure in Excel
+
+1. H1 Purchase_flag; H2 `=IF(F2="Yes",1,IF(F2="No",0,""))`; fill down.
+
+   The flag maps Yes to 1 and No to 0, with other responses missing. Sum counts purchases; average divides purchases by valid visit flags, producing conversion. In H2 enter the IF formula, copy to H9, and inspect that invalid responses do not become No.
+
+2. Select A1:H9, Insert > PivotTable, New Worksheet. Drag Minutes to Values and change Value Field Settings to Average.
+
+   Select A1:H9, Insert → PivotTable → From Table/Range (wording may vary); confirm New Worksheet. In PivotTable Fields drag Minutes into Values. Click its menu or right-click a value → Value Field Settings → Average. SUM would describe total time, not average visit length.
+
+3. Move Ad to Rows; Segment to Columns. Add Pages and Value as Average. Add Purchase_flag as Sum and separately Average; rename to Purchases and Conversion rate, format rate as percent.
+
+   Drag Ad to Rows and Segment to Columns; drag Pages and Value into Values, set each to Average. Drag Purchase_flag twice into Values; set first to Sum (purchase count) and second to Average (purchase rate). In Value Field Settings → Number Format choose Percentage. A two-visit cell with flags 1 and 0 has sum 1 and mean .5.
+
+4. Add Purchase to Filters. Choose Yes to inspect buyers (average purchase value); remove filter for conversion calculation. To see purchase share, add Purchase_flag as Sum again and use Show Values As > % of Column Total.
+
+   Drag Purchase to Filters, select Yes, and examine the average value for buyers. This excludes nonbuyers, so clear the filter before calculating conversion. To show purchase share, drag another Purchase_flag into Values as Sum then Show Values As → % of Column Total. This denominator is purchases across ads in that column, not all visits.
+
+5. Refresh the PivotTable after modifying its source; use an Excel table to include new appended rows.
+
+   After edits right-click the PivotTable and choose Refresh (or PivotTable Analyze → Refresh). If the source is an Excel Table, newly appended records are usually included after refreshing; otherwise use Change Data Source and inspect the full range.
+
+### Check your work
+
+A: 2/4 purchases = 50% conversion, revenue $220, average value per visit $55. B: 2/4 = 50%, revenue $240, $60 per visit. Each contributes 50% of overall purchases. Returning customers for A have one purchase from two visits, so 50% conversion.
+
+## Results and interpretation
+
+![Both advertisements convert 50%, while mean buyer order value differs.](figures/16.png){fig-alt="Both advertisements convert 50%, while mean buyer order value differs." width="95%"}
+
+The chart separates conversion rate (identical across ads) from average order value among purchasers ($110 vs $120). If you filter to purchasers only, the average of Purchase_flag becomes 100%; it no longer describes overall conversion.
+
+## Assumptions and limitations
+
+- Do not treat % of column total as conversion rate.
+- A filter changes the population and denominator.
+- Refresh after data edits; blank purchase indicators may distort counts.
+- Observed segment differences are not evidence that an ad caused purchase.
+
+
+
+## Exercises
+
+1. Find mean minutes for Advertisement A.
+2. Find revenue per visit for B and average among buyers.
+3. What happens to conversion if you filter to Yes?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. (3+9+8+2)/4 = 5.5 minutes. 2. $60 per visit; $120 among 2 buyers. 3. It becomes 100% within the selected buyer-only subset, so it is not a meaningful measure of overall conversion.
+
+</details>
+
+## Chapter summary
+
+- Choose the right grouping and aggregation.
+- Retain correct denominators and understand filters.
+- Distinguish revenue share, conversion and order value.

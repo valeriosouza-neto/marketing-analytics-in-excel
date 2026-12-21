@@ -1,0 +1,97 @@
+# Descriptive statistics and comparable measures
+
+**Analytical question:** How should we compare videos of different ages and lengths?
+
+**Curriculum source:** Paper-inspired: Exercise 2 (video exposure and conditional averages); expanded descriptive statistics. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Calculate mean, median, range and sample standard deviation.
+- Normalise viewership by exposure duration and length.
+- Use AVERAGEIFS to summarise subgroups without treating association as causation.
+- Identify skew and explain why weighted and unweighted averages differ.
+
+## Conceptual foundations
+
+A new video with 2,000 views in two days may be more popular per day than an older video with 5,000 views in 20 days. Descriptive statistics turn a set of observations into summaries of centre, spread and distribution. A mean is useful but sensitive to extreme values; a median is the middle observation and is more resistant to skew. A mode is useful for repeated categories or values (it is undefined if no values repeat).
+
+## Measurement and calculation
+
+Views per day = views / days online. Views per minute = views / video length (not minutes watched). Mean = sum / count. Sample variance is the sum of squared deviations from the sample mean divided by n − 1; standard deviation is its square root and has the original units. Use `STDEV.S` for sample data and `STDEV.P` for a complete population. Quartiles split ordered data into four parts; IQR = Q3 − Q1.
+
+$$
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i,\qquad s=\sqrt{\frac{\sum_i(x_i-\bar{x})^2}{n-1}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/03-descriptive-statistics.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Video | Minutes | Days_online | Views | Presenter_group |
+| --- | --- | --- | --- | --- |
+| V01 | 8 | 10 | 1200 | A |
+| V02 | 20 | 20 | 5000 | B |
+| V03 | 10 | 2 | 2000 | A |
+| V04 | 15 | 10 | 900 | B |
+| V05 | 12 | 5 | 1000 | A |
+| V06 | 10 | 10 | 400 | B |
+
+### Procedure in Excel
+
+1. Add F1 Views_per_day and G1 Views_per_minute. Enter `=IF(C2>0,D2/C2,"")` in F2 and `=IF(B2>0,D2/B2,"")` in G2; fill down.
+
+   Views per day divides total views D2 by days online C2; views per minute divides the same numerator by video duration B2. Neither rate is a percentage. IF checks for a positive denominator before division. Enter the two formulas in F2 and G2, select F2:G7 and Home → Fill → Down.
+
+2. In I1:J1 write Statistic and Value. In J2 calculate `=AVERAGE(F2:F7)`; J3 `=MEDIAN(F2:F7)`; J4 `=MAX(F2:F7)-MIN(F2:F7)`; J5 `=STDEV.S(F2:F7)`; J6 `=QUARTILE.INC(F2:F7,3)-QUARTILE.INC(F2:F7,1)`.
+
+   In I2:I6 type Mean, Median, Range, Sample SD and IQR. AVERAGE sums observations and divides by the number of numeric observations; MEDIAN finds the middle ordered value (average of two middle observations for even n); MAX minus MIN gives the observed span. STDEV.S measures dispersion about the mean using the sample denominator n−1; QUARTILE.INC with arguments 3 and 1 returns the third and first quartiles, so their difference is the spread of the middle half. Select a result cell, Formulas → Insert Function (fx), search the function and select F2:F7. The range for MAX and MIN must be identical. For IQR enter the two functions and subtract, or calculate Q3 and Q1 in separate cells.
+
+3. In J7 calculate group A's mean daily views: `=AVERAGEIFS(F2:F7,E2:E7,"A")`; in J8 change the criterion to "B".
+
+   AVERAGEIFS has an average range (F2:F7), a criteria range (E2:E7), and a criterion (A or B in quotes). Only rows with the chosen presenter group contribute. Select the result cell and use fx → AVERAGEIFS to populate those three arguments. The groups have three videos each; for A, (120 + 1,000 + 200)/3 = 440.
+
+4. Compare `=SUM(D2:D7)/SUM(C2:C7)` with `=AVERAGE(F2:F7)`. Insert a column chart of daily views by video.
+
+   The pooled rate weights each video by days online, because total views are divided by total exposure days. The simple mean gives each video equal weight. For the figure select A1:A7 and F1:F7 using Ctrl on Windows or Command on macOS, then Insert → Column → Clustered Column. Label daily views, not total views.
+
+### Check your work
+
+Daily views: 120, 250, 1,000, 90, 200 and 40. Mean = 283.33, median = 160, range = 960, sample SD ≈ 359.15. Group A's mean is 440; group B's is 126.67. Total views / total days = 10,500 / 57 ≈ 184.21 views per video-day; the two averages answer different questions.
+
+## Results and interpretation
+
+![Video-level daily views vary widely; V03 drives the right tail.](figures/03.png){fig-alt="Video-level daily views vary widely; V03 drives the right tail." width="95%"}
+
+V03 is a clear high observation and pulls the mean above the median. An unweighted mean treats each video equally; a weighted aggregate gives longer-observed videos more influence. Describe the distribution, then investigate topic, publication date and promotion before attributing the difference to a presenter group.
+
+## Assumptions and limitations
+
+- Views per minute of video is not engagement or watch time.
+- Small or unequal groups can produce unstable means.
+- An observed subgroup difference does not prove the subgroup characteristic caused the difference.
+- Daily view rates may decay sharply after release; dividing by age assumes a useful average.
+
+
+
+## Exercises
+
+1. Which video has the highest raw views? Which has the highest views per day?
+2. Why is the mean larger than the median?
+3. Calculate group B's views per minute mean.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. V02 has 5,000 views; V03 has 1,000 views/day. 2. V03 is far above the other daily rates. 3. (250 + 60 + 40)/3 = 116.67 views per minute.
+
+</details>
+
+## Chapter summary
+
+- Report centre and variability rather than one average.
+- Normalise by meaningful exposure when comparison demands it.
+- Subgroup summaries are descriptive and require caution.

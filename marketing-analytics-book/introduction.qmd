@@ -1,0 +1,128 @@
+# Introduction to marketing analytics {.unnumbered}
+
+Marketing analytics is the systematic use of data, measurement and analytical methods to describe markets and consumer behaviour, assess performance, evaluate interventions and inform decisions. The analyst must understand the marketing problem, the data and the assumptions underlying a calculation. Excel facilitates the calculation; it cannot replace this reasoning.
+
+This chapter surveys the methods developed throughout the book. Recognise the analytical problem before selecting a procedure.
+
+## From a marketing problem to an analysis
+
+Consider a tour operator deciding whether to increase spending on a digital campaign. Three questions arise:
+
+- **Descriptive:** What happened? How many potential customers saw the campaign, visited the website and purchased?
+- **Diagnostic:** Which channels, products or customer groups differ in performance? Are acquisition costs increasing because advertising costs rose, conversion rates fell or the customer mix changed?
+- **Predictive and evaluative:** How might demand or customer value respond to a change? Which assumptions determine break-even? Did a controlled intervention change conversion, and by how much?
+
+A dashboard describes changes; an association guides investigation; a model generates conditional predictions; an appropriately designed experiment can support causal conclusions. These are different evidential tasks.
+
+## Selecting an analytical method
+
+| Analytical purpose | Main question | Typical outputs |
+|---|---|---|
+| Data preparation | Are records complete, correctly typed and comparable? | Clean dataset, data audit |
+| Description and standardisation | What happened, and how can groups be compared fairly? | Counts, averages, rates, productivity |
+| Market and customer measurement | How does the firm perform relative to its market or competitors? | Share, penetration, CLV, CAC, retention |
+| Model-based decision support | How do results vary with assumptions or constraints? | Sensitivity, break-even, diffusion and pricing scenarios |
+| Segmentation and monitoring | Which groups or periods have different patterns? | RFM segments, cohort tables, dashboards |
+| Statistical reasoning | How strongly are variables associated, and how uncertain is an estimated effect? | Correlations, regression, confidence intervals, A/B estimates |
+| Communication | How should evidence be displayed and qualified? | Accurate charts and interpretations |
+
+## Overview of the 35 methods and topics
+
+Each linked chapter provides a definition, worked example, Excel implementation, interpretation and limitations. The first twenty topics build on the scaffolded curriculum of Weathers and Swain (2024); the subsequent fifteen extend it.
+
+### Spreadsheet and descriptive foundations
+
+| Method | Definition and application |
+|---|---|
+| [1. Data organisation, cleaning and validation](01-data-quality.qmd) | Arrange observations and variables in a consistent table. Detect missing, inconsistent or invalid records before analysis; e.g., investigate a score of 9 on a 1–7 scale. |
+| [2. Excel formulas, references and standardisation](02-formulas.qmd) | Calculate derived quantities and use relative, absolute and mixed references. Standardise by units such as store revenue per square metre instead of total revenue alone. |
+| [3. Descriptive statistics](03-descriptive-statistics.qmd) | Summarise distributions by centre (mean, median), dispersion (range, SD, IQR) and group comparisons; distinguish average individual rates from pooled rates. |
+| [4. Sales performance](04-sales-performance.qmd) | Compare revenue and productivity across territories or periods using metrics such as sales per representative and growth in productivity. |
+
+### Market and brand performance
+
+| Method | Definition and application |
+|---|---|
+| [5. Profitability](05-profit.qmd) | Revenue minus relevant expenses yields profit. Contribution measures revenue remaining after variable costs; margin divides profit by revenue. |
+| [6. Market share](06-market-share.qmd) | Focal brand sales divided by total sales in a defined market. Relative share compares the focal brand with its largest other competitor. |
+| [7. Market growth](07-growth.qmd) | Proportional change from a prior period: (current − prior)/prior. Distinguish growth from absolute change; a zero starting value makes the usual rate undefined. |
+| [8. Growth-share portfolio matrix](08-portfolio-matrix.qmd) | Classify products by market growth and relative market share. Stars, cash cows, question marks and dogs are strategic discussion categories, not automatic prescriptions. |
+| [9. Brand positioning](09-brand-positioning.qmd) | Plot brands on meaningful perceptual or performance dimensions such as awareness and perceived quality. A bubble's area can encode a third quantity, such as market share. |
+
+### Customer economics and decision modelling
+
+| Method | Definition and application |
+|---|---|
+| [10. Customer lifetime value (CLV)](10-clv.qmd) | Expected contribution over a customer's relationship, discounted where appropriate and net of acquisition cost under the chosen definition. |
+| [11. Sensitivity and what-if analysis](11-sensitivity.qmd) | Vary model assumptions systematically to compare outcomes; e.g., CLV under alternative churn and contribution values. A scenario is not a probabilistic forecast. |
+| [12. Bass diffusion model](12-bass-diffusion.qmd) | Model adoption through innovation and imitation within a potential market; compare cumulative adoption and new adoption over time. |
+| [13. Revenue management](13-revenue-management.qmd) | Evaluate pricing, available capacity, demand and booking constraints; compare profits from alternatives such as hotel prices and overbooking policies. |
+
+### Advertising and campaign analytics
+
+| Method | Definition and application |
+|---|---|
+| [14. Gross rating points (GRPs)](14-grp.qmd) | Sum audience rating points across advertising exposures. GRPs measure gross exposure rather than unique reach. |
+| [15. Marketing return on investment (ROI)](15-roi.qmd) | Divide net relevant contribution after marketing cost by marketing cost; distinguish attributed performance from incremental return. |
+| [16. PivotTables](16-pivot-tables.qmd) | Aggregate and reorganise records using sums, counts, averages and filters. Compare behaviour by advertising condition and customer segment. |
+| [17. Advertising effectiveness](17-ad-effectiveness.qmd) | Assess the campaign funnel using click-through rate, conversion rate, cost per acquisition and revenue per visit or advertising dollar. |
+
+### Applied analytics
+
+| Method | Definition and application |
+|---|---|
+| [18. Retail traffic and conversion](18-retail-traffic.qmd) | Link visitors, transactions, items and revenue by period. Distinguish footfall, conversion, basket size and transaction value. |
+| [19. Secondary data and time-series analysis](19-secondary-time-series.qmd) | Analyse externally collected measures across places and time. Use stable definitions and weighted rates when population sizes differ. |
+| [20. Consumer profiling](20-consumer-profile.qmd) | Summarise behavioural characteristics by time, duration, device and other groups; distinguish viewing sessions from distinct people. |
+
+### Extended marketing metrics
+
+| Method | Definition and application |
+|---|---|
+| [21. Customer acquisition cost (CAC)](21-cac.qmd) | Acquisition expenses divided by new customers in a matching scope and period. Compare efficiency alongside customer value and attribution. |
+| [22. Retention and churn](22-retention-churn.qmd) | Proportion of opening customers who remain or leave within a period. Distinguish survival from net growth in the customer base. |
+| [23. Break-even analysis](23-break-even.qmd) | Determine the quantity at which revenue equals cost. With constant price and variable cost, fixed cost divided by unit contribution gives the theoretical threshold. |
+| [24. Price elasticity of demand](24-elasticity.qmd) | Proportional quantity change relative to proportional price change. Midpoint elasticity compares two observations symmetrically; causal elasticity requires appropriate identification. |
+| [25. Compound annual growth rate (CAGR)](25-cagr.qmd) | Annual compounded rate linking positive beginning and ending values. It describes an equivalent annual growth rate, not the actual annual trajectory. |
+| [26. Market penetration](26-penetration.qmd) | Proportion of the eligible market buying the category or brand. Distinguish buyer penetration from sales-based market share. |
+| [27. Customer satisfaction and NPS](27-csat-nps.qmd) | Summarise satisfaction or recommendation ratings. Net Promoter Score subtracts the percentage of detractors from promoters, on a −100 to +100 point scale. |
+| [28. RFM analysis](28-rfm.qmd) | Segment customers by recency (time since purchase), frequency (purchase count) and monetary value; choose consistent observation windows and scoring thresholds. |
+| [29. Cohort analysis](29-cohort-analysis.qmd) | Compare groups sharing a start period or event at equivalent ages; retention tables show lifecycle patterns without treating unobserved periods as zero. |
+| [30. Marketing dashboards](30-dashboard.qmd) | Integrate indicators, comparisons, targets and trends into a monitoring interface connected to decisions. |
+
+### Statistical reasoning and communication
+
+| Method | Definition and application |
+|---|---|
+| [31. Correlation](31-correlation.qmd) | Quantify direction and strength of association. Pearson measures linear association; Spearman measures rank association. Neither establishes causation. |
+| [32. A/B testing](32-ab-testing.qmd) | Compare alternative interventions, ideally with random assignment, a prespecified metric and stopping rule. Estimate absolute and relative differences and uncertainty. |
+| [33. Linear regression](33-regression.qmd) | Fit a linear relationship between an outcome and explanatory variables. Interpret coefficients, fitted values, residuals and model fit in relation to the research design. |
+| [34. Statistical and practical significance](34-significance.qmd) | Distinguish evidence against a statistical null from the magnitude and decision relevance of an effect; compare intervals with a meaningful threshold. |
+| [35. Misleading data visualisation](35-misleading-charts.qmd) | Assess whether chart design accurately represents quantities and comparisons. Inspect axes, denominators, missing observations, area scaling and uncertainty. |
+
+## Measurement before calculation
+
+A metric's name does not fully specify its definition. Document the following before starting an analysis:
+
+- **Observation:** What does one row represent: customer, order, visit, brand, territory or period?
+- **Numerator and denominator:** What is counted in each? Do they refer to the same population and time?
+- **Units:** Dollars, people, units sold, rates recorded as fractions, or percentage points?
+- **Reference:** Prior period, competitor, control group, target or baseline?
+- **Assumptions:** Which inputs are observed, estimated or hypothetical?
+- **Inference:** Is the result descriptive, predictive or supported by a design capable of identifying causal effects?
+
+For example, a campaign's conversion rate changes from 8% to 11%. The absolute difference is 3 percentage points; the relative change is 37.5%. Neither tells us by itself whether the campaign caused the improvement, whether it will persist, or whether the additional conversion value exceeds its cost.
+
+## Learning sequence and conventions
+
+Start with Chapters 1–3 if you are new to Excel. Chapters 4–20 progressively introduce marketing calculations and modelling; Chapters 21–30 extend the vocabulary of metrics; Chapters 31–35 develop statistical and visual interpretation.
+
+Download the synthetic CSV for each chapter, open it in Excel, and save it as an Excel workbook (.xlsx). See [Excel operations and reference](appendix-excel.qmd) before entering the formulas. This appendix explains how to select a cell, construct a formula by clicking references, copy it and use the ribbon. In the chapter procedures, a notation such as F1 Relative_share means that F1 is a text header; unless otherwise specified, enter the associated calculation in F2 (the first data row), not in the header.
+
+## Chapter summary
+
+- Define the question before choosing a metric or method.
+- Specify the denominator, units, reference and analytical observation level.
+- Distinguish descriptive performance metrics, scenario models, predictive associations and causal evidence.
+- Use Excel to construct and check analyses, not as a substitute for methodological reasoning.
+- The remaining chapters develop thirty-five topics through worked examples, interpretation and practice.

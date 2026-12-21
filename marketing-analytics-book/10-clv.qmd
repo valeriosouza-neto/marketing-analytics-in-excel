@@ -1,0 +1,106 @@
+# Customer lifetime value (CLV)
+
+**Analytical question:** How much expected economic value does a newly acquired customer generate over time?
+
+**Curriculum source:** Paper-inspired: Exercise 7; simplified and finite-horizon models. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish revenue from customer contribution.
+- Calculate simplified CLV and build a finite-horizon cohort model.
+- Understand churn, acquisition cost, discounting and timing assumptions.
+
+## Conceptual foundations
+
+A subscription service earns revenue from memberships and purchases but incurs service costs and acquisition expenditure. CLV summarises expected future contribution, not gross lifetime revenue. It is useful for understanding retention programmes and acquisition efficiency, but it is a model, not a known future amount. Define the unit as one newly acquired customer or an explicitly named cohort.
+
+## Measurement and calculation
+
+With constant contribution c per active month, churn probability h, and first active month included, undiscounted indefinite CLV = c/h − acquisition cost (h > 0). A finite model: active customers at month t = N₀(1−h)^(t−1); monthly contribution = active customers × c. Present value discounts each month's expected contribution by (1+d)^t if received at month end. Subtract acquisition cost once, at time zero. Define c = membership fee + purchase frequency × purchase value × gross margin − frequency × service cost.
+
+$$
+\operatorname{CLV}_T=-CAC+\sum_{t=1}^{T}\frac{c(1-h)^{t-1}}{(1+d)^t}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/10-clv.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Month | Initial_customers | Membership_fee | Purchases_per_month | Order_value | Gross_margin | Service_cost_order | Monthly_churn | Acquisition_cost | Monthly_discount |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 2 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 3 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 4 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 5 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 6 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 7 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 8 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 9 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 10 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 11 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+| 12 | 100 | 30 | 2 | 80 | 0.1 | 10 | 0.05 | 100 | 0.01 |
+
+### Procedure in Excel
+
+1. Keep row 2 as the authoritative scenario inputs; values below it are replicated only to show the dataset's format. In K1 enter Active_customers; K2 `=$B$2`; K3 `=K2*(1-$H$2)`; copy K3 down to K13.
+
+   K2 fixes the opening cohort with an absolute reference to B2 (100 acquired customers); subsequent rows multiply the previous expected active count by 1 minus churn. At month 2 the expected count is 100 × .95 = 95. The previous active cell is relative (K2 becomes K3); churn remains locked at H2. Enter K3, select K3:K13, and Home → Fill → Down.
+
+2. L1 Contribution_per_active; L2 `=$C$2+$D$2*$E$2*$F$2-$D$2*$G$2`; fill down. M1 Monthly_contribution; M2 `=K2*L2`; fill down.
+
+   Membership fee plus purchases × order value × gross margin gives monthly revenue contribution after product costs; subtract purchases × service cost per order. With first-row values: 30 + 2×80×.10 − 2×10 = 26. Lock all scenario inputs so each period uses the same assumptions. Multiply each period's expected customers by this per-customer contribution. Fill L2:M13 down.
+
+3. N1 Discounted_contribution; N2 `=M2/(1+$J$2)^A2`; fill down. In N15 calculate `=SUM(N2:N13)-$B$2*$I$2`; divide by B2 in N16 for per-customer net CLV.
+
+   Discounting divides each future cash flow by (1 + monthly discount rate) raised to month number A2, where ^ denotes exponentiation. This example places contributions at month end. N15 sums all discounted monthly contributions and deducts the acquisition cost of the original 100 customers; N16 divides by those original customers. Click the formula bar to inspect locked rates and unlocked month indices. You may use Home → AutoSum for the N2:N13 part of N15, then subtract the acquisition term.
+
+4. In N17 enter `=IF(H2>0,L2/H2-I2,"")` for indefinite undiscounted CLV. Format H,F,J as percentages; display expected active counts rounded but preserve underlying precision.
+
+   The simplified indefinite model divides a constant monthly contribution by a constant monthly churn probability, then subtracts acquisition cost: 26/.05−100 = 420. It is undiscounted and assumes geometric survival. IF returns blank if churn is not positive; it is not a substitute for a finite-horizon model. Apply Percentage to assumptions and Currency to contributions and CLV.
+
+5. Plot active customers over time and monthly contribution in separate graphs. Change the churn assumption in H2 and inspect how the curves change.
+
+   Insert → Line using Month with Active_customers, then a separate line with Monthly_contribution. Change H2 (e.g. .05 to .08) and recalculate; the survival curve changes automatically. Restore the original assumption for comparison.
+
+### Check your work
+
+Contribution per active month = $26. The cohort starts with 100 customers and retains an expected 56.88 in month 12. Undiscounted infinite CLV = $420. Finite 12-month net discounted cohort contribution is $12,553.17, or $125.53 per initial customer. Do not round expected customer counts before multiplying.
+
+## Results and interpretation
+
+![Expected active customers decline over a 12-month subscription cohort.](figures/10.png){fig-alt="Expected active customers decline over a 12-month subscription cohort." width="95%"}
+
+The active cohort shrinks geometrically. The indefinite value differs from the 12-month estimate because it includes future contributions beyond the horizon and does not discount them. Changing the time convention or using end-of-period survival will alter results.
+
+## Assumptions and limitations
+
+- Assume stable monthly churn and contribution only when defensible.
+- A churn rate of zero makes the indefinite no-discount expression undefined.
+- The cohort estimate is expected value, not a literal fractional person or guaranteed money.
+- Acquisition cost and ongoing service cost must be defined consistently.
+
+
+
+## Exercises
+
+1. Compute contribution if fee rises to $35 with all other drivers fixed.
+2. Compute indefinite CLV at 10% churn and original $26 contribution.
+3. Identify why lowering churn may also increase service cost.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. $31. 2. $26 / 0.10 − $100 = $160. 3. A retention programme may require extra support, incentives or service quality investment.
+
+</details>
+
+## Chapter summary
+
+- Build transparent contribution and survival schedules.
+- State horizon, discount and timing assumptions.
+- Use sensitivity analysis rather than treating CLV as exact.

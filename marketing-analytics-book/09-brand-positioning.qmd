@@ -1,0 +1,92 @@
+# Brand positioning and bubble charts
+
+**Analytical question:** How can three metrics reveal different competitive positions?
+
+**Curriculum source:** Paper-inspired: Exercise 6. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Explain each axis and bubble size in a three-variable map.
+- Construct a bubble chart from brand data.
+- Use nested IF to create categories and link chart titles to cells.
+- Interpret observations cautiously.
+
+## Conceptual foundations
+
+Brand awareness is the share of a defined population that recognises a brand. Perceived quality is an attitude rating, which may be measured only among people aware of the brand. Market share is a behavioural market metric. A bubble chart represents two quantitative variables as position, and a third as marker area.
+
+## Measurement and calculation
+
+Awareness fraction = aware respondents / eligible respondents. Perceived quality = average survey score within a stated group. Market share = brand's market sales / total sales. Use actual shares as bubble sizes; categorical sizes (low, medium, high) are possible if clearly labelled and not mistaken for exact proportions.
+
+## Excel application
+
+[Download the practice dataset](data/09-brand-positioning.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Brand | Awareness_pct | Quality_1to7 | Market_share_pct |
+| --- | --- | --- | --- |
+| A | 80 | 6.0 | 35 |
+| B | 65 | 3.5 | 25 |
+| C | 28 | 6.5 | 12 |
+| D | 20 | 2.5 | 8 |
+| E | 52 | 4.9 | 20 |
+
+### Procedure in Excel
+
+1. E1 Share_band; E2 `=IF(D2<10,"Low",IF(D2<20,"Medium","High"))`; fill down.
+
+   The nested IF tests below 10 first, then below 20; values at 10 enter Medium and values at 20 enter High. These are analyst-defined bands, not general market categories. Click E2, enter the formula and drag the fill handle down. For the function dialog, the outer condition is D2<10; the false value contains the second IF.
+
+2. Select B:D and Insert > Scatter > Bubble. Assign X=Awareness_pct, Y=Quality_1to7, Bubble size=Market_share_pct.
+
+   Select B1:D6 and choose Insert → Scatter (X,Y) or Bubble → Bubble. In Select Data check the awareness, quality and bubble-size ranges are B2:B6, C2:C6 and D2:D6 respectively (adapt if the final row differs). The columns contain 0–100 percentage values already, not fractions; do not apply Excel Percentage format again.
+
+3. Add Brand labels. Fix awareness to 0–100 and quality to 1–7. Use an annotation explaining that bubble AREA represents share.
+
+   Add Data Labels → Value From Cells using the Brand cells, or annotate manually when unavailable. Right-click each axis → Format Axis → Bounds; set awareness 0–100 and quality 1–7. Explain in the caption that marker area, not diameter, conveys market share; visual impressions are approximate.
+
+4. Put a descriptive chart title in G2. Select the chart title and enter an equals sign followed by the cell reference (if supported) to link the title. Change G2 and check it updates.
+
+   Type a meaningful title into G2, select the chart title itself (not the text cursor), then click the formula bar and enter the sheet-qualified cell reference such as `=Sheet1!$G$2`, using the actual sheet name. Press Enter. If this feature is absent, edit the title manually.
+
+### Check your work
+
+A has 80% awareness, quality 6/7 and 35% share. C has quality 6.5/7 but only 28% awareness and 12% share. B has 65% awareness and a quality score of 3.5. E is exactly 20% and is classified High using the chosen threshold.
+
+## Results and interpretation
+
+![Brand awareness and perceived quality, with bubble area proportional to market share.](figures/09.png){fig-alt="Brand awareness and perceived quality, with bubble area proportional to market share." width="95%"}
+
+C combines stronger perceived quality with limited awareness; this is a descriptive opportunity to investigate. A has a large share and strong awareness. B's lower perceived quality warrants research. Bubble area must be proportional to share rather than radius; otherwise large values are visually exaggerated.
+
+## Assumptions and limitations
+
+- Quality measured among aware respondents may not generalise to the full population.
+- Small bubbles do not prove poor marketing.
+- Do not infer that awareness caused share; both may reflect brand size or demand.
+- Avoid arbitrary chart cutoffs that exaggerate differences.
+
+
+
+## Exercises
+
+1. Which brand has the highest quality score? The highest market share?
+2. What group would an exactly 10% share enter?
+3. What research might explain C's market position?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. C (6.5); A (35%). 2. Medium. 3. Consumer awareness/consideration research, distribution availability, prices and trial barriers.
+
+</details>
+
+## Chapter summary
+
+- Use positions for two measures and area for a third.
+- Communicate the data dimensions and the population.
+- Make conditional classifications and visual labels explicit.

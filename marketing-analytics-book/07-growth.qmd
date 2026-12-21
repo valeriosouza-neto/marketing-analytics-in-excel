@@ -1,0 +1,91 @@
+# Growth rates and percentage-point changes
+
+**Analytical question:** What does a percentage increase actually mean?
+
+**Curriculum source:** Paper-inspired: Exercise 5. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Compute absolute change and growth rate.
+- Distinguish percentage change from percentage-point change.
+- Recognise base effects and undefined growth from zero.
+
+## Conceptual foundations
+
+Relative growth is especially useful when comparing markets of different size. But very small baselines can create spectacular percentage gains without substantial revenue. A rate or share changing over time should also be described in percentage points.
+
+## Measurement and calculation
+
+Growth = (ending − beginning) / beginning. Absolute change = ending − beginning. For shares, percentage-point change = (ending fraction − beginning fraction) × 100. Example: share moves from 20% to 25%: +5 percentage points, or +25% relative growth.
+
+$$
+g=\frac{x_{t}-x_{t-1}}{x_{t-1}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/07-growth.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Market | Prior_sales | Current_sales |
+| --- | --- | --- |
+| A | 100000 | 120000 |
+| B | 10000 | 11000 |
+| C | 100 | 200 |
+| D | 20000 | 16000 |
+| E | 0 | 500 |
+
+### Procedure in Excel
+
+1. D1 Absolute_change; D2 `=C2-B2`. E1 Growth; E2 `=IF(B2>0,C2/B2-1,"")`. Fill down.
+
+   Absolute change subtracts earlier sales from later sales; the growth rate divides that change by prior sales (equivalently current/prior minus 1). For A: 120,000 − 100,000 = 20,000 and 120,000/100,000 − 1 = 20%. IF leaves an undefined rate blank for market E, which started at zero. Fill both columns down using Home → Fill → Down.
+
+2. Format column E as Percentage. Report E's growth as not defined, rather than infinite or 0%.
+
+   Select E2:E6, Home → Number → Percentage. A blank from the IF formula means unavailable/undefined growth, not zero growth; annotate E separately as a new market with a $500 absolute gain. Avoid errors such as multiplying the decimal by 100 before formatting.
+
+3. Plot markets A–D in a column chart of growth. Keep a zero reference line. Inspect absolute changes beside the chart.
+
+   Select labels A2:A5 and growth E2:E5, Insert → Column. Label the vertical axis Growth (%). Ensure 0 is included and select Format Axis if the bounds are unsuitable. Compare the high rate for C (small starting sales) with the absolute change of A.
+
+### Check your work
+
+A: $20,000 and 20%; B: $1,000 and 10%; C: $100 and 100%; D: −$4,000 and −20%; E: $500 increase and undefined growth.
+
+## Results and interpretation
+
+![Percentage growth shows a strong base effect for small market C.](figures/07.png){fig-alt="Percentage growth shows a strong base effect for small market C." width="95%"}
+
+C grew fastest proportionally, but A added much more sales value. A declining market has negative growth. Growth at a zero baseline cannot be expressed by the usual formula.
+
+## Assumptions and limitations
+
+- A negative baseline can make simple percentage growth misleading.
+- Choose comparable periods (avoid comparing different season lengths).
+- Growth does not measure market share, margin or causal performance.
+- Percentage points and percentages are not interchangeable.
+
+
+
+## Exercises
+
+1. Sales grow from 400 to 500, then fall to 400. What are the two growth rates?
+2. A conversion rate moves from 3% to 4%. Report both changes.
+3. Which market in the dataset contributed the most extra sales?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. +25% followed by −20%. 2. +1 percentage point; +33.33% relative. 3. A (+$20,000).
+
+</details>
+
+## Chapter summary
+
+- Always state the base and period.
+- Check denominators and show absolute changes.
+- Do not multiply a fraction by 100 and also apply percentage format.

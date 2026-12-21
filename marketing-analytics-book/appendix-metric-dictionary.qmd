@@ -1,0 +1,52 @@
+# Metric dictionary and interpretation checklist
+
+| Metric | Calculation | Unit | Main caveat |
+|---|---|---|---|
+| Revenue | Price × units | Currency | Not profit |
+| Operating profit | Revenue − relevant operating costs | Currency | State cost scope |
+| Sales per rep | Revenue / reps | Currency/person | Headcount may differ from hours |
+| Margin | Defined profit / revenue | % | Align profit definitions |
+| Market share | Focal sales / market sales | % | Define market and unit |
+| Relative market share | Focal sales / largest other firm sales | Ratio | Benchmark is not total market |
+| Growth | Current / previous − 1 | % | Positive baseline required |
+| CAGR | (Ending / start)^(1/years) − 1 | % per year | Endpoint summary |
+| Penetration | Unique adopters / eligible population | % | Eligibility and deduplication |
+| Conversion | Conversions / eligible opportunities | % | Define observation |
+| CTR | Clicks / impressions | % | Not conversion |
+| CPA | Defined spend / acquisitions | Currency | Scope and attribution |
+| CAC | Acquisition expense / new customers | Currency | New users versus orders |
+| CLV | Discounted expected contribution − CAC | Currency/customer | Model assumptions and horizon |
+| Churn | Lost opening customers / opening customers | % per period | Define active/at-risk |
+| Retention | Retained opening customers / opening customers | % per period | Reactivation handled separately |
+| GRP | Reach (0–100) × average frequency | Rating points | Not unique people or outcomes |
+| ROAS | Attributed revenue / ad spend | Ratio | Not profit |
+| ROI | (Incremental contribution − campaign cost) / cost | % | Incrementality and scope |
+| Items per visitor | Items / visitors | Items/visitor | Not basket size among buyers |
+| Average basket value | Revenue / transactions | Currency/transaction | Refunds and order definitions |
+| Revenue per visitor | Revenue / visits | Currency/visit | Volume and conversion |
+| Price elasticity | %Δ quantity / %Δ price | Ratio | Sign, magnitude, design |
+| Break-even units | Fixed cost / positive unit contribution | Units | Round up; feasibility |
+| CSAT | Specified satisfied count / valid responses | % | State question and cutoff |
+| NPS | % promoters − % detractors | Points | Include passives in denominator |
+| Recency | Snapshot − most recent purchase | Days | Lower usually more recent |
+| Frequency | Eligible distinct orders | Count | Same observation window |
+| Monetary | Relevant purchases summed | Currency | Spending not contribution |
+| Cohort retention | Active at cohort age / original cohort | % | Unobserved is missing |
+| Pearson correlation | Standardised covariance | −1 to +1 | Linear association; not causal |
+| Risk difference | Treatment rate − control rate | Percentage points | Design and uncertainty |
+| Risk ratio | Treatment rate / control rate | Ratio | Undefined for control rate zero |
+| Regression slope | Fitted change in Y per unit X | Y/X | Association under model |
+| R² | 1 − residual SS / total SS (with intercept) | Fraction | Not causal or predictive guarantee |
+
+## Critical reporting checklist
+
+- What exactly is one observation? Is the sample appropriate?
+- What is the unit, period, geography, scope and eligible denominator?
+- Are inputs synthetic, observed, predicted or assumed?
+- Were missing values, zero denominators, duplicate IDs and labels handled correctly?
+- Is the comparison absolute, relative, standardised or weighted?
+- Do the formula and chart use the same data?
+- Is there uncertainty from sampling, measurement, modelling, attribution or missingness?
+- Is the conclusion descriptive, predictive or causal? What supports it?
+- What are the practical consequences and smallest important effect?
+- What further information would change the decision?

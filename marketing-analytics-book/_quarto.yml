@@ -1,0 +1,90 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+  - data/**
+  - figures/**
+book:
+  title: 'Marketing Analytics: From Numbers to Decisions'
+  subtitle: A practical Excel-first guide to calculation, interpretation and critical
+    reasoning
+  author: Valério Rodrigues de Souza Neto
+  sidebar:
+    style: docked
+    search: true
+    collapse-level: 2
+    background: "#f5f6f8"
+    foreground: "#263b49"
+    border: true
+  date: '2026-12-21'
+  chapters:
+  - index.qmd
+  - introduction.qmd
+  - part: I. Spreadsheet and descriptive foundations
+    chapters:
+    - 01-data-quality.qmd
+    - 02-formulas.qmd
+    - 03-descriptive-statistics.qmd
+    - 04-sales-performance.qmd
+  - part: II. Market and brand performance
+    chapters:
+    - 05-profit.qmd
+    - 06-market-share.qmd
+    - 07-growth.qmd
+    - 08-portfolio-matrix.qmd
+    - 09-brand-positioning.qmd
+  - part: III. Customer economics and decision modelling
+    chapters:
+    - 10-clv.qmd
+    - 11-sensitivity.qmd
+    - 12-bass-diffusion.qmd
+    - 13-revenue-management.qmd
+  - part: IV. Advertising and campaign analytics
+    chapters:
+    - 14-grp.qmd
+    - 15-roi.qmd
+    - 16-pivot-tables.qmd
+    - 17-ad-effectiveness.qmd
+  - part: V. Applied analytics
+    chapters:
+    - 18-retail-traffic.qmd
+    - 19-secondary-time-series.qmd
+    - 20-consumer-profile.qmd
+  - part: VI. Extended marketing metrics
+    chapters:
+    - 21-cac.qmd
+    - 22-retention-churn.qmd
+    - 23-break-even.qmd
+    - 24-elasticity.qmd
+    - 25-cagr.qmd
+    - 26-penetration.qmd
+    - 27-csat-nps.qmd
+    - 28-rfm.qmd
+    - 29-cohort-analysis.qmd
+    - 30-dashboard.qmd
+  - part: VII. Statistical reasoning and critical communication
+    chapters:
+    - 31-correlation.qmd
+    - 32-ab-testing.qmd
+    - 33-regression.qmd
+    - 34-significance.qmd
+    - 35-misleading-charts.qmd
+  - references.qmd
+  appendices:
+  - appendix-crosswalk.qmd
+  - appendix-excel.qmd
+  - appendix-metric-dictionary.qmd
+  - appendix-instructor.qmd
+format:
+  html:
+    theme: journal
+    number-sections: true
+    toc-location: right
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    fig-align: center
+    html-math-method: mathjax
+execute:
+  enabled: false

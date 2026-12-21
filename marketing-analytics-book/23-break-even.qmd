@@ -1,0 +1,91 @@
+# Break-even and contribution analysis
+
+**Analytical question:** How many units must we sell to cover the costs included in our model?
+
+**Curriculum source:** Extension: minimum required sales volume. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish fixed and variable costs.
+- Calculate contribution margin, break-even units and break-even revenue.
+- Build a profit-versus-volume chart and examine thresholds.
+
+## Conceptual foundations
+
+Break-even analysis finds the quantity at which modelled revenue equals total costs. It is an accounting threshold, not a demand forecast. It is particularly useful for evaluating capacity-constrained activities such as tours, ticketed experiences or events.
+
+## Measurement and calculation
+
+Unit contribution = price − variable cost per unit. Break-even quantity = fixed cost / unit contribution, assuming positive contribution and fixed costs in the relevant range. Round up for indivisible units using ROUNDUP. Break-even revenue = break-even units × price (or fixed cost / contribution margin ratio for continuous volume). Profit = units × unit contribution − fixed cost.
+
+$$
+Q_{BE}=\frac{F}{P-v}\quad\text{when }P>v
+$$
+
+## Excel application
+
+[Download the practice dataset](data/23-break-even.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Price_per_unit | Variable_cost_unit | Fixed_cost |
+| --- | --- | --- |
+| 80 | 30 | 5000 |
+
+### Procedure in Excel
+
+1. D1 Unit_contribution: `=A2-B2`; E1 BE_units: `=IF(D2>0,ROUNDUP(C2/D2,0),"")`; F1 BE_revenue: `=IF(ISNUMBER(E2),E2*A2,"")`.
+
+   Unit contribution is price minus variable cost: 80−30=50. The theoretical threshold is fixed cost/50=100. ROUNDUP(...,0) ensures an indivisible unit threshold sufficient to cover costs; when contribution is nonpositive no finite positive break-even exists in this simple model. BE_revenue is threshold units×price; ISNUMBER tests that the quantity exists. Click each result cell and type the formula, or fx for ROUNDUP.
+
+2. In H1:K1 enter Units, Revenue, Cost, Profit; H2=0, H3=H2+25; fill to 200.
+
+   Create a quantity grid. Enter 0 then 25; use H3=H2+25, select H3:H10 and fill down to 200 units. Each quantity represents a scenario rather than an actual sale.
+
+3. I2 `=H2*$A$2`; J2 `=$C$2+H2*$B$2`; K2 `=I2-J2`; fill down.
+
+   Revenue = quantity × fixed price; total cost = fixed cost + quantity × variable cost; profit = revenue − cost. Dollar locks ensure all scenarios use the same inputs. At 150 units, 12,000−(5,000+4,500)=2,500. Enter I2:K2 and Home → Fill → Down through the last quantity.
+
+4. Insert line chart of revenue and total cost against Units; add a break-even marker. Alternatively plot Profit and horizontal zero line. Change fixed cost and price separately.
+
+   Select H1:J10, Insert → Scatter with straight lines so quantity is a numeric x-coordinate. The curves cross at 100. For an independent check use Goal Seek: choose a spare quantity cell, have profit refer to that quantity, and Data → What-If Analysis → Goal Seek; set profit to 0 by changing quantity. Round up if required and check manually.
+
+### Check your work
+
+Unit contribution $50, break-even 100 units, break-even revenue $8,000. At 150 units profit = $2,500; at 80 units loss = $1,000. To reach target profit $2,000, required units = (5,000+2,000)/50 = 140.
+
+## Results and interpretation
+
+![Break-even occurs where sales revenue and total costs intersect at 100 units.](figures/23.png){fig-alt="Break-even occurs where sales revenue and total costs intersect at 100 units." width="95%"}
+
+Revenue starts at zero; total cost starts at fixed cost. Their crossing identifies break-even. Above it, each additional unit contributes $50 under assumptions. If unit contribution is non-positive and fixed cost positive, additional sales cannot reach break-even.
+
+## Assumptions and limitations
+
+- Assumes constant price, variable cost and fixed costs over the volume range.
+- For multiple products, product mix must be specified.
+- The threshold may be infeasible given demand or capacity.
+- Do not equate break-even with optimal price or strategic desirability.
+
+
+
+## Exercises
+
+1. If prices fall to $70, calculate new break-even units.
+2. What if unit variable cost rises to $85 at original price?
+3. At original assumptions, what profit at 120 sales?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 5,000/40=125 units. 2. Unit contribution negative; no positive-volume break-even. 3. $1,000.
+
+</details>
+
+## Chapter summary
+
+- Find unit contribution first.
+- Describe break-even as a conditional threshold.
+- Check denominator and capacity constraints.

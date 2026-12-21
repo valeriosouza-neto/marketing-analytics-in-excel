@@ -1,0 +1,93 @@
+# Revenue, cost, profit and return on revenue
+
+**Analytical question:** How can one business generate more revenue yet convert less of it into profit?
+
+**Curriculum source:** Paper-inspired: Exercise 4. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Calculate total revenue, cost, contribution and operating profit.
+- Calculate return on revenue using a clearly defined cost base.
+- Compare business size and margin over time.
+- Construct a combination chart and recognise its limitations.
+
+## Conceptual foundations
+
+Revenue records sales value; it is not the money left over. Variable cost changes with units (within the model), whereas fixed or period costs do not vary directly with units sold over the relevant range. Contribution is revenue less variable costs; operating profit subtracts the relevant fixed and marketing costs. The label “net profit” should only be used if the cost definition actually includes all required costs, including taxes and financing where appropriate.
+
+## Measurement and calculation
+
+Revenue = units × price. Variable costs = units × cost per unit. Contribution = revenue − variable costs. Illustrative operating profit = contribution − marketing costs − other fixed costs. Return on revenue = operating profit / revenue; use percent formatting.
+
+$$
+\text{Profit margin}=\frac{\text{Revenue}-\text{Relevant costs}}{\text{Revenue}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/05-profit.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Year | Company | Units | Price | Variable_cost_unit | Marketing | Other_fixed |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2024 | A | 1000 | 100 | 60 | 10000 | 20000 |
+| 2024 | B | 800 | 100 | 50 | 8000 | 12000 |
+| 2025 | A | 1100 | 100 | 60 | 11000 | 20000 |
+| 2025 | B | 850 | 100 | 50 | 8500 | 12000 |
+| 2026 | A | 1200 | 100 | 60 | 12000 | 20000 |
+| 2026 | B | 900 | 100 | 50 | 9000 | 12000 |
+
+### Procedure in Excel
+
+1. H1 Revenue: `=C2*D2`; I1 Variable_cost: `=C2*E2`; J1 Contribution: `=H2-I2`; K1 Operating_profit: `=J2-F2-G2`; L1 Return_on_revenue: `=IF(H2>0,K2/H2,"")`. Fill rows 2–7.
+
+   Revenue = units × unit price; variable cost = units × variable cost per unit. Contribution subtracts variable cost from revenue, leaving the amount available to cover marketing and other fixed costs. Operating profit deducts both F2 and G2 from contribution. Return on revenue divides that profit by revenue and is blank when revenue is not positive. For A in 2024 the chain is 1,000 × 100 = 100,000; 1,000 × 60 = 60,000; 40,000; 10,000; 10%. Enter each formula in row 2 under its own header, then select H2:L7 and Home → Fill → Down. Build the formulas by clicking input cells after typing equals, multiplication and subtraction operators.
+
+2. Format H:K as currency and L as percent. Create a summary table by year and company (a PivotTable can sum revenue and profit; calculate margin from aggregated totals).
+
+   In Home → Number apply Currency to H:K and Percentage to L. Select the data table and Insert → PivotTable → New Worksheet; set Year in Rows, Company in Columns, Revenue and Operating_profit in Values as Sum. Compute each margin by dividing summed profit by summed revenue (not averaging the individual margins, which ignores unequal revenue weights).
+
+3. Insert a column chart comparing profits and a separate line chart for margins. Optionally use Insert > Combo: profit columns and margin lines on a percentage secondary axis; label both axes and do not compare their heights.
+
+   Create the profit chart by selecting the annual summary and Insert → Column. Create the margin chart separately with Insert → Line. If using Insert → Combo, choose the series types and tick Secondary Axis for margin. Keep the two units visible: dollars and percentage of revenue.
+
+### Check your work
+
+For 2024, A revenue $100,000, contribution $40,000, profit $10,000, margin 10%. B revenue $80,000, contribution $40,000, profit $20,000, margin 25%. In 2026 A profit $16,000 (13.33% margin) and B profit $24,000 (26.67% margin).
+
+## Results and interpretation
+
+![Profit in dollars and return on revenue in percent, shown in aligned panels.](figures/05.png){fig-alt="Profit in dollars and return on revenue in percent, shown in aligned panels." width="95%"}
+
+B earns higher profit despite a smaller revenue base, because the cost structure is different. The chart uses two vertically aligned panels to compare levels and rates without a misleading dual axis. A secondary-axis chart is another option but must clearly identify both units.
+
+## Assumptions and limitations
+
+- Define costs consistently; gross, operating and net margins are not interchangeable.
+- Positive contribution does not guarantee positive profit.
+- A casually scaled secondary axis may create a spurious impression of co-movement.
+- Seasonality and accounting differences may distort comparisons.
+
+
+
+## Exercises
+
+1. Compute A's 2025 operating profit and margin.
+2. What happens to 2026 B profit if marketing cost rises to $12,000?
+3. Explain why revenue growth may not increase profit.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. $13,000 and 11.82%. 2. $21,000 (23.33% margin). 3. Costs, discounts and product mix can change concurrently.
+
+</details>
+
+## Chapter summary
+
+- Calculate revenue and costs before margin.
+- Compare absolute profit and margin separately.
+- Use transparent units and definitions.

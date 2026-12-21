@@ -1,0 +1,98 @@
+# Excel formulas, references and standardisation
+
+**Analytical question:** Which store performs best after accounting for its size?
+
+**Curriculum source:** Paper-inspired: Exercise 1. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Write and copy formulas without shifting the wrong references.
+- Use relative, absolute and mixed references.
+- Calculate quarterly revenue, averages and revenue per square metre.
+- Interpret normalised metrics alongside totals.
+
+## Conceptual foundations
+
+A larger store may naturally sell more; comparing sales totals alone can misrepresent productivity. Standardisation divides an outcome by a meaningful exposure or resource, such as floor area, staff hours or visitors. Do not interpret it as a statistical z-score unless you actually subtract a mean and divide by a standard deviation.
+
+## Measurement and calculation
+
+Quarterly revenue = January + February + March. Mean monthly revenue = quarterly revenue / 3. Sales per square metre = revenue / floor area. Excel references: `B2` changes across rows and columns; `$B$2` locks both; `$B2` locks the column; `B$2` locks the row. An Excel percentage formula generally returns a fraction (0.20); format as Percentage to display 20%, rather than multiplying by 100 as well.
+
+$$
+\text{Quarterly revenue}=\sum_{t=1}^{3}\text{Monthly revenue}_t
+$$
+
+## Excel application
+
+[Download the practice dataset](data/02-formulas.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Store | Area_m2 | Jan | Feb | Mar |
+| --- | --- | --- | --- | --- |
+| Small | 50 | 10000 | 11000 | 12000 |
+| Medium | 80 | 15000 | 16000 | 17000 |
+| Large | 150 | 25000 | 26000 | 27000 |
+
+### Procedure in Excel
+
+1. In F1 type Q1; in F2 enter `=SUM(C2:E2)`. Fill down to F4.
+
+   Enter the heading Q1 in F1. Click F2, type `=SUM(`, drag across C2:E2 with the mouse, type the closing parenthesis and press Enter. The colon means a contiguous range including the endpoints; SUM adds January, February and March. The result for Small is 33,000. Alternatively select F2, click Home → AutoSum, and check Excel selected C2:E2.
+
+2. In G1 type Monthly_average; enter `=AVERAGE(C2:E2)` in G2 and fill down.
+
+   AVERAGE adds the available numeric monthly amounts and divides by their count. Because each store has three months here, Small's mean is 33,000/3 = 11,000. Use Home → AutoSum dropdown → Average or Formulas → More Functions → Statistical → AVERAGE, then select the source cells in the Function Arguments dialog.
+
+3. In H1:J1 type Jan_per_m2, Feb_per_m2, Mar_per_m2. In H2 enter `=C2/$B2`; copy horizontally to J2 and down to row 4.
+
+   Division standardises sales by the area in column B. Click H2, type `=`, click C2, type `/`, click B2, add the dollar sign before B (or cycle the reference lock with the relevant Excel shortcut), and press Enter. In `$B2` the column is fixed when copied right while the row changes when copied down: I2 becomes `=D2/$B2` and H3 becomes `=C3/$B3`. Select H2:J2 and Home → Fill → Right; then select H2:J4 and Fill → Down.
+
+4. In K1 type Q1_per_m2; in K2 enter `=IF(B2>0,F2/B2,"")`; fill down.
+
+   This IF asks whether store area is positive. If true, divide the quarterly revenue (F2) by area (B2); otherwise return an empty text value, displayed blank. That avoids a misleading division by zero, but the blank still needs investigation. Small's 33,000/50 = 660 dollars per square metre.
+
+5. Format monetary cells as currency; display per-m² revenues to two decimals. Compare F2:F4 with K2:K4 using separate units.
+
+   Use Home → Number and select Currency or Number as appropriate. Click Increase/Decrease Decimal to change display precision, not the underlying value. Make separate charts: select store names and the relevant metric, Insert → Column → Clustered Column. Use separate dollar and dollar-per-m² labels.
+
+### Check your work
+
+Small: Q1 $33,000; monthly mean $11,000; Q1 revenue per m² $660. Medium: $48,000 and $600/m². Large: $78,000 and $520/m². The largest store wins on total revenue, the smallest on revenue per unit of space.
+
+## Results and interpretation
+
+![Quarterly revenue per square metre is highest for the small store.](figures/02.png){fig-alt="Quarterly revenue per square metre is highest for the small store." width="95%"}
+
+The bar chart standardises sales to floor area. A smaller shop can generate less money overall yet use its space more intensively. If rent is high or product categories differ, this productivity measure may not correspond to profitability.
+
+## Assumptions and limitations
+
+- Use a positive denominator and the same period and units for all stores.
+- Average monthly revenue gives equal weight to months; a weighted measure may be preferable if operating days differ.
+- Do not copy a reference blindly: inspect the formula in the first and last rows.
+- Sales per square metre does not capture margin, rent or location quality.
+
+
+
+## Exercises
+
+1. Calculate March revenue per square metre for Large.
+2. Explain why $B2 rather than B2 is used when copying across columns.
+3. If Large's area were 130 m² instead, what would quarterly revenue per m² become?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. $180/m². 2. The column stays B (area), while the row can vary across stores. 3. $600/m²; the numerator is unchanged.
+
+</details>
+
+## Chapter summary
+
+- SUM and AVERAGE summarise values; references make calculations scalable.
+- Use mixed references for formulas copied in multiple directions.
+- Choose denominators that make comparisons fair, not just convenient.

@@ -1,0 +1,41 @@
+# Source crosswalk and teaching progression
+
+The following crosswalk identifies how the original supplementary exercises informed the first twenty chapters. The instructions, examples, figures and questions in this book are original instructional adaptations rather than copies.
+
+| Weathers & Swain (2024) appendix | Learning focus | Book chapters |
+|---|---|---|
+| 1 (pp. 1–9) | Organisation, references, validation, sorting, filtering, formatting, sales per area | 1–2 |
+| 2 (pp. 10–11) | Video exposure adjustment and conditional subgroup means | 3 |
+| 3 (pp. 12–14) | Regional revenue per salesperson; growth comparisons and chart interpretation | 4 |
+| 4 (pp. 15–17) | Profit and return on revenue; multi-series chart | 5 |
+| 5 (pp. 18–21) | Market growth, relative share and portfolio scatterplot | 6–8 |
+| 6 (pp. 22–25) | Awareness, quality, share, IF categories, labelled interactive bubble plot | 9 |
+| 7 (pp. 26–29) | Cohort churn, customer contribution, acquisition cost and what-if analysis | 10–11 |
+| 8 (pp. 30–33) | Bass diffusion scenarios and adoption curves | 12 |
+| 9 (pp. 34–37) | Airline demand, price, overbooking, no-shows, refunds and profit | 13 |
+| 10 (pp. 38–42) | Media selection, lookup, ratings, budget constraints and GRPs | 14 |
+| 11 (pp. 43–44) | Response funnel, conversion, costs and ROI | 15 |
+| 12 (pp. 45–49) | Binary purchase indicator, PivotTables, segmented campaign outcomes | 16–17 |
+| 13 (pp. 50–52) | Traffic, total items, items per shopper by hour and day type | 18 |
+| 14 (p. 53) | Web data import, regional averages and monthly trends | 19 |
+| Final project (pp. 54–59) | 500+ viewing events, date/time fields, categories, charts and behavioural profile | 20 |
+| Extensions to the source | Additional marketing metrics and statistical reasoning | 21–35 |
+
+## Suggested teaching sequence
+
+- **Early chapters:** demonstrate exactly where to enter a formula, interpret the result together, then ask students to alter one input.
+- **Middle chapters:** give students a target chart and partial formula schedule, then have them complete the other series independently.
+- **Later chapters:** present a decision question and dataset; require students to choose an analysis, justify its denominator and limitations, and reproduce the result.
+- **Final assessment:** use a coherent dataset with multiple metrics; reward reproducibility, interpretation, transparent assumptions and figures.
+
+## Rubric for projects
+
+| Criterion | Weight | Evidence of strong work |
+|---|---:|---|
+| Data quality and reproducibility | 20% | Raw data preserved; definitions, types, units, source, version and decisions recorded |
+| Calculations | 25% | Correct functions, references, aggregation and checks; results traceable to inputs |
+| Visual communication | 20% | Appropriate chart; labels/scales; accessibility; comparison and uncertainty visible |
+| Interpretation | 25% | Clear units, relevant comparison and material caveats; no unsupported causal claims |
+| Decision implications | 10% | Reasoned, evidence-aligned hypotheses or action considerations |
+
+This is a suggested original rubric, not the authors' marking scheme.

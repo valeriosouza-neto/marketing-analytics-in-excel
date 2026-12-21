@@ -1,0 +1,130 @@
+# Behavioural profiling: streaming viewing dashboard
+
+**Analytical question:** How can time-stamped behaviours become a meaningful customer profile?
+
+**Curriculum source:** Paper-inspired: final project; 500 synthetic observations. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Transform date/time and duration fields into usable variables.
+- Summarise 500 events by month, weekday, time band, duration and device.
+- Compare weekday/weekend behaviour and construct an evidence-based profile.
+- Distinguish observation from motivation and protect privacy.
+
+## Conceptual foundations
+
+A platform's event log can show what was watched, when, on which device and for how long. It cannot directly tell us why. Use synthetic data rather than exposing personal viewing histories. Here one row is a viewing event from a hypothetical profile; 500 events do not represent 500 independent customers.
+
+## Measurement and calculation
+
+Count events by category, and use share = category events / total relevant events. Time bands should be mutually exclusive and exhaustive. A duration in Excel time units represents a fraction of a day; multiply by 1,440 to convert to minutes. The dataset already provides minutes and local timestamp, so no conversion is required. If using UTC data, convert using the correct date-specific time-zone offset (including daylight saving); never blindly add a calendar day.
+
+## Excel application
+
+[Download the practice dataset](data/20-consumer-profile.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Event | Local_start | Duration_minutes | Device |
+| --- | --- | --- | --- |
+| 1 | 2025-11-07 21:10:00 | 40 | TV |
+| 2 | 2025-08-23 21:21:00 | 80 | TV |
+| 3 | 2025-11-10 19:39:00 | 140 | Mobile |
+| 4 | 2025-04-14 21:38:00 | 40 | Mobile |
+| 5 | 2025-08-28 19:26:00 | 40 | TV |
+| 6 | 2025-11-08 19:31:00 | 80 | TV |
+| 7 | 2025-06-20 19:26:00 | 20 | TV |
+| 8 | 2025-04-30 19:26:00 | 20 | Mobile |
+| 9 | 2025-12-16 21:47:00 | 40 | Mobile |
+| 10 | 2025-10-18 19:33:00 | 80 | TV |
+| 11 | 2025-05-30 19:41:00 | 40 | Laptop |
+| 12 | 2025-06-06 19:13:00 | 40 | TV |
+
+*Preview of the first 12 records; download the full 500-row dataset.*
+
+### Procedure in Excel
+
+1. Import Local_start as a date-time; if text, use Data > Text to Columns or parse ISO timestamp with DATEVALUE/ TIMEVALUE. Verify a known timestamp. E1 Month: `=TEXT(B2,"mmmm")`; F1 Weekday: `=TEXT(B2,"dddd")`; G1 Hour: `=HOUR(B2)`.
+
+   Excel dates are serial values with time stored as a fraction of a day. Confirm B2 can be formatted as Date/Time using Home → Number. If imported as text with ISO pattern YYYY-MM-DD hh:mm:ss, a fallback is a spare column with `=DATE(VALUE(LEFT(B2,4)),VALUE(MID(B2,6,2)),VALUE(MID(B2,9,2)))+TIME(VALUE(MID(B2,12,2)),VALUE(MID(B2,15,2)),VALUE(RIGHT(B2,2)))`; copy verified parsed values back into a working copy of column B. TEXT formats the date into a month or weekday name; HOUR extracts 0–23. Click fx to select TEXT or HOUR; choose B2 and the desired format argument.
+
+2. H1 Time_band: `=IF(G2<4,"00–04",IF(G2<8,"04–08",IF(G2<12,"08–12",IF(G2<16,"12–16",IF(G2<20,"16–20","20–24")))))`. I1 Duration_band: `=IF(C2<10,"0–<10",IF(C2<30,"10–<30",IF(C2<60,"30–<60",IF(C2<120,"60–<120","120+"))))`.
+
+   Each nested IF asks whether the measured value lies below the next boundary. For hour 7 the first condition 7<4 is false, the second 7<8 true, hence 04–08. Hour 8 belongs to the next interval. Likewise duration 10 starts the 10–<30 band. Labels are text (quoted), and each nested IF is closed by a parenthesis. Test boundary values separately.
+
+3. J1 Day_type: `=IF(WEEKDAY(B2,2)>=6,"Weekend","Weekday")`; use Monday–Friday vs Saturday–Sunday (different from the source's Friday-inclusive definition; state it explicitly). Fill E:J through row 501.
+
+   WEEKDAY with second argument 2 sets Monday to 1 and Sunday to 7; values 6 and 7 are weekends. IF returns Weekend versus Weekday. Select E2:J501, Home → Fill → Down; verify first and last timestamps and event counts.
+
+4. Build five PivotTables (Month/Weekday/Time_band/Duration_band/Device in Rows, Count of Event in Values); add Day_type as Filter. Alternatively use COUNTIF and COUNTIFS. Arrange categories chronologically; add sum of Duration_minutes if comparing time rather than frequency.
+
+   Select the entire event table, Insert → PivotTable. For each analysis drag one grouping variable to Rows and Event to Values; use Value Field Settings → Count, not Sum of event IDs. Drag Day_type into Filters, choose a subset, and reconcile its count. Order weekdays/months chronologically (manual sort if necessary); Count and Sum of Duration_minutes answer different questions.
+
+5. Create five clear charts and compare subsets. Use bars for ordered categories and a pie chart only for a few mutually exclusive device categories. Report each subset's count and denominator.
+
+   Select the summary, Insert → Column or Bar; show chronological order for time, duration and day. For a device pie chart use category labels and percentages. Annotate total events and observed period. A selected filtered subset is not the same denominator as all 500.
+
+### Check your work
+
+The dataset contains 500 events. Device counts: TV 303, Laptop 110, Mobile 87 (sum 500). Total viewing time is 26,227 minutes. Validate every grouping by reconciling its event counts to 500, or the size of the chosen filtered subset.
+
+## Results and interpretation
+
+![Share of viewing events across three devices.](figures/20.png){fig-alt="Share of viewing events across three devices." width="95%"}
+
+The figure describes device usage by **events**. The dashboard should also calculate device minutes, because event counts and time share need not agree. Write a profile distinguishing observations (e.g., television is frequently used) from hypotheses (e.g., shared household viewing could explain some behaviour, but is not measured).
+
+
+![Viewing-event frequency by calendar month.](figures/40.png){fig-alt="Viewing-event frequency by calendar month." width="95%"}
+
+Month order is chronological, not alphabetical.
+
+
+![Viewing-event frequency by weekday.](figures/41.png){fig-alt="Viewing-event frequency by weekday." width="95%"}
+
+Counts are not duration; use average or total duration if that is the business question.
+
+
+![Viewing-event frequency by six time bands.](figures/42.png){fig-alt="Viewing-event frequency by six time bands." width="95%"}
+
+Early morning bands can be zero without being missing, because all 500 events were recorded and grouped.
+
+
+![Distribution of viewing session duration.](figures/43.png){fig-alt="Distribution of viewing session duration." width="95%"}
+
+The bins are non-overlapping; an exactly 60-minute event belongs to 60–<120 minutes.
+
+
+![Device share of events for weekdays versus weekends.](figures/44.png){fig-alt="Device share of events for weekdays versus weekends." width="95%"}
+
+Compare percentages with each subset’s own denominator; weekdays contain more calendar days, so raw totals are not the same as propensity per day.
+
+## Assumptions and limitations
+
+- Do not infer demographic characteristics, intentions or sensitive traits from viewing events.
+- A single profile cannot represent a population, and event observations are dependent.
+- Privacy, informed consent and data minimisation are necessary when using actual logs.
+- Counts and durations measure different behaviours; avoid confusing them.
+
+**Capstone deliverable:** submit the Excel workbook with the raw-data copy, calculation sheet, five charts, weekday/weekend comparisons, and a one-page evidence-based interpretation. Include a note on synthetic data and a reproducibility checklist.
+
+## Exercises
+
+1. Create a weekday versus weekend comparison of viewing events and average duration.
+2. Verify that all duration bands sum to 500.
+3. Write three defensible marketing hypotheses and explain what additional data would test them.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+Device totals are [303, 110, 87]. Weekend count = 140; weekday = 360. Duration categories in increasing order contain [(7, 41), (20, 98), (40, 178), (80, 146), (140, 37)]. Possible hypotheses include device-specific recommendation formats, time-of-day messaging preferences or differences in preferred session lengths; test these rather than claiming they are known.
+
+</details>
+
+## Chapter summary
+
+- Transform timestamps, then reconcile categorised counts.
+- Compare equal definitions and appropriate denominators.
+- Create actionable hypotheses without claiming hidden motivations.

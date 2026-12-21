@@ -1,0 +1,107 @@
+# Portfolio analysis: the BCG growth-share matrix
+
+**Analytical question:** How should we organise a portfolio by market growth and competitive position?
+
+**Curriculum source:** Paper-inspired: Exercise 5. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Calculate market growth and relative market share for business units.
+- Build and label a scatterplot with explicit quadrant cutoffs.
+- Interpret stars, cash cows, question marks and dogs without automatic prescriptions.
+
+## Conceptual foundations
+
+A growth-share matrix is a strategic heuristic. Each point represents a business unit or product line in its relevant market. One dimension reflects relative competitive strength; the other indicates market growth. A high-growth market may require resources to expand, while a strong market position may generate cash. The matrix is not a cash-flow forecast.
+
+## Measurement and calculation
+
+Use relative market share = focal unit sales / largest other competitor's sales. Market growth = total current category sales / prior total category sales − 1. Here the thresholds are relative share 1 and 10% growth. The original appendix uses a different growth dividing line; select and justify the threshold for your context.
+
+$$
+\text{Relative share}=\frac{\text{Focal sales}}{\text{Largest other competitor sales}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/08-portfolio-matrix.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Product | Own_units | Largest_competitor_units | Prior_market_units | Current_market_units |
+| --- | --- | --- | --- | --- |
+| A | 1800 | 1000 | 10000 | 11500 |
+| B | 1500 | 1000 | 10000 | 10300 |
+| C | 400 | 1000 | 10000 | 12000 |
+| D | 300 | 1000 | 10000 | 10200 |
+
+### Procedure in Excel
+
+1. Type Relative_share in F1 and enter this formula in F2: `=B2/C2`. Type Market_growth in G1 and enter this formula in G2: `=E2/D2-1`. Fill down to row 5.
+
+   F1 and G1 are text labels. Select F2, type equals, click B2, type slash, click C2 and press Enter. Relative share for A = 1,800/1,000 = 1.8. In G2 enter the formula by clicking E2, dividing by D2, and subtracting 1; A's market growth = 11,500/10,000 − 1 = 0.15 or 15%. Format G as Percentage; F is a ratio, not a percentage. Copy F2:G2 through row 5 with Home → Fill → Down.
+
+2. Type Category in H1. Click H2, enter the following formula, and press Enter: `=IF(F2>=1,IF(G2>=10%,"Star","Cash cow"),IF(G2>=10%,"Question mark","Dog"))`. Copy the result down through H5.
+
+   The nested IF is a logical decision tree rather than an arbitrary Excel command. The outer IF tests whether F2 is at least 1. If true, the first inner IF tests whether G2 is at least 10%: true returns Star, false Cash cow. If the outer test is false, the second inner IF tests the same growth threshold: true returns Question mark, false Dog. A satisfies both tests (1.8 ≥ 1 and 0.15 ≥ 0.10); B satisfies only the share test. The quotation marks enclose text returned as a label. Click H2, type the formula, press Enter, then use the fill handle through H5. You can also click fx (Formulas → Insert Function), search IF, enter F2>=1 as Logical_test and the two inner IF expressions (without an initial equals sign) as Value_if_true and Value_if_false. For learning, calculate the two conditions in spare columns first and then combine them. Equality belongs to the high category under these explicitly chosen thresholds.
+
+3. Select F:G and Insert > Scatter (markers only). Add Product labels using Add Data Labels > Value From Cells where available; use series names or manual labels otherwise.
+
+   Select F1:G5; Insert → Scatter → Scatter with only markers. The first numeric column supplies x and the second y. In Chart Design → Select Data, check that X values are F2:F5 and Y values G2:G5. Add axis titles, then click a marker series and Add Data Labels; in Format Data Labels choose Value From Cells and select A2:A5 if supported. Otherwise add text labels manually.
+
+4. Add vertical and horizontal reference lines at x=1, y=10% (create two additional two-point series); label axes. Our figure uses a conventional reversed x-axis so the high-share quadrants are on the left; ordinary ascending x is also valid when labels are correct.
+
+   For a vertical reference series create two x-values of 1 with y-values 0 and a maximum above the largest growth rate (e.g. .25); for a horizontal series use two y-values .10 paired with x-values 0 and 2. In Chart Design → Select Data → Add, enter each series's x and y ranges. Set them to scatter with straight lines, no markers. Format Axis → Values in reverse order only if you want the conventional orientation; keep labels consistent with the chosen direction.
+
+### Reading the classification as a decision tree
+
+![The nested IF evaluates relative market share first, then growth, and assigns one of four categories.](figures/excel/bcg-logic.png){width="95%"}
+
+| Relative market share | Market growth | Category |
+|---|---|---|
+| At least 1 | At least 10% | Star |
+| At least 1 | Below 10% | Cash cow |
+| Below 1 | At least 10% | Question mark |
+| Below 1 | Below 10% | Dog |
+
+The decision tree and formula describe the same rule. The category thresholds must be declared, justified and tested for sensitivity. In a classroom, classify all four products manually before using the IF function.
+
+### Check your work
+
+A Star (1.8, 15%); B Cash cow (1.5, 3%); C Question mark (0.4, 20%); D Dog (0.3, 2%).
+
+## Results and interpretation
+
+![Growth-share matrix with illustrative 10% growth and unit relative-share thresholds.](figures/08.png){fig-alt="Growth-share matrix with illustrative 10% growth and unit relative-share thresholds." width="95%"}
+
+A combines relative leadership and growth. B is an established competitor in a slower market. C faces an expanding market but has a smaller position. D has a weaker position in a slower market. Investigate margins, capital needs, complementarities and competitive dynamics before selecting a strategy.
+
+## Assumptions and limitations
+
+- Quadrant thresholds are analytical choices, not natural laws.
+- Growth does not necessarily indicate attractiveness or profitability.
+- Products near a cutoff may change category with measurement error.
+- A portfolio matrix does not establish when a product should be abandoned.
+
+
+
+## Exercises
+
+1. Reclassify C if its relative share becomes 1.2.
+2. What happens to A if the high-growth threshold rises to 18%?
+3. Name two strategic considerations omitted from the matrix.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. Star. 2. Cash cow at the new threshold. 3. Profitability and synergies, for example.
+
+</details>
+
+## Chapter summary
+
+- Calculate and label both dimensions consistently.
+- Treat the categories as discussion prompts.
+- State cutoffs and examine sensitivity to them.

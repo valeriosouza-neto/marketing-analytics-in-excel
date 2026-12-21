@@ -1,0 +1,93 @@
+# Revenue and yield management
+
+**Analytical question:** How do pricing, capacity, no-shows and refunds jointly affect revenue and profit?
+
+**Curriculum source:** Paper-inspired: Exercise 9; airline capacity, demand, refunds and overbooking. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish capacity, demand, bookings and passengers served.
+- Build a price-by-price scenario model with overbooking and refunds.
+- Compare revenue- and profit-maximising scenarios while acknowledging uncertainty and fairness.
+
+## Conceptual foundations
+
+Hotels, flights and tours have perishable inventory: an empty seat after departure cannot be sold later. Price and capacity allocation influence revenue. Overbooking can reduce expected unused capacity but creates risks for customers, service recovery and operational disruption. This is a simplified deterministic educational model, not a recommendation to overbook.
+
+## Measurement and calculation
+
+Assume demand = max(0, base demand × [1 + ε × (price/base price − 1)]), using a local linear approximation. Bookings = min(demand, capacity × (1+overbook allowance)); no-shows ≈ bookings × no-show rate; bumped = max(0, bookings−no-shows−capacity); served = min(capacity, bookings−no-shows). Gross revenue = price × bookings; refunds = price × (no-shows × refund fraction + bumped × compensation fraction). Net revenue = gross revenue − refunds; profit = net revenue − fixed cost − served × variable cost.
+
+## Excel application
+
+[Download the practice dataset](data/13-revenue-management.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Price | Capacity | Base_price | Base_demand | Demand_slope | Overbook | No_show | No_show_refund | Bump_refund | Fixed_cost | Cost_per_served |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 100 | 100 | 100 | 160 | -0.9 | 0.1 | 0.05 | 0.5 | 1.25 | 2500 | 30 |
+| 120 | 100 | 100 | 160 | -0.9 | 0.1 | 0.05 | 0.5 | 1.25 | 2500 | 30 |
+| 140 | 100 | 100 | 160 | -0.9 | 0.1 | 0.05 | 0.5 | 1.25 | 2500 | 30 |
+| 160 | 100 | 100 | 160 | -0.9 | 0.1 | 0.05 | 0.5 | 1.25 | 2500 | 30 |
+| 180 | 100 | 100 | 160 | -0.9 | 0.1 | 0.05 | 0.5 | 1.25 | 2500 | 30 |
+| 200 | 100 | 100 | 160 | -0.9 | 0.1 | 0.05 | 0.5 | 1.25 | 2500 | 30 |
+| 220 | 100 | 100 | 160 | -0.9 | 0.1 | 0.05 | 0.5 | 1.25 | 2500 | 30 |
+
+### Procedure in Excel
+
+1. Use first-row B2:K2 as fixed assumptions. In L1 Demand enter `=ROUND(MAX(0,$D$2*(1+$E$2*(A2/$C$2-1))),0)`.
+
+   Demand is baseline demand multiplied by 1 plus the assumed price-response slope times proportional price deviation. At $100, the deviation is zero, so demand is 160. MAX(0,...) avoids negative demand; ROUND(...,0) yields whole expected customers for this teaching simulation. $ references keep assumptions fixed while the row's candidate price changes.
+
+2. M1 Bookings: `=MIN(L2,ROUND($B$2*(1+$F$2),0))`; N1 No_shows: `=ROUND(M2*$G$2,0)`; O1 Bumped: `=MAX(0,M2-N2-$B$2)`; P1 Served: `=MIN($B$2,M2-N2)`.
+
+   Bookings are the smaller of demand and allowed bookings (capacity × 1 plus overbooking rate). No-shows are rounded bookings times no-show rate. Bumped customers exceed capacity after no-shows; MAX gives 0 when capacity is sufficient. Served is capped at capacity. At $100 the results are bookings 110, no-shows 6, bumped 4 and served 100. Type each formula into the row-2 cells; MIN and MAX are available from fx if you prefer selecting arguments.
+
+3. Q1 Gross: `=A2*M2`; R1 Refunds: `=A2*(N2*$H$2+O2*$I$2)`; S1 Net_revenue: `=Q2-R2`; T1 Profit: `=S2-$J$2-P2*$K$2`. Copy L2:T2 down to row 8.
+
+   Gross booking receipts multiply price by bookings. Refunds multiply price by the weighted number of cancelled/no-show or bumped bookings under the assumed refund fractions; net revenue subtracts refunds. Profit deducts fixed costs and service costs for actually served customers. At $100 these are 11,000, 800, 10,200 and 4,700. Fill L2:T8 down; retain the source price order.
+
+4. Check P≤capacity and all counts nonnegative. Insert lines for net revenue and profit versus price; use MAX and INDEX/MATCH or visually inspect the grid. Change one scenario driver at a time.
+
+   Use a line or XY chart with Price as x and columns S:T as series. Insert → Scatter with straight lines or Line, then Select Data. To identify the highest grid profit enter `=MAX(T2:T8)`; use `=INDEX(A2:A8,MATCH(MAX(T2:T8),T2:T8,0))` to return the first matching price. MATCH searches exact value (0); INDEX returns corresponding price. A grid maximum is not necessarily the continuous or real-world optimum.
+
+### Check your work
+
+At $100: demand 160, bookings 110, no-shows 6 (Excel rounds .5 away from zero), bumped 4, served 100, gross $11,000, refunds $800, net $10,200 and profit $4,700. At $140 the grid reaches net revenue $13,930 and profit $8,520; both peak at $140 in this specific grid. The maximum is conditional on these assumptions; in other settings net revenue and profit can peak at different prices.
+
+## Results and interpretation
+
+![Illustrative net revenue and profit across ticket prices.](figures/13.png){fig-alt="Illustrative net revenue and profit across ticket prices." width="95%"}
+
+Higher price raises revenue per booking but eventually reduces demand. The profit curve need not peak at the same price as net revenue because passengers served incur variable costs. Compensation and no-shows matter; a booking is not the same as a passenger carried. At very high prices the demand approximation must not become negative.
+
+## Assumptions and limitations
+
+- The model uses expected rates and simplified integer rounding; real no-shows and demand are stochastic.
+- Linear demand is only an approximation within a plausible range.
+- Airline refund rules and passenger protections vary; do not use these invented fractions as policy.
+- Revenue maximisation ignores fairness, denied boarding, reputation and safety constraints.
+
+
+
+## Exercises
+
+1. Change the allowance to zero and compare price $100 bookings and bumped counts.
+2. Why is a high gross revenue not necessarily the highest profit?
+3. How could a hotel adapt this model?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. Bookings 100, no-shows 5, bumped 0, served 95. 2. Refunds and service costs differ. 3. Replace seats with rooms and include cancellations, length-of-stay, room costs and service recovery.
+
+</details>
+
+## Chapter summary
+
+- Separate booking demand, served customers and refunds.
+- Compare profit and net revenue under explicitly stated assumptions.
+- Treat the model as a decision aid with uncertainty and customer impact.

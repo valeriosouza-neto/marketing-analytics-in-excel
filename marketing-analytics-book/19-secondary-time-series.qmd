@@ -1,0 +1,105 @@
+# Secondary data, time series and geographic comparison
+
+**Analytical question:** How can we transform an official-looking data table into a valid comparison?
+
+**Curriculum source:** Paper-inspired: Exercise 14. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Import and document secondary data.
+- Calculate time and geographic summaries with appropriate weights.
+- Create monthly line and geographic bar charts.
+- Distinguish trends, seasonality and cross-sectional differences.
+
+## Conceptual foundations
+
+Secondary data have already been collected for another purpose. Inspect the source, variable definitions, dates, geographical coverage and revision history. Excel offers web-table import in supported editions; copy a documented CSV if the import feature is unavailable. A labour market indicator is useful for understanding regional conditions, but the same principles apply to visitor nights, arrivals and tourism employment.
+
+## Measurement and calculation
+
+Unemployment rate = unemployed / labour force. An unweighted mean of state rates treats all states equally; a national rate requires sum of unemployed / sum of labour force (or a labour-force-weighted average). Monthly average within a state should be described as the average of available months, not necessarily an annual official rate.
+
+$$
+\text{Combined rate}=\frac{\sum_i\text{Unemployed}_i}{\sum_i\text{Labour force}_i}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/19-secondary-time-series.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Region | Month | Unemployed | Labour_force |
+| --- | --- | --- | --- |
+| A | Jan | 600 | 10000 |
+| A | Feb | 550 | 10000 |
+| A | Mar | 500 | 10000 |
+| B | Jan | 2400 | 30000 |
+| B | Feb | 2100 | 30000 |
+| B | Mar | 1800 | 30000 |
+| C | Jan | 200 | 5000 |
+| C | Feb | 250 | 5000 |
+| C | Mar | 250 | 5000 |
+
+### Procedure in Excel
+
+1. E1 Rate; E2 `=IF(D2>0,C2/D2,"")`; fill down and format percent.
+
+   The unemployment rate divides unemployed persons by labour force (not total population). For A in January it is 600/10,000=.06. IF guards division by zero. Select E2:E10 and Home → Fill → Down, then Percentage.
+
+2. In G1:H1 enter Region and Average_rate; G2:G4=A,B,C; H2 `=AVERAGEIFS($E$2:$E$10,$A$2:$A$10,G2)`; fill down.
+
+   AVERAGEIFS averages the calculated rate E only for the region named in G2. Dollar signs keep all lookup ranges fixed while the region changes down the rows. fx → AVERAGEIFS lets you select average_range, criteria_range and criteria separately. The average is across the observed region-months, not necessarily a pooled multi-month labour-force rate.
+
+3. In J1:M1 enter Month, Total_unemployed, Total_labour_force, Weighted_rate; J2:J4=Jan,Feb,Mar. K2 `=SUMIFS($C$2:$C$10,$B$2:$B$10,J2)`; L2 `=SUMIFS($D$2:$D$10,$B$2:$B$10,J2)`; M2 `=K2/L2`; fill down. Add N2 `=AVERAGEIFS($E$2:$E$10,$B$2:$B$10,J2)` for unweighted mean.
+
+   SUMIFS sums unemployed and labour force separately where the Month column matches J2. Divide the two totals for the population-weighted rate. For January 3,200/45,000=7.11%; averaging 6%, 8% and 4% gives an equal-region 6%. Type formulas K2:N2 and fill down; N is the unweighted comparator.
+
+4. Insert line chart for monthly weighted rate and a horizontal bar chart for region averages. For real data use Data > Get Data > From Web where supported, inspect types, download date and source definitions. Do not automatically refresh a teaching dataset.
+
+   Select the monthly labels and weighted rates, Insert → Line. Select region and average rate, Insert → Bar. When using external public data, Data → Get Data/From Web availability differs by Excel platform; download the official CSV directly if necessary. Record source, extraction date and any changes to definitions.
+
+### Check your work
+
+January weighted rate 3,200/45,000 = 7.11%; equal-region mean (6%+8%+4%)/3 = 6%. February 2,900/45,000 = 6.44%; March 2,550/45,000 = 5.67%. Mean region rates A 5.50%, B 7%, C 4.67%.
+
+## Results and interpretation
+
+![Weighted and equal-region monthly rates compared.](figures/19.png){fig-alt="Weighted and equal-region monthly rates compared." width="95%"}
+
+The combined rate declines across these three months, and B has the highest average rate. The two weighting conventions produce different trends because larger regions contribute more to the combined labour force. No real geography or current unemployment claim is made: these are invented data.
+
+
+![Average monthly rate by region.](figures/39.png){fig-alt="Average monthly rate by region." width="95%"}
+
+A horizontal bar chart is particularly useful for ranking geographic categories; these are averages of three observed monthly rates, not official annual rates.
+
+## Assumptions and limitations
+
+- A mean of state rates is not the national rate unless the intended weighting is equal-state.
+- Monthly changes may reflect seasonality, revisions or sampling variability.
+- Three months are not enough to infer long-term trends.
+- Respect time-series dependence and compare definitions across regions.
+
+
+
+## Exercises
+
+1. Calculate March's equal-region mean.
+2. Why do weighted and unweighted January rates differ?
+3. Identify four metadata fields to record for real secondary data.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. (5%+6%+5%)/3 = 5.33%. 2. Region B has a bigger labour force and a higher rate. 3. Source URL, retrieval date, period, geography, unit, methodology or revision/version.
+
+</details>
+
+## Chapter summary
+
+- Document source and measurement definitions.
+- Aggregate numerators and denominators when computing combined rates.
+- Use charts to describe patterns, not to establish causes.

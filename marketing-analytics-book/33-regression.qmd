@@ -1,0 +1,104 @@
+# Simple linear regression
+
+**Analytical question:** How can we describe and predict a numerical outcome from a numerical predictor?
+
+**Curriculum source:** Extension: relationships, coefficients and predictions. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish outcome, predictor, fitted value and residual.
+- Estimate intercept, slope and R² in Excel.
+- Interpret regression output, residuals, uncertainty and extrapolation.
+- Distinguish prediction from causal effects and extend conceptually to multiple regression.
+
+## Conceptual foundations
+
+Regression fits a mathematical relationship. In simple linear regression, a line estimates the conditional mean outcome given a predictor. Ordinary least squares (OLS) chooses coefficients that minimise the sum of squared residuals. A fitted coefficient is an association under the model; causality requires assumptions and research design beyond fitting the line.
+
+## Measurement and calculation
+
+Model: Yᵢ=β₀+β₁Xᵢ+εᵢ. Fitted value Ŷ=b₀+b₁X; residual e=Y−Ŷ. Slope units: change in predicted outcome per one unit of X. R²=1−SSE/SST (with intercept). The intercept refers to X=0, possibly outside observed range. The usual standard errors and t-tests rely on appropriate independence and model assumptions; check residuals and unequal variance. Multiple regression includes additional predictors, and a slope describes conditional association holding included covariates fixed, not automatically a causal effect.
+
+$$
+\widehat y_i=b_0+b_1x_i,\qquad e_i=y_i-\widehat y_i
+$$
+
+## Excel application
+
+[Download the practice dataset](data/33-regression.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Campaign_spend_thousands | Sales_thousands |
+| --- | --- |
+| 1 | 13 |
+| 2 | 14 |
+| 3 | 19 |
+| 4 | 19 |
+| 5 | 23 |
+| 6 | 25 |
+| 7 | 26 |
+| 8 | 30 |
+
+### Procedure in Excel
+
+1. E1 Slope; E2 `=SLOPE(B2:B9,A2:A9)`; F1 Intercept; F2 `=INTERCEPT(B2:B9,A2:A9)`; G1 R_squared; G2 `=RSQ(B2:B9,A2:A9)`.
+
+   SLOPE returns the change in predicted Y for a one-unit increase in X. INTERCEPT returns predicted Y when X=0 (which may be outside the useful data range). RSQ returns squared Pearson correlation, which equals R² for a simple linear model with intercept. In E2 open fx → SLOPE, choose Known_y's B2:B9 and Known_x's A2:A9; repeat with INTERCEPT and RSQ. Both variables here are thousands of dollars; preserve that scale.
+
+2. C1 Predicted; C2 `=$F$2+$E$2*A2`; D1 Residual; D2 `=B2-C2`; copy through row 9. Compare `=SUM(D2:D9)` to zero (rounding tolerance).
+
+   Predicted sales = fixed intercept + fixed slope × observed spend. Residual = observed sales minus prediction; positive residual means actual exceeded fitted. Lock E2/F2 while copying rows. Select C2:D9 and Home → Fill → Down. In a separate cell SUM residuals should be nearly zero for OLS with an intercept.
+
+3. H2 `=FORECAST.LINEAR(5,B2:B9,A2:A9)`. Verify against the fitted equation.
+
+   FORECAST.LINEAR(x,known_y,known_x) returns the fitted value at x=5 (spend $5,000), not a guarantee or confidence interval. Verify by substituting 5 into the model equation. Avoid extrapolation beyond observed support.
+
+4. Select A:B; insert scatterplot, Add Trendline > Linear; display equation and R-squared. Create a separate residual-vs-fitted scatterplot (X=C, Y=D) with zero line.
+
+   Select A1:B9, Insert → Scatter; right-click the data series and Add Trendline, choose Linear, tick Display Equation on chart and Display R-squared value. Trendline labels may round coefficients; use full-precision cells for calculations. Create the residual chart with fitted values C and residuals D and a horizontal reference at 0; inspect systematic patterns.
+
+5. Optional: enable Analysis ToolPak if available; Data > Data Analysis > Regression, Input Y range B1:B9, X range A1:A9, select Labels, new sheet, residuals. Inspect coefficients, standard errors, confidence intervals, R² and ANOVA. Do not select ranges with blank or different row counts.
+
+   On Windows, File → Options → Add-ins → Manage Excel Add-ins → Go and tick Analysis ToolPak; on Mac, Tools → Excel Add-ins → Analysis ToolPak where available. Then Data → Data Analysis → Regression. Y is the outcome, X explanatory; select headers and Labels to avoid treating them as data. Choose New Worksheet Ply and Residuals. Read the coefficient, its standard error and interval, R², residuals and ANOVA; software output does not establish independent errors or causal identification.
+
+### Check your work
+
+Slope 2.393, intercept 10.357, R² 0.974. With spend in thousands of dollars, an extra $1,000 of spend is associated with approximately $2,393 higher predicted sales, not necessarily incremental revenue. Predicted sales at X=5 is $22,321. Slope standard error ≈ 0.159; usual two-sided p ≈ 0.00001 under model assumptions.
+
+## Results and interpretation
+
+![Scatterplot with OLS line and residual plot for the same observations.](figures/33.png){fig-alt="Scatterplot with OLS line and residual plot for the same observations." width="95%"}
+
+The fitted line summarises the observed association. Residuals are discrepancies between observed and modelled outcomes; systematic curves or increasing spread suggest model inadequacy. A high R² can coexist with omitted-variable bias, and does not guarantee prediction in new contexts. Distinguish confidence intervals for the mean from prediction intervals for a new observation.
+
+## Assumptions and limitations
+
+- Check functional form, independence, influential points and residual spread.
+- With repeated weekly observations, serial dependence can invalidate conventional standard errors.
+- Do not extrapolate far beyond the observed predictor range.
+- R² does not measure causality or guarantee out-of-sample accuracy.
+- Additional predictors may involve collinearity; controlling for consequences of the treatment can introduce bias.
+
+
+
+## Exercises
+
+1. Interpret slope in original dollar units.
+2. What is residual when actual sales are 23 at X=5?
+3. Why might a regression of advertising spend and sales be confounded?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. Associated change of $2,393 sales per additional $1,000 in spend. 2. 23−(10.357+2.393×5) = 0.679 thousand dollars (using unrounded coefficients). 3. Season, expected demand or campaign targeting may affect both spend and sales.
+
+</details>
+
+## Chapter summary
+
+- Specify outcome/predictor and units.
+- Estimate, plot, inspect residuals and validate prediction.
+- Association is not automatically a causal effect.

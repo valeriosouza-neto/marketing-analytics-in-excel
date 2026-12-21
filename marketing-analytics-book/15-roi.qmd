@@ -1,0 +1,96 @@
+# Direct marketing return on investment
+
+**Analytical question:** What response, conversion and average order value would make a campaign break even?
+
+**Curriculum source:** Paper-inspired: Exercise 11. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Model the response-to-purchase funnel.
+- Calculate cost per response, cost per customer, ROAS and ROI.
+- Identify break-even order value and interpret incremental contribution.
+
+## Conceptual foundations
+
+Direct marketing often starts with a set of contacts, only some of whom respond, and only some respondents buy. A model connects these stages to revenue and costs. An attributed purchase is not necessarily incremental: some customers may have purchased anyway. Use incremental contribution wherever estimating campaign return, or label the estimate as an attribution-based scenario.
+
+## Measurement and calculation
+
+Responses = contacts × response rate. Purchases = responses × purchase rate among responders. Revenue = purchases × average order value. Contribution = revenue × contribution margin. Net campaign contribution = contribution − campaign cost. ROI = net campaign contribution / campaign cost. ROAS = revenue / ad spend (not necessarily total campaign cost).
+
+$$
+\text{ROI}=\frac{\text{Incremental contribution}-\text{Campaign cost}}{\text{Campaign cost}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/15-roi.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Contacts | Campaign_cost | Response_rate | Purchase_given_response | Average_order | Contribution_margin |
+| --- | --- | --- | --- | --- | --- |
+| 10000 | 5000 | 0.08 | 0.25 | 100 | 0.4 |
+
+### Procedure in Excel
+
+1. G1 Responses: `=A2*C2`; H1 Purchases: `=G2*D2`; I1 Revenue: `=H2*E2`.
+
+   Multiply contacts by response probability to estimate responses; multiply responses by conditional purchase probability to estimate purchases. Revenue then multiplies purchases by average order value. For 10,000 contacts at 8% response and 25% purchase among responses: 800, 200, and $20,000. These are expected counts, not guaranteed outcomes.
+
+2. J1 Contribution: `=I2*F2`; K1 Net: `=J2-B2`; L1 ROI: `=IF(B2>0,K2/B2,"")`.
+
+   Multiply revenue by contribution margin to convert gross sales to contribution before campaign cost. Subtract campaign spend to obtain net contribution then divide by campaign spend to calculate ROI. The example gives 20,000×.40−5,000=3,000; 3,000/5,000=.60. Enter each chained formula in its designated row-2 cell.
+
+3. M1 Cost_response: `=IF(G2>0,B2/G2,"")`; N1 Cost_customer: `=IF(H2>0,B2/H2,"")`; O1 Break_even_order: `=IF(H2*F2>0,B2/(H2*F2),"")`.
+
+   Cost per response divides spend by responses; cost per customer divides spend by estimated purchases. Break-even order value rearranges revenue × margin = spending, solving for average order value with purchases and margin held constant. IF guards against a nonpositive denominator. For 200 purchases at 40% margin the required average order is 5,000/(200×.4)=62.50.
+
+4. Format rates and ROI as percentage. Change average order value from $100 to $60 then $120 and observe ROI. Use a separate scenario table with AOVs and formulas referencing expected purchases, margin and cost.
+
+   Use Home → Number → Percentage for rates and ROI. In a spare column list candidate order values (60, 100, 120); in the next column use `=($H$2*Q2*$F$2-$B$2)/$B$2` if Q holds candidate values. Fill down; chart candidates against ROI via Insert → Scatter. Changing a single assumption isolates its effect; it does not establish causal lift.
+
+### Check your work
+
+800 responses, 200 purchases, $20,000 revenue, $8,000 contribution, $3,000 net, ROI 60%. Cost/response $6.25; cost/customer $25. Break-even AOV = $62.50. For whole-dollar order amounts, $63 is the smallest strictly positive ROI under unchanged assumptions.
+
+## Results and interpretation
+
+![The direct campaign funnel: contacts, responses and purchases (linear zero-baseline counts).](figures/15.png){fig-alt="The direct campaign funnel: contacts, responses and purchases (linear zero-baseline counts)." width="95%"}
+
+A modeled 60% ROI means each campaign dollar generates $0.60 net incremental contribution if all modeled purchases are genuinely incremental. A high volume of cheap responses need not translate into profitable sales.
+
+
+![Expected marketing ROI under different average order values.](figures/36.png){fig-alt="Expected marketing ROI under different average order values." width="95%"}
+
+With 200 purchases, 40% contribution and $5,000 cost, the ROI crosses zero at $62.50 AOV. Notice how the response funnel links to the financial threshold.
+
+## Assumptions and limitations
+
+- Do not include total existing baseline revenue in incremental ROI.
+- Contribution margin should exclude campaign cost if that cost is subtracted separately.
+- Zero campaign cost gives an undefined ratio.
+- Attribution alone cannot establish incrementality; experiments or credible comparison designs are needed.
+
+
+
+## Exercises
+
+1. What is ROI at $60 AOV?
+2. What if the conversion among responders drops to 15%?
+3. Explain why a 4× ROAS does not imply 300% ROI.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. (200×60×.4−5000)/5000 = −4%. 2. 120 purchases, $4,800 contribution, ROI −4%. 3. ROAS compares revenue to advertising spend; ROI includes contribution margins and the relevant costs.
+
+</details>
+
+## Chapter summary
+
+- Model contacts, responses and conversions separately.
+- Subtract relevant campaign costs from incremental contribution.
+- State whether outcomes are attributed or causally estimated.

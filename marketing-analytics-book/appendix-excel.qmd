@@ -1,0 +1,123 @@
+# Excel operations and reference
+
+## Before opening a dataset
+
+1. Download the chapter CSV and store an untouched copy.
+2. In Excel, use File > Open or Data > From Text/CSV to inspect the delimiter and types. Preserve identifiers such as leading-zero codes as text.
+3. Save as .xlsx. CSV retains tabular values only, not additional sheets, charts, formatting, formulas or data validation.
+4. Keep three areas: **Raw data**, **Calculations**, **Summary/figure**. For simple examples, work on the same tab as instructed.
+5. Never enter data over a formula you need. Use a clear colour for editable scenario inputs and record assumptions.
+
+## Navigating a worksheet
+
+The worksheet is a grid. Columns use letters and rows use numbers. Select a cell by clicking it or type its address into the Name Box (usually left of the formula bar) and press Enter. The formula bar shows the selected cell's underlying value or formula, which can differ from the displayed rounded value.
+
+![Schematic worksheet showing an active cell, formula bar, input references and a fill handle. Not a screenshot.](figures/excel/cell-references.png){width="95%"}
+
+### Entering a calculation with the mouse
+
+For the portfolio example, column B contains own sales and column C the largest competitor's sales. Calculate relative market share in F2:
+
+1. Click F1 and type Relative_share. Press Enter.
+2. Click F2 and type an equals sign.
+3. Click B2. Excel inserts the cell reference B2 into the formula.
+4. Type a slash, then click C2.
+5. Press Enter. Excel evaluates the formula and displays 1.8. Click F2 again to inspect the underlying formula in the formula bar.
+6. Select F2:F5 and use Home → Fill → Down. Alternatively, select F2 and drag its small bottom-right fill handle through F5. F3 should now refer to B3 and C3.
+
+### Understanding the Insert Function dialog
+
+Functions differ from arithmetic operators: a function has a name and takes arguments inside parentheses. To calculate SUM for C2:E2:
+
+1. Select the destination cell.
+2. Click the fx button beside the formula bar or choose Formulas → Insert Function.
+3. Search for SUM and select it. A function-arguments dialog appears in desktop Excel.
+4. In the first numeric argument, select C2:E2 directly in the worksheet (the range may be selected using a small collapse-range button).
+5. Confirm the range, review the result and click OK.
+
+A function's arguments are separated by commas in the English examples; regional settings can require semicolons. A colon denotes the continuous range between its endpoints. A quotation mark encloses literal text, including a criterion such as "Yes". Functions such as IF may contain another function as an argument. Menu placement may vary by operating system or Excel edition.
+
+### Copying formulas accurately
+
+- A relative reference changes as it is copied. For example, B2 becomes B3 when filled down one row.
+- An absolute reference locks a cell. A mixed reference locks only a row or a column. A dollar sign before the relevant letter or number denotes the lock, not money.
+- A percentage is a decimal stored and displayed differently: typing 15% stores .15. If the source stores 15 as a 0–100 rating or percentage-point value, do not apply percentage formatting to it.
+- After using the fill handle or Home → Fill, click the first and last calculated cells to confirm references changed as intended.
+
+### Using the ribbon for common analyses
+
+| Task | Excel route | Inspect before accepting |
+|---|---|---|
+| Sum or average | Home → AutoSum dropdown; or fx | Correct source range; missing records |
+| Sort or filter | Data → Sort/Filter; or table header arrow | Entire records move together; filters do not delete |
+| Validation | Data → Data Validation | Allowed type, bounds, error alert |
+| Format a percentage | Home → Number → Percentage | Input is a fraction, not already multiplied by 100 |
+| Plot categories | Insert → Column or Bar | Labels and zero baseline |
+| Plot two numeric variables | Insert → Scatter | Correct X and Y ranges |
+| Edit chart | Chart Design → Select Data/Add Chart Element | Series, axis labels, units and intervals |
+| Summarise groups | Insert → PivotTable | Source range and Values aggregation (Sum/Count/Average) |
+| Sensitivity target | Data → What-If Analysis → Goal Seek | Formula output cell, target, variable input |
+| Regression (desktop) | Data → Data Analysis → Regression | ToolPak enabled; matched X/Y rows and labels |
+
+In web or Mac editions, some desktop-only options may be absent. Use the equivalent standard formula or manual chart steps specified in the chapters. Consult the [Microsoft Excel support documentation](https://support.microsoft.com/excel) for your installed version.
+
+## Formula reference
+
+| Function or operator | Example | Purpose |
+|---|---|---|
+| Arithmetic operators | `=B2*C2`, `=C2/B2-1` | Multiply, divide, calculate change |
+| Relative reference | `=A2*B2` | Changes with copied location |
+| Absolute reference | `=B2*$F$2` | Fixed scenario input |
+| Mixed reference | `=C2/$B2` | Lock column B, allow row to change |
+| SUM / AVERAGE | `=SUM(B2:B10)` | Aggregate; note missing/non-numeric values |
+| COUNT / COUNTA | `=COUNT(B2:B10)` | Count numeric cells / nonempty cells |
+| COUNTIF / COUNTIFS | `=COUNTIF(B2:B10,"Yes")` | Conditional counts |
+| SUMIFS | `=SUMIFS(C2:C10,B2:B10,"A")` | Conditional sums |
+| AVERAGEIFS | `=AVERAGEIFS(C2:C10,B2:B10,"A")` | Conditional average |
+| IF / AND / OR | `=IF(B2>0,C2/B2,"")` | Conditions; handle undefined denominator |
+| MAX / MIN | `=MAX(B2:B10)` | Extreme values |
+| MAXIFS | `=MAXIFS(C2:C10,B2:B10,E2)` | Conditional maximum |
+| XLOOKUP | `=XLOOKUP(E2,A2:A8,B2:B8,"")` | Exact-match lookup; newer Excel |
+| VLOOKUP | `=VLOOKUP(E2,A2:C8,2,FALSE)` | Exact vertical lookup |
+| DATE / TEXT / HOUR | `=TEXT(B2,"mmmm")` | Date and time transformations |
+| WEEKDAY | `=WEEKDAY(B2,2)` | Monday=1, Sunday=7 |
+| ROUND / ROUNDUP | `=ROUNDUP(B2,0)` | Display or count thresholds |
+| MEDIAN / STDEV.S | `=STDEV.S(B2:B10)` | Sample centre and dispersion |
+| CORREL | `=CORREL(B2:B10,C2:C10)` | Pearson linear association |
+| SLOPE / INTERCEPT / RSQ | `=SLOPE(C2:C10,B2:B10)` | Simple linear regression |
+| FORECAST.LINEAR | `=FORECAST.LINEAR(5,C2:C10,B2:B10)` | Fitted outcome for X=5 |
+| NORM.S.DIST | `=NORM.S.DIST(1.96,TRUE)` | Standard normal CDF |
+| T.DIST.2T | `=T.DIST.2T(ABS(t),df)` | Two-sided Student t tail; t and df are illustrative names |
+
+## Percentage conventions
+
+If a rate is 0.25, percentage formatting displays 25%. Do not multiply by 100 again. Use 0–100 numbers only when clearly deliberate, such as NPS points, rating points or an axis explicitly in percentage points. Distinguish a 1-percentage-point increase from a 1% relative increase.
+
+## Checking errors
+
+| Symptom | Investigate |
+|---|---|
+| #DIV/0! | Zero or empty denominator; undefined ratio should not be treated as zero |
+| #VALUE! | Text in a numeric input, invalid type or incompatible range |
+| #REF! | Deleted or displaced referenced cells |
+| #N/A | Failed lookup, unavailable estimate or intentionally missing result |
+| #NAME? | Misspelled function, undefined named range or unsupported function |
+| #### | Column too narrow or date/time display issue |
+| Wrong value but no error | Incorrect definition, shifted cells, hidden rows, duplication, wrong aggregation |
+
+Compare raw counts, sums, allowed ranges, denominators, first and last copied formulas, expected units, sorting integrity, and charts' inputs. An IF guard should expose an undefined ratio rather than silently conceal an input problem.
+
+## Chart selection
+
+| Goal | Good default |
+|---|---|
+| Compare categories | Bar or column; zero baseline |
+| Describe over time | Line with chronological x-axis |
+| Show relationship | Scatterplot (quantitative x and y) |
+| Show three quantitative variables | Bubble chart with area encoding |
+| Show part-to-whole for few categories | Labelled pie or stacked bar |
+| Show uncertainty | Dot and interval / error bars |
+| Show cohort-age rates | Heatmap where unobserved values stay blank |
+| Show distribution | Histogram, dot plot, box plot |
+
+Use titles, axis labels, units, comparison periods, accessible colours, and a legend only when it assists interpretation. Add uncertainty when relevant.

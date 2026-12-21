@@ -1,0 +1,96 @@
+# Reach, frequency and advertising schedules
+
+**Analytical question:** How can media placements achieve exposure within a budget?
+
+**Curriculum source:** Paper-inspired: Exercise 10. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish reach, frequency, ratings and gross rating points.
+- Calculate GRPs and cost per rating point.
+- Build a constrained schedule using lookup formulas and validation.
+
+## Conceptual foundations
+
+Reach measures unique audience coverage; frequency measures average exposure count among those reached. Gross rating points (GRPs) aggregate exposures expressed relative to the target population. Multiple schedules can yield identical GRPs with different reach/frequency combinations. A rating point is one percent of the defined population for a placement.
+
+## Measurement and calculation
+
+GRP = reach expressed on a 0–100 scale × average frequency = sum of placement ratings × spots. Spend = sum(cost per spot × spots). Cost per rating point = spend / GRPs. Do not multiply percentages twice; if ratings are stored as fractions, multiply the resulting summed fraction by 100 to express rating points.
+
+$$
+\text{GRP}=\text{Reach (0--100)}\times\text{Average frequency}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/14-grp.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Show | Rating_points | Cost_per_spot | Spots |
+| --- | --- | --- | --- |
+| A | 20 | 10000 | 2 |
+| B | 15 | 7500 | 2 |
+| C | 12 | 7000 | 1 |
+| D | 10 | 6000 | 2 |
+| E | 8 | 5000 | 0 |
+| F | 5 | 3500 | 0 |
+
+### Procedure in Excel
+
+1. In D2:D7 apply whole-number validation 0–4. E1 GRPs: `=B2*D2`; F1 Spend: `=C2*D2`; fill down.
+
+   Select D2:D7, Data → Data Validation → Whole number between 0 and 4. Each show has a rating per spot, so GRPs = rating points × slots (e.g., 20 × 2 = 40); spending = cost per spot × slots. Copy E2:F2 down. Rating points are already on the 0–100 scale.
+
+2. In E8 enter `=SUM(E2:E7)`; F8 `=SUM(F2:F7)`; G8 `=IF(E8>0,F8/E8,"")` for CPP.
+
+   SUM combines total gross points and total spending; cost per point (CPP) divides dollars by points, not audience members. Because total exposure is gross, the same person may be counted more than once. In E8 and F8 select Home → AutoSum and verify ranges exclude totals.
+
+3. In I2 enter a dropdown using Data Validation > List and source A2:A7. J2 `=XLOOKUP(I2,$A$2:$A$7,$B$2:$B$7,"")`; K2 look up cost with C range. For older Excel use `=VLOOKUP(I2,$A$2:$C$7,2,FALSE)` and index 3 for cost.
+
+   Click I2, Data → Data Validation, choose List and set Source to `=$A$2:$A$7`. Select a show from the dropdown. XLOOKUP searches the selected show in the fixed show range, returns its rating from the parallel rating range and returns blank if missing; use `=XLOOKUP(I2,$A$2:$A$7,$C$2:$C$7,"")` for cost. VLOOKUP uses the first column as key, the numeric column position as return field and FALSE for exact matching.
+
+4. Try alternative spot counts subject to total budget $60,000, no more than four distinct shows, and at most four spots per show. Add a COUNTIF(D2:D7,">0") check and compare total GRPs.
+
+   COUNTIF counts shows receiving more than zero spots; enter `=COUNTIF(D2:D7,">0")` in a spare cell. Adjust spot counts and check spend, active shows, and total GRPs. To optimise formally in desktop Excel with Solver available, maximise E8 by changing D2:D7 with integer 0–4 bounds and budget/active-show constraints (the discontinuous COUNTIF constraint needs suitable modelling or Solver method). Manual feasible plans are adequate for this exercise.
+
+### Check your work
+
+Initial schedule: 40+30+12+20 = 102 GRPs, cost $54,000, CPP $529.41, four active shows. Another feasible plan A=2, B=3, C=1, D=1 costs $55,500 and yields 107 GRPs. The task is to explore schedules, not assert global optimality without solving the constrained problem.
+
+## Results and interpretation
+
+![Equal 160 GRPs can correspond to different reach and frequency combinations.](figures/14.png){fig-alt="Equal 160 GRPs can correspond to different reach and frequency combinations." width="95%"}
+
+Two campaigns with reach 80% and frequency 2 versus reach 40% and frequency 4 both produce 160 GRPs. Aggregate exposure cannot determine unique audience without overlap information. The figure depicts the different proportions reached, not individuals' exact exposure histories.
+
+## Assumptions and limitations
+
+- GRP can exceed 100 because exposures repeat.
+- Ratings are estimates and may not represent actual attention.
+- Exposure, conversion and incremental sales are distinct.
+- A schedule that maximises GRP may not optimise profit or target audience fit.
+
+
+
+## Exercises
+
+1. Calculate GRPs for 60% reach and frequency 2.5.
+2. How much does one extra A spot cost and add?
+3. If you add one B spot and remove one D spot, does the original schedule stay within $60,000?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 150 GRPs. 2. $10,000 and 20 GRPs. 3. Cost $55,500, GRPs 107: yes, with four active shows.
+
+</details>
+
+## Chapter summary
+
+- GRPs represent total exposure rather than unique reach.
+- Use lookup, validation and budget constraints to build a schedule.
+- Interpret exposure alongside campaign outcomes.

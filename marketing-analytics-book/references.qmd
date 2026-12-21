@@ -1,0 +1,34 @@
+# References and further reading {.unnumbered}
+
+## Foundational source and supplementary material
+
+Weathers, D., & Swain, S. D. (2024). A scaffolded learning approach to increasing student comfort with Microsoft Excel. *Journal of Marketing Analytics, 12*, 198–208. https://doi.org/10.1057/s41270-024-00306-1
+
+Weathers and Swain's online supplementary appendix (2024), 59 pages, is linked under “Supplementary Information” at the [publisher's article page](https://link.springer.com/article/10.1057/s41270-024-00306-1). The appendix was consulted to map the original exercises. Its original course files are not supplied or reproduced here.
+
+## Topic-specific readings and documentation
+
+- Bass, F. M. (1969). A new product growth model for consumer durables. *Management Science, 15*(5), 215–227. [Original article record](https://ideas.repec.org/a/inm/ormnsc/v15y1969i5p215-227.html); [2004 reprint](https://doi.org/10.1287/mnsc.1040.0264). (Chapter 12.)
+- Boston Consulting Group. (n.d.). [What is the growth share matrix?](https://www.bcg.com/about/overview/our-history/growth-share-matrix). (Chapter 8.)
+- Bain & Company. (n.d.). [Measuring your Net Promoter Score](https://www.netpromotersystem.com/about/measuring-your-net-promoter-score/). (Chapter 27; calculation and categories.)
+- OpenStax. (2022). *Principles of Economics 3e*, Section 5.1: [Price elasticity of demand and price elasticity of supply](https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply). (Chapter 24.)
+- Wasserstein, R. L., & Lazar, N. A. (2016). The ASA's statement on p-values: Context, process, and purpose. *The American Statistician, 70*(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108 (Chapters 31–34.)
+- Microsoft Support. (n.d.). [Create a PivotTable to analyse worksheet data](https://support.microsoft.com/en-au/excel/get-started/create-a-pivottable-to-analyze-worksheet-data). (Chapters 16–20.)
+- Microsoft Support. (n.d.). [CORREL function](https://support.microsoft.com/en-us/excel/functions/correl-function). (Chapter 31.)
+- Microsoft Support. (n.d.). [SLOPE function](https://support.microsoft.com/en-au/excel/functions/slope-function). (Chapter 33.)
+
+## Additional Excel learning resources
+
+- Microsoft Support. (n.d.). [Fill a formula down into adjacent cells](https://support.microsoft.com/en-us/excel/fill-a-formula-down-into-adjacent-cells).
+- Microsoft Support. (n.d.). [Insert Function in Excel](https://support.microsoft.com/en-us/excel/insert-function-in-excel).
+- Microsoft Support. (n.d.). [Load the Analysis ToolPak in Excel](https://support.microsoft.com/en-us/excel/load-the-analysis-toolpak-in-excel).
+- Harrer, M., Cuijpers, P., Furukawa, T. A., & Ebert, D. D. (2021). *Doing Meta-Analysis with R: A Hands-On Guide*. Chapman & Hall/CRC Press. [Online guide](https://doing-meta.guide/). (Reference for online textbook organisation, not the source of the marketing examples.)
+
+## Publishing and technical resources
+
+- Quarto. (n.d.). [Creating a book](https://quarto.org/docs/books/).
+- Quarto. (n.d.). [Book structure](https://quarto.org/docs/books/book-structure.html).
+- Quarto. (n.d.). [GitHub Pages publishing](https://quarto.org/docs/publishing/github-pages.html).
+- GitHub Docs. (n.d.). [Configuring a publishing source for a GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+These references support the foundational approaches and selected definitions. Numerical examples, images, explanations, exercises and practice datasets are original synthetic teaching materials, not published empirical research.

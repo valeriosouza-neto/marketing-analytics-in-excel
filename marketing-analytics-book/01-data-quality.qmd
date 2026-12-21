@@ -1,0 +1,101 @@
+# Data organisation, cleaning and validation
+
+**Analytical question:** How can we trust our results if the data entering the spreadsheet are wrong?
+
+**Curriculum source:** Paper-inspired: Exercise 1. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Identify observations, variables and units.
+- Distinguish missing, invalid and unusual values.
+- Sort and filter without breaking row integrity.
+- Apply data validation and document cleaning decisions.
+
+## Conceptual foundations
+
+Imagine a tourism retailer recording monthly sales, store size and customer feedback. A misplaced decimal or a score outside the permitted scale can change a ranking. Before calculating anything, identify the **unit of observation**: here, one store. A variable records a property of that observation. Numerical variables can be counts or measured quantities; categorical variables describe groups. An identifier is a label, not a quantity to average.
+
+A tidy table has one header, one record per row, consistent units, no merged cells, and no subtotals mixed into raw records. Preserve an untouched copy of the input; keep corrections in a separate working sheet and record their reason.
+
+## Measurement and calculation
+
+**Validation** enforces a rule at entry; **cleaning** investigates data already collected. Missing is not the same as zero. For a valid 1–7 satisfaction scale, neither 0 nor 9 is permissible, while a blank means there is no recorded score. Investigate before correcting or excluding. Use unique identifiers to check duplication; do not assume that two customers with identical values are the same person.
+
+## Excel application
+
+[Download the practice dataset](data/01-data-quality.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Store | Area_m2 | Jan_revenue | Feb_revenue | Mar_revenue | Satisfaction_1to7 |
+| --- | --- | --- | --- | --- | --- |
+| S01 | 80 | 12000 | 13000 | 15000 | 6 |
+| S02 | 120 | 25000 | 24000 | 26000 | 5 |
+| S03 | 100 | 18000 | 17500 | 19000 | 9 |
+| S04 | 50 | 9000 | 11000 | 10000 | — |
+| S05 | 150 | 30000 | 32000 | 29000 | 7 |
+| S06 | 90 | 16000 | 16500 | 17000 | 4 |
+
+### Procedure in Excel
+
+1. Select the input table and choose Insert > Table; confirm My table has headers. Save a separate raw copy.
+
+   Click any cell in the raw range A1:F7; go to **Insert → Table** (or Home → Format as Table), check the range and confirm the first row contains headers. A table gives each field a name and applies sorting/filtering to whole records. Retain the unaltered CSV separately.
+
+2. Select B2 and use View > Freeze Panes to retain both headers and identifiers. Sort by Area_m2, selecting the entire table. Use Data > Filter to display areas greater than 90 m².
+
+   Click B2 rather than A1 because Freeze Panes preserves the rows above and columns to the left of the selected cell. Open the Area_m2 header arrow, choose Sort Smallest to Largest, then Number Filters → Greater Than and enter 90. Record the number of visible stores, then clear the filter before subsequent calculations. Do not sort a single variable independently of the other columns.
+
+3. Select F2:F7, choose Data > Data Validation and set Whole number between 1 and 7. Allow blank if appropriate. Existing invalid entries still need investigation.
+
+   Use the Name Box to the left of the formula bar: type F2:F7 and press Enter. On the Data tab choose Data Validation; under Settings choose Whole number, between, minimum 1, maximum 7. Under Error Alert choose Stop. This prevents many future invalid entries, but does not retroactively repair the existing score of 9. Set Ignore blank according to the measurement protocol.
+
+4. Add G1: Data_check. In G2 enter `=IF(F2="","Missing",IF(AND(ISNUMBER(F2),F2>=1,F2<=7),"Valid","Investigate"))`; fill through G7.
+
+   The first IF tests whether F2 is empty and labels it Missing. If not, AND tests three conditions simultaneously: the entry must be numeric, at least 1, and at most 7. The inner IF labels all three true conditions Valid and other entries Investigate. Enter the formula into G2, not G1 (the label). To copy, select G2:G7 and choose Home → Fill → Down, or drag the small square at G2's bottom-right corner.
+
+5. Apply conditional formatting to G2:G7 to highlight Investigate. Record a decision separately; never silently change the 9 to 7.
+
+   Select G2:G7, Home → Conditional Formatting → Highlight Cells Rules → Text that Contains. Enter Investigate and select a contrasting format. Repeat for Missing if desired. The colour gives an audit cue; it is not an instruction to delete the row.
+
+### Check your work
+
+S03 has an invalid value, S04 has a missing value, and four scores are valid. There are six observations, not six usable satisfaction scores. Store S05 has the highest March revenue ($29,000). Sorting does not change that result if the entire table moves together.
+
+## Results and interpretation
+
+![Four valid scores, one missing score and one out-of-range score.](figures/01.png){fig-alt="Four valid scores, one missing score and one out-of-range score." width="95%"}
+
+The chart counts validity statuses, not customer satisfaction. It makes the different problems visible so you can investigate their sources. A valid score is not necessarily a truthful measure: validity rules cannot detect a valid number entered for the wrong store.
+
+## Assumptions and limitations
+
+- A missing value is not automatically zero.
+- An unusually high but permissible sale may be genuine; check the source rather than deleting it.
+- Filters hide records rather than delete them, and many ordinary formulas still include hidden rows.
+- If the original data cannot be verified, document how you handled the problem.
+
+
+
+## Exercises
+
+1. Identify what one row represents and name one numerical and one categorical variable.
+2. Use a filter to show stores larger than 90 m². How many are visible?
+3. Try entering 8 into a validated blank cell. Explain what validation does and does not prove.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. One store; revenue is numeric, Store is an identifier.
+2. Three stores (S02, S03, S05).
+3. Excel should reject the value if the Stop alert is active; validation detects rule violations, not accuracy within the allowed range.
+
+</details>
+
+## Chapter summary
+
+- Keep a raw copy and a reasoned cleaning log.
+- Use validation, filtering and conditional formatting as separate tools.
+- Never confuse missing values with numeric zero.

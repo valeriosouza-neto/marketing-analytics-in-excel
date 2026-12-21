@@ -1,0 +1,94 @@
+# Market share and relative market share
+
+**Analytical question:** How strong is a brand compared with the market and its largest competitor?
+
+**Curriculum source:** Paper-inspired: Exercise 5. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Define a market and calculate unit or value share.
+- Distinguish market share from relative share.
+- Interpret shares and verify their denominator.
+
+## Conceptual foundations
+
+A company can sell many units but capture little of a large market. Market share locates its performance within a competitive category. Specify the product category, geography, period and unit of analysis. Value share can differ from unit share because premium brands earn more per unit.
+
+## Measurement and calculation
+
+Market share = focal firm sales / total market sales. Relative market share = focal firm sales / largest **other** competitor's sales, using the same definition. Relative share is a ratio, not a percentage-point difference; the market leader may have a ratio above one.
+
+$$
+\text{Market share}=\frac{\text{Brand sales}}{\text{Market sales}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/06-market-share.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Brand | Units |
+| --- | --- |
+| A | 3000 |
+| B | 4000 |
+| C | 2000 |
+| D | 1000 |
+
+### Procedure in Excel
+
+1. C1 Share: `=IF(SUM($B$2:$B$5)>0,B2/SUM($B$2:$B$5),"")`; fill down. Format as Percentage.
+
+   SUM adds all four brands' unit sales. The locked range `$B$2:$B$5` stays fixed as the formula moves down, whereas B2 changes to B3 etc. With total units 10,000, A's share is 3,000/10,000 = .30, displayed as 30%. Select C2:C5 and Home → Fill → Down, then Percentage.
+
+2. D1 Largest_other: in D2 enter `=MAX(B3:B5)` for A; for B, `=MAX(B2,B4:B5)` in D3. In D4 enter `=MAX(B2:B3,B5)`; in D5 enter `=MAX(B2:B4)`. Alternatively, use MAXIFS with Brand criteria excluding the current brand.
+
+   MAX returns the largest value among the specified cells. The focal brand must be excluded, even when it is the market leader. For B (4,000), evaluate the other three rows: MAX of 3,000, 2,000 and 1,000 is 3,000, not 4,000. Use fx → MAX and select the ranges excluding the focal cell, or use MAXIFS with a not-equal brand condition. Do not fill the hand-selected exclusion ranges down blindly.
+
+3. E1 Relative_share; E2 `=IF(D2>0,B2/D2,"")`; fill down. Reconcile C2:C5 to 100% with SUM.
+
+   Relative share is not the same as the percentage of the total market: B has 4,000/3,000 = 1.333, meaning 1.33 times the largest rival's sales. A value below 1 indicates sales below its benchmark. To verify market share select a vacant cell, enter SUM of C2:C5 and check 100%.
+
+4. Select Brand and Share and insert a pie or bar chart. Use direct labels and clearly state that this covers all four brands.
+
+   Select brands A1:A5 and shares C1:C5, then Insert → Pie or Insert → Bar. Use Chart Design → Add Chart Element → Data Labels to show categories and values. Confirm the categories are mutually exclusive and exhaustive before selecting a pie chart.
+
+### Check your work
+
+A: 30% share, relative 0.75. B: 40% share, relative 1.33 (4,000 / 3,000). C: 20%, relative 0.50. D: 10%, relative 0.25. Market units = 10,000.
+
+## Results and interpretation
+
+![The four brands account for the complete illustrative market.](figures/06.png){fig-alt="The four brands account for the complete illustrative market." width="95%"}
+
+A sells three quarters as many units as B. B sells about 1.33 times as many units as its closest competitor A. Shares sum to 100% only when the data cover the same mutually exclusive, exhaustive market.
+
+## Assumptions and limitations
+
+- A brand's share can rise while its own sales fall if total market sales fall faster.
+- Market definition matters; a national segment is not necessarily a local segment.
+- Missing competitors distort the denominator.
+- Revenue share should not be compared directly with unit share.
+
+
+
+## Exercises
+
+1. If A sells 3,500 units and others remain unchanged, what is its share?
+2. Why is B's relative share not 1?
+3. What might make a value share exceed a unit share?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 3,500 / 10,500 = 33.33%. 2. B's benchmark is the largest other firm, A. 3. A higher average selling price than competing products.
+
+</details>
+
+## Chapter summary
+
+- Define the market before dividing.
+- Use relative share to compare with a competitor, not the entire market.
+- Reconcile total shares and distinguish units from value.

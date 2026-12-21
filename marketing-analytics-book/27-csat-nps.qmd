@@ -1,0 +1,96 @@
+# Customer satisfaction and Net Promoter Score
+
+**Analytical question:** How can we summarise customer feedback without concealing its distribution?
+
+**Curriculum source:** Extension: customer experience metrics. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Calculate mean satisfaction, top-box proportions and NPS.
+- Correctly classify NPS promoters, passives and detractors.
+- Report denominators, response distributions and limitations.
+
+## Conceptual foundations
+
+Satisfaction assesses an experience using a specified question and scale. CSAT can be operationalised as a top-box or top-two-box proportion if stated in advance. NPS asks likelihood of recommendation from 0–10 and subtracts the detractor percentage from the promoter percentage. They measure different constructs; recommendation intention is not observed word of mouth.
+
+## Measurement and calculation
+
+CSAT (here 4 or 5 on a 1–5 scale) = count of scores ≥4 / valid responses. NPS = 100 × (number of 9–10 responses − number of 0–6 responses) / number of valid 0–10 responses. Scores 7–8 are passives and remain in the denominator. The NPS range is −100 to +100 points (not percent).
+
+$$
+\text{NPS}=100\frac{n_{9-10}-n_{0-6}}{n_{0-10}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/27-csat-nps.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Respondent | Satisfaction_1to5 | Recommend_0to10 |
+| --- | --- | --- |
+| 1 | 5 | 10 |
+| 2 | 4 | 9 |
+| 3 | 5 | 9 |
+| 4 | 3 | 8 |
+| 5 | 4 | 7 |
+| 6 | 2 | 5 |
+| 7 | 1 | 2 |
+| 8 | 5 | 10 |
+| 9 | 4 | 8 |
+| 10 | 3 | 6 |
+
+### Procedure in Excel
+
+1. D1 NPS_group: `=IF(C2="","Missing",IF(OR(C2<0,C2>10),"Invalid",IF(C2>=9,"Promoter",IF(C2>=7,"Passive","Detractor"))))`; fill down. Check scales and valid responses first.
+
+   The first IF tests for missing recommendation; OR checks values below 0 or above 10. The following IFs assign 9–10 Promoter, 7–8 Passive, and 0–6 Detractor. Example C2=10 → Promoter; 8 → Passive. Use Data → Data Validation → Whole number 0–10 to prevent invalid future entries; audit existing data including noninteger/nonnumeric values before applying the classification. Click D2, enter the nested IF, and fill down.
+
+2. F2 `=AVERAGE(B2:B11)`; F3 `=COUNTIF(B2:B11,">=4")/COUNT(B2:B11)` (valid range verified); F4 `=100*(COUNTIF(D2:D11,"Promoter")-COUNTIF(D2:D11,"Detractor"))/(COUNTIF(D2:D11,"Promoter")+COUNTIF(D2:D11,"Passive")+COUNTIF(D2:D11,"Detractor"))`.
+
+   AVERAGE gives the mean satisfaction score. COUNTIF with criterion >=4 counts top-two-box ratings; COUNT counts numeric observations after verifying valid 1–5 values. NPS = 100×(promoter count − detractor count)/(all three valid group counts). The 100 expresses score in points, so do not apply Percentage to NPS. Use fx → COUNTIF: select range then enter criterion, or build three separate group-count cells and use their sum as denominator.
+
+3. Use COUNTIF to count each group and build a 100% stacked or ordinary bar chart for promoter/passive/detractor composition. Show n and the original distribution if comparing groups.
+
+   Create group rows with Count formulas e.g. `=COUNTIF($D$2:$D$11,H2)` where H2 holds Promoter, then fill for Passive and Detractor. Select group and count columns, Insert → Bar. For a 100% stacked bar make one row with three group counts as separate series. Include n and the response scale.
+
+### Check your work
+
+Mean satisfaction = 3.6/5. Top-two-box CSAT = 6/10 = 60%. Promoters 4, passives 3, detractors 3; NPS = 100×(4−3)/10 = +10 points. Sample size is ten valid responses.
+
+## Results and interpretation
+
+![Composition of recommendation ratings in the illustrative survey.](figures/27.png){fig-alt="Composition of recommendation ratings in the illustrative survey." width="95%"}
+
+NPS +10 indicates 10 percentage points more promoters than detractors, not that 10% of customers are loyal. Two groups with equal NPS may have different proportions of passives. Small samples and response bias can make metrics unstable.
+
+## Assumptions and limitations
+
+- Do not silently change scale or top-box cutoffs; compare consistent instruments.
+- Non-response, survey timing and sample composition can bias results.
+- Do not equate recommendation intention with actual behaviour.
+- Report distributions and uncertainty; avoid universal benchmarks across unrelated industries.
+
+
+
+## Exercises
+
+1. A group has 50 promoters, 20 passives, 30 detractors. What is NPS?
+2. What if all respondents are passive?
+3. Explain why mean satisfaction and NPS can move differently.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. +20 points. 2. 0 points, but this differs from an even split of promoters and detractors. 3. Different questions and transformations measure different aspects of experience.
+
+</details>
+
+## Chapter summary
+
+- Define the question, scale, valid denominator and cutoffs.
+- Classify all valid NPS respondents, including passives.
+- Report counts and distributions alongside summaries.

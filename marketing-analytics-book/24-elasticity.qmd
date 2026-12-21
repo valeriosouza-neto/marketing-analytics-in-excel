@@ -1,0 +1,88 @@
+# Price elasticity of demand
+
+**Analytical question:** How responsive is quantity demanded to a change in price?
+
+**Curriculum source:** Extension: consumer price sensitivity; related to Exercise 9. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Compute signed price elasticity using midpoint percentages.
+- Distinguish elastic, unit elastic and inelastic demand.
+- Explain revenue implications and why observational elasticity is not necessarily causal.
+
+## Conceptual foundations
+
+Price elasticity summarises the relative responsiveness of quantity demanded to price. For standard downward-sloping demand, elasticity is negative. Its absolute magnitude describes sensitivity: more than one is elastic, less than one inelastic. Elasticity depends on the period, product category, substitutes, consumers and range of prices.
+
+## Measurement and calculation
+
+Midpoint (arc) elasticity: E = [(Q₂−Q₁)/((Q₂+Q₁)/2)] ÷ [(P₂−P₁)/((P₂+P₁)/2)]. The midpoint method avoids different values when reversing the two points. Point elasticity is (dQ/dP) × (P/Q) for a differentiable demand curve. The simple two-point calculation does not hold other determinants of demand constant by itself.
+
+$$
+E=\frac{(Q_2-Q_1)/[(Q_2+Q_1)/2]}{(P_2-P_1)/[(P_2+P_1)/2]}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/24-elasticity.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Scenario | Price | Units |
+| --- | --- | --- |
+| Original | 100 | 1000 |
+| Higher price | 120 | 800 |
+
+### Procedure in Excel
+
+1. D1 Revenue; D2 `=B2*C2`; copy to D3. In F2 compute midpoint quantity change `=(C3-C2)/AVERAGE(C2:C3)`; F3 midpoint price change `=(B3-B2)/AVERAGE(B2:B3)`.
+
+   Price multiplied by quantity produces revenue. The midpoint quantity change divides the change (800−1,000) by the average of those two quantities (900); the midpoint price change divides 120−100 by average price 110. The midpoint avoids choosing one direction's starting base. Enter F2/F3 as formulas or use fx → AVERAGE for each denominator. Format both as Percentage.
+
+2. F4 `=IF(F3<>0,F2/F3,"")`. Format F2:F3 as percentage, F4 as number (signed elasticity).
+
+   Elasticity divides proportional quantity change by proportional price change (−.2222/.1818 ≈ −1.22). IF checks price change is not zero; the result is a unitless signed ratio. Absolute magnitude exceeding 1 is elastic. A negative value describes inverse association over the two points, not necessarily a causally identified elastic response.
+
+3. Build a scatterplot with quantity on the horizontal axis and price on the vertical axis, as in standard economics. Label the two observed points. Compare revenue D2:D3 separately.
+
+   Insert → Scatter. Because columns list Price before Units, use Chart Design → Select Data → Edit series and set X values C2:C3 (units) and Y values B2:B3 (price). Add axis titles and labels for both scenarios. Connecting two observations does not establish a full demand curve.
+
+### Check your work
+
+Quantity change −22.22%, price change +18.18%; arc elasticity ≈ −1.22 (elastic). Revenue falls from $100,000 to $96,000. The observed revenue response is consistent with elastic demand over these points, under these assumptions.
+
+## Results and interpretation
+
+![The observed price–quantity pair moves from 1,000 units at $100 to 800 at $120.](figures/24.png){fig-alt="The observed price–quantity pair moves from 1,000 units at $100 to 800 at $120." width="95%"}
+
+The demand movement implies a relatively strong quantity response. A decrease in price could increase revenue on an elastic portion of a stable demand curve; this does not necessarily increase profit. Distinguish a movement along a demand curve caused by price from a shift due to other drivers.
+
+## Assumptions and limitations
+
+- Promotions, distribution and seasonality may co-vary with price.
+- Two observations are not a reliable causal estimate.
+- Demand elasticity varies across prices, segments and periods.
+- Profit consequences also depend on contribution margins.
+
+
+
+## Exercises
+
+1. Compute midpoint elasticity from price $10, quantity 100 to price $11, quantity 95.
+2. Would a magnitude of 0.5 be elastic or inelastic?
+3. Why might demand rise despite a price increase in observational data?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. ((95−100)/97.5)/((11−10)/10.5) ≈ −0.54. 2. Inelastic. 3. Seasonality, promotion, quality improvements or changing demand could shift the demand curve.
+
+</details>
+
+## Chapter summary
+
+- Use midpoint changes for two-point elasticity.
+- Interpret sign and magnitude separately.
+- Causal price responses require a credible design.

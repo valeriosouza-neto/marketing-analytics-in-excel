@@ -1,0 +1,99 @@
+# RFM customer segmentation
+
+**Analytical question:** How can transaction histories support descriptive customer segmentation?
+
+**Curriculum source:** Extension: recency, frequency and monetary value. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Compute RFM from transaction records at a common snapshot date.
+- Choose scores with stated thresholds and correct direction.
+- Interpret segments and avoid treating RFM as a causal or lifetime-value model.
+
+## Conceptual foundations
+
+Recency measures how recently someone purchased, frequency how often they purchased in a defined observation period, monetary value how much they spent (or contributed, if costs are available). RFM is a practical descriptive segmentation method. Its scores are relative to a dataset and arbitrary scoring rules. The unit of scoring is a customer, not a transaction.
+
+## Measurement and calculation
+
+R = snapshot date − most recent purchase date (days; lower is better for typical engagement). F = number of distinct eligible transactions. M = sum of transaction spend. Here we use scores 1–3: recency ≤30 days=3, ≤90=2, otherwise 1; frequency ≥3=3, 2=2, otherwise 1; monetary ≥$200=3, ≥$100=2, otherwise 1. These illustrative thresholds are not universal.
+
+## Excel application
+
+[Download the practice dataset](data/28-rfm.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Transaction | Customer | Date | Value |
+| --- | --- | --- | --- |
+| T01 | C1 | 2026-11-20 | 80 |
+| T02 | C1 | 2026-12-01 | 70 |
+| T03 | C1 | 2026-12-15 | 90 |
+| T04 | C2 | 2026-09-15 | 100 |
+| T05 | C2 | 2026-10-20 | 90 |
+| T06 | C3 | 2026-12-12 | 40 |
+| T07 | C4 | 2026-06-05 | 150 |
+| T08 | C4 | 2026-08-15 | 180 |
+| T09 | C4 | 2026-09-01 | 100 |
+
+### Procedure in Excel
+
+1. Verify Date cells are recognised as Excel dates. Set K1 Snapshot, K2 `=DATE(2026,12,31)` (fixed illustrative snapshot).
+
+   The snapshot must be a fixed date so all customers are compared consistently. DATE(year,month,day) returns an Excel date serial independently of locale-specific date text. Click K2, use fx → DATE and enter 2026, 12, 31. Format date cells; confirm future transactions are excluded.
+
+2. Create F1:J1 Customer, Last_purchase, Recency, Frequency, Monetary; F2:F5 C1–C4. G2 `=MAXIFS($C$2:$C$10,$B$2:$B$10,F2,$C$2:$C$10,"<="&$K$2)`. If MAXIFS is unavailable use a PivotTable with max of Date.
+
+   Create one row per customer in F2:F5. MAXIFS finds the latest Date in C where Customer equals the current F2 AND Date is no later than K2. The expression "<="&$K$2 concatenates the comparison text with the snapshot serial. Dollar locks fix transaction ranges; F2 changes when copied. In fx → MAXIFS enter max_range, criteria_range1, criteria1, then the second range/criterion. In older Excel, filter source dates to snapshot and use PivotTable → Customer in Rows; Date in Values set to Max.
+
+3. H2 `=$K$2-G2`; I2 `=COUNTIFS($B$2:$B$10,F2,$C$2:$C$10,"<="&$K$2)`; J2 `=SUMIFS($D$2:$D$10,$B$2:$B$10,F2,$C$2:$C$10,"<="&$K$2)`; copy down.
+
+   Subtract last purchase date from snapshot for recency in days. COUNTIFS counts transactions for that customer through the snapshot; SUMIFS adds their values with identical conditions. Check C1: 16 days, three purchases, $240. Format recency/frequency as Number and monetary as Currency; copy G2:J5 down.
+
+4. L1:N1 R_score,F_score,M_score; L2 `=IF(H2<=30,3,IF(H2<=90,2,1))`; M2 `=IF(I2>=3,3,IF(I2=2,2,1))`; N2 `=IF(J2>=200,3,IF(J2>=100,2,1))`. O2 `=L2&M2&N2`; fill down.
+
+   R_score rewards recent purchases (≤30 days=3, ≤90=2, otherwise 1); F_score rewards more transactions (≥3=3, 2=2, else 1); M_score rewards value (≥200=3, ≥100=2, else 1). Read nested IFs in order. & joins the three digits into a text segment label: C1 becomes 333 (not a numerical sum). Fill L2:O5 down. Explain why thresholds were chosen; they are not universal.
+
+5. Use a heatmap via conditional formatting or a scatterplot F vs M with recency labels. Segment only after confirming unique transaction IDs and no future transactions.
+
+   Use Home → Conditional Formatting → Color Scales on comparable scoring columns L:N (not necessarily raw metrics with different units). For a scatter chart set x=frequency and y=monetary with customer labels/recency in annotations. Distinguish segmentation from causal prediction of future purchases.
+
+### Check your work
+
+C1 recency 16 days, F=3, M=$240 → 333. C2 72 days, F=2, M=$190 → 222. C3 19 days, F=1, M=$40 → 311. C4 121 days, F=3, M=$430 → 133. C4 is historically valuable but not recently active.
+
+## Results and interpretation
+
+![RFM score heatmap with scores 1–3.](figures/28.png){fig-alt="RFM score heatmap with scores 1–3." width="95%"}
+
+Compare C1 (recent, frequent, high spend) with C4 (lapsed, historically high spend). C3 is recent but has little purchase history. These are descriptive segments, not fixed psychological traits. Use research or experiments to test whether differentiated messaging actually improves retention.
+
+## Assumptions and limitations
+
+- A short observation window undercounts established histories; align tenure where appropriate.
+- Recency depends on purchase cycle, so infrequently purchased products need different thresholds.
+- Scores are sensitive to thresholds, ties and future look-ahead.
+- Monetary spend does not equal profit, and RFM is not CLV.
+
+
+
+## Exercises
+
+1. What segment code does a customer with recency 10, frequency 1 and $230 receive?
+2. Which example has high historical spend but weak recency?
+3. Why should rescoring on future purchases be avoided when evaluating past campaigns?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 313. 2. C4. 3. It leaks information unavailable at the time of the decision.
+
+</details>
+
+## Chapter summary
+
+- Aggregate transactions to a customer snapshot.
+- State recency direction and thresholds.
+- Use segments for hypotheses, not universal predictions.

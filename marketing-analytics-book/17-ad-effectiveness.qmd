@@ -1,0 +1,88 @@
+# Comparing advertising effectiveness
+
+**Analytical question:** Does the ad with the most conversions have the best performance?
+
+**Curriculum source:** Paper-inspired: Exercise 12; expanded campaign rate metrics. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Compare raw totals, rates and cost efficiency.
+- Calculate CTR, conversion, CPA and revenue per visit.
+- Investigate segmentation and recognise selection and aggregation bias.
+
+## Conceptual foundations
+
+Different campaigns generate different volumes of impressions and visits. Raw conversions measure scale; rates measure an outcome relative to an eligible denominator. Use consistent attribution windows, conversion definitions and eligibility across campaigns. When visits are not unique customers, call the ratio conversions per visit, not a customer probability.
+
+## Measurement and calculation
+
+CTR = clicks / impressions; landing-page conversion = conversions / visits; CPA = campaign cost / acquisitions; revenue per visit = revenue / visits. ROAS = attributed revenue / ad spend. Aggregate rates using summed numerators / summed denominators, not unweighted averages of rates.
+
+$$
+\text{Conversion rate}=\frac{\text{Conversions}}{\text{Eligible visits}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/17-ad-effectiveness.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Ad | Impressions | Clicks | Visits | Conversions | Spend | Attributed_revenue |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 200000 | 12000 | 10000 | 200 | 1000 | 6000 |
+| B | 40000 | 2500 | 2000 | 100 | 300 | 2500 |
+
+### Procedure in Excel
+
+1. H1 CTR: `=IF(B2>0,C2/B2,"")`; I1 Conversion_rate: `=IF(D2>0,E2/D2,"")`; J1 CPA: `=IF(E2>0,F2/E2,"")`; K1 Revenue_per_visit: `=IF(D2>0,G2/D2,"")`; L1 ROAS: `=IF(F2>0,G2/F2,"")`. Fill down.
+
+   CTR = clicks/impressions; conversion = purchases/visits; CPA = spend/conversions; revenue per visit = attributed revenue/visits; ROAS = attributed revenue/spend. Each denominator has a distinct meaning. For A, 12,000/200,000=.06, 200/10,000=.02, $1,000/200=$5, $6,000/10,000=$.60 and $6,000/$1,000=6. Click H2 etc., type equals followed by cell references and slash; the IF guard returns blank for nonpositive denominators.
+
+2. Apply percent to H:I, currency to J:K, number with × label to ROAS. Create separate charts of count and percent rather than putting both on an unlabelled common axis.
+
+   Use Home → Number → Percentage for H:I and Currency for J:K. Show ROAS as a number with a caption or custom format such as 0.00"x". Select the ad labels and the metric of interest, Insert → Column, and label each denominator. Separate scales for dollar and percentage indicators are easier to interpret.
+
+3. For pooled conversion enter `=SUM(E2:E3)/SUM(D2:D3)` and compare against `=AVERAGE(I2:I3)`. Segment the source data by relevant pre-treatment groups if available.
+
+   SUM of conversions divided by SUM of visits is pooled conversion: larger groups receive larger weights. AVERAGE of ad rates weighs the two ads equally. The difference (2.5% versus 3.5%) reflects the denominator, not an Excel error. Use a spare cell and AutoSum for each total if desired.
+
+### Check your work
+
+A conversion 2%, CPA $5, CTR 6%, $0.60 per visit; B conversion 5%, CPA $3, CTR 6.25%, $1.25 per visit. ROAS 6× and 8.33×. Pooled conversion 300/12,000 = 2.5%; simple mean of two rates = 3.5%.
+
+## Results and interpretation
+
+![Advertisement B has a higher conversion rate, despite fewer total conversions.](figures/17.png){fig-alt="Advertisement B has a higher conversion rate, despite fewer total conversions." width="95%"}
+
+A produces more total acquisitions, while B leads on the rate and CPA. A change in visitor mix can alter aggregate rates even if every segment's performance is unchanged; this is why segmented comparisons may reveal Simpson's paradox. A randomised A/B test can help separate effects from selection.
+
+## Assumptions and limitations
+
+- Attribution rules and repeat visits can bias metrics.
+- Do not average percentages without considering denominator sizes.
+- Audience differences, season and targeting confound observational comparisons.
+- Zero acquisitions makes CPA undefined, not zero.
+
+
+
+## Exercises
+
+1. Calculate total CPA across both ads.
+2. Which generates more revenue per visit?
+3. Why does the pooled rate differ from the mean of the two rates?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. $1,300 / 300 = $4.33. 2. B ($1.25). 3. A has five times as many visits, so the pooled rate is closer to A's rate.
+
+</details>
+
+## Chapter summary
+
+- Measure scale, efficiency and economics separately.
+- Aggregate using the correct denominator.
+- Use causal designs to evaluate incrementality.

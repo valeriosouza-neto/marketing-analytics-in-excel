@@ -1,0 +1,89 @@
+# Misleading data visualisation and analytical communication
+
+**Analytical question:** Can a technically accurate chart still mislead its reader?
+
+**Curriculum source:** Extension: critical visual literacy. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Recognise truncated bar axes, distorted areas, dual axes and cherry-picked periods.
+- Match chart type to analytical question; use accessible design.
+- Audit data labels, units, denominator, scales, missing data and uncertainty.
+- Rewrite an overstated claim into a defensible interpretation.
+
+## Conceptual foundations
+
+A visualisation encodes quantities through position, length, area, colour or shape. Problems occur when the visual encoding exaggerates or conceals the substantive difference. Accurate numerical labels alone do not guarantee that a graphic communicates proportionally. Marketing analytics should prioritise comparisons, readability and transparency rather than persuasion through distortion.
+
+## Measurement and calculation
+
+Bars encode length, so a zero baseline is normally essential. Line charts may use a focused nonzero vertical range when clearly labelled and analytically justified. Bubble area, not radius, should scale with the third variable. Use consistent scales and denominators between comparison groups, show uncertainty when it is material, and avoid 3D perspective for precise comparisons.
+
+## Excel application
+
+[Download the practice dataset](data/35-misleading-charts.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Campaign | Conversion_pct | Eligible_visits |
+| --- | --- | --- |
+| A | 48 | 1000 |
+| B | 50 | 1000 |
+
+### Procedure in Excel
+
+1. Enter the values as numeric percentage points (48 and 50). Select A:B; Insert > Column chart; label y-axis Conversion (%). Set axis minimum 0, maximum 100 to show proportions of a bounded rate.
+
+   Select A1:B3 and Insert → Column → Clustered Column. Right-click y-axis → Format Axis → Bounds; set Minimum 0 and Maximum 100 because the input numbers are 48 and 50 on a 0–100 scale. Do not apply Percentage number format to 48 (which would display 4,800%). Use a descriptive title and label axis Conversion (%).
+
+2. Duplicate the chart deliberately for teaching; set axis minimum 47, maximum 51. Label this version “Misleading truncated bar axis”. Do not use it for a real report.
+
+   Copy the chart, paste beside it and change only its axis bounds to 47–51. The visible baseline changes from 0 to 47; apparent bar lengths become 1 and 3 although measured rates are 48 and 50. Label the teaching example as misleading rather than deploying it to persuade an audience.
+
+3. Compute D2 `=(B3-B2)` (difference in percentage points) and D3 `=(B3-B2)/B2` (relative change; format as percentage).
+
+   Click D2, type equals, click B3, type minus and click B2; the result is 2 pp. D3 divides that difference by B2 to calculate .04167 (4.17% relative growth); apply Percentage to D3 only. Keep both interpretations beside the charts.
+
+4. Audit charts from earlier chapters: correctly scaled bubbles, missing cohort cells, labelled secondary axes, dates, baseline, n and denominators. Replace a pie chart with many tiny slices using ordered bars.
+
+   Audit a chart by selecting it and inspecting Chart Design → Select Data, axis bounds and labels. Check raw counts, denominator, observed periods, and chart marking. Choose a bar chart with direct labels when a pie has too many categories; include uncertainty where the estimate is inferred rather than a complete descriptive count.
+
+### Check your work
+
+Both charts show identical data. B is 2 percentage points higher than A (or 4.17% relative increase). With a truncated axis from 47, visible bar lengths appear 1 versus 3, creating the visual impression of a threefold difference. A zero-based chart depicts the actual proportional comparison.
+
+## Results and interpretation
+
+![Identical conversion rates displayed with misleading truncated bars and a fair zero baseline.](figures/35.png){fig-alt="Identical conversion rates displayed with misleading truncated bars and a fair zero baseline." width="95%"}
+
+Report the actual difference and limitations: “B had a 2-point higher observed conversion rate than A in this illustrative dataset.” Without assignment and uncertainty information, the visual cannot tell us whether the difference is causal or precise. A properly constructed line chart with a narrow range may be useful for trend detail, but the axis must be explicit.
+
+## Assumptions and limitations
+
+- Truncated bars, unequal scales and 3D effects can distort comparisons.
+- Cherry-picked periods, averaged percentages and hidden missingness can be as misleading as chart styling.
+- Red/green-only encoding is inaccessible to some readers; use labels and symbols.
+- Do not use a chart to imply certainty or causality beyond evidence.
+
+
+
+## Exercises
+
+1. Explain why the truncated chart exaggerates the difference.
+2. Convert the difference to relative percentage growth.
+3. List five checks before publishing a marketing figure.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. Bar lengths represent 1 and 3 above the 47 baseline rather than 48 and 50 above zero. 2. 2/48=4.17%. 3. E.g. data/units, denominator, axis baseline, comparable scale, time period, clear labels, uncertainty, missingness and accessible contrast.
+
+</details>
+
+## Chapter summary
+
+- Choose visual encodings suited to the comparison.
+- Show units and full context; ensure proportionality and accessibility.
+- Use the figure to support a defensible claim, not exaggerate it.

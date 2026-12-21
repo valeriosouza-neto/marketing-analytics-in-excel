@@ -1,0 +1,91 @@
+# Statistical significance versus practical significance
+
+**Analytical question:** Does a statistically detectable result matter for the decision?
+
+**Curriculum source:** Extension: evidence interpretation. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish p-values, confidence intervals and practical importance.
+- Specify a smallest effect of interest before analysis.
+- Use uncertainty and economic/consumer implications to contextualise effects.
+- Recognise that non-significance is not proof of no effect.
+
+## Conceptual foundations
+
+Statistical significance addresses compatibility of data with a null model under specified assumptions; practical significance addresses whether the likely effect matters in context. A tiny effect can be highly statistically detectable in a huge sample, while a meaningful effect with a wide interval may remain uncertain. Neither p-values nor confidence intervals independently determine whether a marketing intervention is worthwhile.
+
+## Measurement and calculation
+
+Suppose the primary outcome is conversion and the smallest practically worthwhile improvement is +2 percentage points, set in advance from costs and service implications. Compare the estimate and interval to zero and to this threshold. A frequentist 95% interval is constructed by a procedure with 95% coverage in repeated samples under assumptions, not a 95% posterior probability for this particular parameter. For an equivalence claim, specify a justified equivalence margin and use an appropriate equivalence test rather than merely obtaining p>0.05.
+
+$$
+\text{Practical value}\ne\text{statistical significance}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/34-significance.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Study | Estimate_pp | Lower95_pp | Upper95_pp |
+| --- | --- | --- | --- |
+| Large sample, small effect | 0.3 | 0.1 | 0.5 |
+| Imprecise promising effect | 3.0 | -0.5 | 6.5 |
+| Relevant positive effect | 3.5 | 2.4 | 4.6 |
+| Uncertain small estimate | 0.5 | -0.8 | 1.8 |
+
+### Procedure in Excel
+
+1. Put the smallest worthwhile effect (2) in F2 (units percentage points). Create E1 Interpretation; E2 `=IF(C2>$F$2,"CI above threshold",IF(D2<$F$2,"CI below threshold","CI overlaps threshold"))`; fill down. This is a descriptive decision aid, not a replacement for a planned test.
+
+   The threshold F2=2 is a prespecified improvement in percentage points, not a 2% relative lift. The IF tests whether the lower confidence limit C2 is above the threshold; if not, tests whether the upper limit D2 is below; otherwise the interval crosses/touches it. In E2 enter the nested formula, copy through the studies. Compare the same interval separately against zero to distinguish statistical and practical interpretations.
+
+2. Add G1 Lower_error, H1 Upper_error; G2 `=B2-C2`; H2 `=D2-B2`; fill down. Insert scatter chart with estimates and study index; add custom horizontal error bars if available (use positive distances), or use a separate interval table. Add reference lines at 0 and +2.
+
+   Error bars take positive distances, not endpoints: G2=estimate−lower and H2=upper−estimate. Build an auxiliary index 1–4 for the y-coordinate and estimates for x; Insert → Scatter. Use Chart Design → Add Chart Element → Error Bars → More Options, choose horizontal bars with Custom → Specify Value. Select G and H ranges for minus and plus (order according to dialog). Label studies and use lines x=0 and x=2 as benchmarks. If custom bars are unavailable, retain a table of estimates and intervals.
+
+3. For an economic illustration set incremental eligible users=10,000 and contribution per additional conversion=$30. 2 pp improvement yields 200 additional conversions, $6,000 gross incremental contribution before intervention cost. Compare a range implied by the CI and cost assumptions.
+
+   In spare cells enter 10,000 eligible users and $30 contribution per extra conversion. Convert 2 pp to a fraction by dividing by 100: 10,000×.02=200; 200×30=$6,000 before cost. Repeat with each CI endpoint (including negative effects). This gives a conditional economic range, not a guarantee.
+
+### Check your work
+
+Study 1's interval is entirely above zero but well below the +2 pp threshold. Study 2's interval includes zero and effects well above the threshold, so useful effects remain possible but uncertain. Study 3's interval lies above both zero and +2. Study 4's interval falls below +2, though a formal equivalence conclusion would need a prespecified two-sided equivalence margin and appropriate test.
+
+## Results and interpretation
+
+![Four hypothetical intervals, with reference lines at zero and +2 percentage points.](figures/34.png){fig-alt="Four hypothetical intervals, with reference lines at zero and +2 percentage points." width="95%"}
+
+The figure conveys effect uncertainty and two reference points. A small p-value is not an effect size. The practical threshold is a substantive decision rule, not a universal number. The choice should account for implementation cost, audience size, customer impact and potential harms; consider uncertainty rather than relying on binary labels.
+
+## Assumptions and limitations
+
+- P-values do not give the probability the null hypothesis is true.
+- Non-significant findings do not prove equivalence or no effect.
+- Thresholds should be justified and not selected after seeing results.
+- Different outcomes may need different effect scales; relative effects can exaggerate very small baselines.
+
+
+
+## Exercises
+
+1. Which hypothetical study is statistically inconsistent with zero but below the practical threshold?
+2. Which clearly exceeds the practical threshold across its interval?
+3. If implementation costs $5,000, what conversion improvement would break even for 10,000 people and $30 per conversion?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. Study 1. 2. Study 3. 3. 5,000/(10,000×30)=0.01667, or about 1.67 percentage points; a higher threshold may still be chosen to account for uncertainty and other costs.
+
+</details>
+
+## Chapter summary
+
+- Report effect estimates and interval estimates.
+- State the smallest effect of interest and its rationale.
+- Never use statistical significance alone as an action rule.

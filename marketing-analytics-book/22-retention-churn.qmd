@@ -1,0 +1,93 @@
+# Customer retention and churn rates
+
+**Analytical question:** What proportion of customers remain active across a defined period?
+
+**Curriculum source:** Extension: customer relationship dynamics. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Distinguish retention, churn and net customer growth.
+- Calculate opening-cohort retention and churn.
+- Track survival over repeated periods and recognise cohort effects.
+
+## Conceptual foundations
+
+Retention captures continued activity among customers at risk of leaving; churn captures lost relationships. Adding new customers can hide high churn in end-of-month totals. Define active, contracted, cancelled, lapsed and reactivated consistently. In a non-contractual setting, inactivity must be operationalised using a window.
+
+## Measurement and calculation
+
+For an opening cohort with no reactivation, retention = retained opening customers / opening customers; churn = lost opening customers / opening customers; retention + churn = 1. End customers = opening − lost + new (plus separately defined reactivations). Constant churn h implies survival after k transitions = (1−h)^k.
+
+$$
+S_k=\prod_{t=1}^{k}(1-h_t)
+$$
+
+## Excel application
+
+[Download the practice dataset](data/22-retention-churn.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Month | Opening | Lost_opening_customers | New_customers |
+| --- | --- | --- | --- |
+| Jan | 1000 | 50 | 120 |
+| Feb | 1070 | 64 | 100 |
+| Mar | 1106 | 55 | 80 |
+
+### Procedure in Excel
+
+1. E1 Retained; E2 `=B2-C2`. F1 Churn; F2 `=IF(B2>0,C2/B2,"")`; G1 Retention: `=IF(B2>0,E2/B2,"")`; H1 End: `=E2+D2`. Fill through row 4.
+
+   Retained customers = opening minus lost opening customers. Churn is losses/opening and retention is retained/opening, so the rates sum to 100% under this definition. Ending count adds new customers to retained. January: 1,000−50=950 retained; churn 5%, retention 95%; end 1,070 after 120 additions. Copy all row-2 formulas down.
+
+2. In I2 `=IF(B3=H2,"OK","Investigate")`; fill only to I3 to check opening/closing reconciliation.
+
+   The IF check compares February opening B3 with January closing H2. If equal, return OK; if not, Investigate. Fill to I3 only (the final closing has no next opening here). This is a consistency check, not proof identities were tracked correctly.
+
+3. In K1:L1 write Month and Cohort_survival. K2=0, L2=1; K3=1, L3 `=L2*(1-$F$2)`; fill through month 12 while referencing the first month's churn assumption.
+
+   Month 0 starts at 100% survival; month 1 = 1×(1−.05)=.95. The next period applies the same retained fraction to the preceding survival proportion; $F$2 locks the illustrative January churn. In K4 enter `=K3+1`, fill K4:K14 and L3:L14, ending at month 12. Format L as Percentage. Repeated multiplication creates 0.95^12 rather than a linear subtraction of twelve times 5%.
+
+4. Chart survival percentages over time; do not multiply monthly churn by 12 to approximate annual churn for large rates.
+
+   Select K1:L14, Insert → Line or Scatter; y bounds 0–1 (percentage format); label months on x. The synthetic constant-churn survival trajectory describes an initial cohort and is not the actual total customer base after acquisitions.
+
+### Check your work
+
+January churn 5%, retention 95%, closing 1,070. February churn 64/1,070 ≈5.98%; closing 1,106. March churn 55/1,106 ≈4.97%; closing 1,131. Under constant 5% monthly churn, twelve transitions give 0.95^12 ≈54.04% survival and 45.96% cumulative churn.
+
+## Results and interpretation
+
+![Expected cohort survival under stable five-percent monthly churn.](figures/22.png){fig-alt="Expected cohort survival under stable five-percent monthly churn." width="95%"}
+
+Despite customer growth, the business loses existing customers each month. A survival curve compounds churn and highlights the importance of retention over longer horizons. It is not a prediction unless the constant churn assumption holds.
+
+## Assumptions and limitations
+
+- Customer churn is different from revenue churn; upgrades and downgrades matter.
+- New customers should not enter the opening-cohort retention denominator.
+- Different cohorts can have different survival curves.
+- Reactivation and observation windows change retention definitions.
+
+
+
+## Exercises
+
+1. At 10% monthly churn, what fraction remains after six transitions?
+2. If opening=200, lost=20 and new=30, what are retention and closing count?
+3. Why can total customer count rise while retention deteriorates?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 0.9^6 = 53.14%. 2. 90% retention; 210 closing. 3. Acquisitions may more than offset losses.
+
+</details>
+
+## Chapter summary
+
+- Use opening at-risk populations for retention and churn.
+- Separate acquisition, loss and reactivation.
+- Compound survival over time.

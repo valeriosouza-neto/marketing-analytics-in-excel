@@ -1,0 +1,104 @@
+# Retail traffic, conversion and basket analysis
+
+**Analytical question:** When do visits turn into purchases, and what might a retailer learn?
+
+**Curriculum source:** Paper-inspired: Exercise 13. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Summarise traffic by hour and day type.
+- Calculate items per visitor, conversion, average basket and revenue per visitor.
+- Compare traffic profiles and interpret seasonal patterns.
+
+## Conceptual foundations
+
+Foot traffic measures entries, not necessarily unique people. Transaction counts measure purchases, and item counts measure basket volume. These distinctions help managers plan staffing, replenishment and promotional timing. A weekday and a weekend may have different profiles; if you aggregate multiple days, consider exposure and the number of observed days.
+
+## Measurement and calculation
+
+Conversion = transactions / visitors (if one transaction per converting visit). Items per visitor = items / visitors. Items per transaction = items / transactions. Average transaction value = revenue / transactions. Revenue per visitor = revenue / visitors.
+
+$$
+\frac{\text{Revenue}}{\text{Visitors}}=\frac{\text{Transactions}}{\text{Visitors}}\times\frac{\text{Revenue}}{\text{Transactions}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/18-retail-traffic.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Day_type | Hour | Visitors | Transactions | Items | Revenue |
+| --- | --- | --- | --- | --- | --- |
+| Weekday | 9 | 100 | 10 | 20 | 300 |
+| Weekday | 12 | 250 | 25 | 50 | 750 |
+| Weekday | 15 | 120 | 30 | 90 | 900 |
+| Weekday | 18 | 150 | 15 | 30 | 450 |
+| Saturday | 9 | 130 | 26 | 52 | 780 |
+| Saturday | 12 | 300 | 60 | 150 | 1800 |
+| Saturday | 15 | 240 | 72 | 216 | 2160 |
+| Saturday | 18 | 180 | 45 | 135 | 1350 |
+
+### Procedure in Excel
+
+1. G1 Conversion: `=IF(C2>0,D2/C2,"")`; H1 Items_per_visitor: `=IF(C2>0,E2/C2,"")`; I1 Basket_items: `=IF(D2>0,E2/D2,"")`; J1 ATV: `=IF(D2>0,F2/D2,"")`; K1 Revenue_per_visit: `=IF(C2>0,F2/C2,"")`. Fill to row 9.
+
+   Conversion = transactions/visitors; items per visitor = items/visitors; basket items = items/transaction; ATV = revenue/transaction; revenue per visit = revenue/visitors. At weekday 09:00 these are 10%, .20, 2, $30 and $3. Enter the chained formula in each column, select G2:K9, and Home → Fill → Down. The IF guard addresses zero exposure or transactions.
+
+2. Create a PivotTable with Hour in Rows, Day_type in Columns, and Visitors then Items then Transactions as Sums. For ratios, divide the aggregated numerators by aggregated denominators in a summary area.
+
+   Select the source, Insert → PivotTable → New Worksheet, put Hour in Rows, Day_type in Columns, and drag Visitors, Items and Transactions into Values as Sum. Calculate conversion or items per visitor from totals in cells next to the pivot: do not average ratios across hours without considering denominators.
+
+3. Select the resulting hourly totals and insert a line chart for each day type. Label the time interval (here selected hours). Repeat using items and items per visitor. Compare patterns using identical scales.
+
+   Select the summary with hour labels, Insert → Line or Scatter if numeric intervals vary. Create separate series for weekday and Saturday using Select Data. Label hours and indicate observations cover selected times, then compare traffic and conversion separately.
+
+### Check your work
+
+Weekday 12:00 is busiest (250 visitors), while 15:00 has the most transactions (30), highest conversion (25%) and revenue ($900). Saturday 15:00: 72/240 = 30% conversion, 3 items per transaction, $30 ATV, $9 revenue per visitor.
+
+## Results and interpretation
+
+![Traffic profiles show different midday and afternoon patterns.](figures/18.png){fig-alt="Traffic profiles show different midday and afternoon patterns." width="95%"}
+
+Saturday attracts more visitors at noon. On both day types, the 15:00 observation converts more efficiently than noon. A busy time may require staff even if conversion is low; restocking also depends on units sold, not just visits.
+
+
+![Items purchased per hour, by day type.](figures/37.png){fig-alt="Items purchased per hour, by day type." width="95%"}
+
+This view is more relevant for inventory and replenishment than customer footfall alone.
+
+
+![Items per visitor by hour, by day type.](figures/38.png){fig-alt="Items per visitor by hour, by day type." width="95%"}
+
+Normalising by visitors changes the comparison and highlights basket behaviour independent of traffic.
+
+## Assumptions and limitations
+
+- Repeated entries, staff movements and group visits can distort footfall.
+- Simple time comparisons can reflect weather, holidays, promotions or opening hours.
+- Collect sufficient comparable days before extrapolating.
+- Do not average hourly conversion rates without weighting by traffic.
+
+
+
+## Exercises
+
+1. Calculate weekday total conversion across the four hours.
+2. What is Saturday noon's items per visitor?
+3. Which time has more weekday visitors but fewer purchases than 15:00?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 80/620 = 12.90%. 2. 150/300 = 0.5. 3. 12:00 (250 versus 120 visitors, 25 versus 30 purchases).
+
+</details>
+
+## Chapter summary
+
+- Traffic, transactions, items and revenue are separate concepts.
+- Normalise by traffic or transaction counts.
+- Evaluate comparable day types and exposure.

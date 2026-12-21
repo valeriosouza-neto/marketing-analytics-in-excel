@@ -1,0 +1,89 @@
+# Market penetration and adoption
+
+**Analytical question:** What share of eligible consumers have adopted our product or the product category?
+
+**Curriculum source:** Extension: adoption within a potential market. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Define market potential and eligible population.
+- Calculate penetration, distinguish share and penetration, and identify headroom.
+- Compare geographic or segment penetration without conflating denominators.
+
+## Conceptual foundations
+
+Penetration assesses how much of the potential customer population has adopted. Market share instead compares sales within a defined realised market. The same brand can have high share of a small emerging category but low penetration among eligible consumers. Adoption should be measured using a stated time window and unique people or households.
+
+## Measurement and calculation
+
+Brand penetration = unique brand buyers / eligible target customers. Category penetration = unique category buyers / eligible target customers. Remaining potential = eligible customers − adopters under the chosen definition, not a guarantee of future demand.
+
+$$
+\text{Penetration}=\frac{\text{Unique eligible adopters}}{\text{Eligible population}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/26-penetration.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Region | Eligible_households | Category_buyers | Brand_buyers |
+| --- | --- | --- | --- |
+| Metro | 50000 | 20000 | 8000 |
+| Regional | 20000 | 5000 | 3000 |
+| Coastal | 10000 | 2000 | 1000 |
+
+### Procedure in Excel
+
+1. E1 Category_penetration: `=IF(B2>0,C2/B2,"")`; F1 Brand_penetration: `=IF(B2>0,D2/B2,"")`; G1 Remaining_brand: `=B2-D2`; H1 Brand_share_of_category_buyers: `=IF(C2>0,D2/C2,"")`. Fill down.
+
+   Category penetration = category buyers/eligible households; brand penetration = brand buyers/eligible households. Remaining households subtract brand buyers (not necessarily category nonbuyers). Brand's share of category buyers divides brand buyers by category buyers, a different denominator. Metro: 20,000/50,000=40%, 8,000/50,000=16%, 42,000 remaining and 8,000/20,000=40%. Copy E2:H4 down and format rates.
+
+2. Check D≤C≤B if category and brand use nested household definitions. Aggregate via summed counts only if regions are mutually exclusive.
+
+   Check each row via `=IF(AND(D2<=C2,C2<=B2,D2>=0),"OK","Investigate")` in a spare column, fill down. Calculate aggregate penetration from summed buyer counts divided by summed eligible populations. Avoid double-counting households present in more than one region.
+
+3. Insert clustered column chart of category and brand penetration; format percentages.
+
+   Select geographic labels and E:F rates, Insert → Column → Clustered Column. Label the y-axis as % of eligible households. Both series use the same eligible-population denominator, unlike brand share among category buyers.
+
+### Check your work
+
+Metro category 40%, brand 16%; Regional 25%, brand 15%; Coastal 20%, brand 10%. Across regions brand penetration = 12,000/80,000 = 15%; category penetration = 27,000/80,000 = 33.75%. Regional brand share among category buyers 60%, not the same as 15% brand penetration.
+
+## Results and interpretation
+
+![Category and brand penetration have different meanings.](figures/26.png){fig-alt="Category and brand penetration have different meanings." width="95%"}
+
+Regional reaches a smaller proportion of the whole eligible market than Metro but has a higher share among category buyers. Potential headroom is the count of non-buyers given eligibility, not a demand forecast.
+
+## Assumptions and limitations
+
+- Define eligibility and deduplicate unique buyers.
+- The addressable population can change with distribution, access and pricing.
+- Multi-brand buying means buyer shares across brands may sum above 100%.
+- Do not confuse buyer share with unit or revenue market share.
+
+
+
+## Exercises
+
+1. What is Coastal's remaining eligible brand non-buyer count?
+2. Compute Metro brand share among category buyers.
+3. Explain a high market share with low penetration.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 9,000. 2. 8,000/20,000 = 40%. 3. The category itself may have low adoption among the target population.
+
+</details>
+
+## Chapter summary
+
+- State the eligible denominator and observation window.
+- Use unique adoption measures and distinguish buyer share.
+- Remaining potential is not necessarily attainable.

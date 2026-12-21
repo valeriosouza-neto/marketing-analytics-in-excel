@@ -1,0 +1,92 @@
+# A/B testing and differences in proportions
+
+**Analytical question:** Did a new landing page improve conversion compared with a randomly assigned control?
+
+**Curriculum source:** Extension: randomised experiments. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Define units, randomisation, primary outcomes and estimands.
+- Calculate absolute lift, relative lift, confidence interval and two-proportion test.
+- Interpret evidence without overclaiming; identify threats to experiment validity.
+
+## Conceptual foundations
+
+A/B testing randomly allocates eligible units (e.g. unique users) to alternatives, then compares outcomes under a predefined protocol. Randomisation balances confounders in expectation, enabling a causal interpretation of the assignment contrast if implementation and measurement are valid. Plan the sample size and smallest meaningful effect before looking at outcomes; avoid repeated unadjusted significance testing and post-treatment exclusions.
+
+## Measurement and calculation
+
+Let pA=xA/nA and pB=xB/nB. Risk difference Δ=pB−pA; relative lift=Δ/pA. Approximate two-sided pooled z test for H₀:pA=pB uses pooled p=(xA+xB)/(nA+nB), SE₀=sqrt(p(1−p)(1/nA+1/nB)), z=Δ/SE₀. For an approximate unpooled 95% confidence interval for Δ, use SE=sqrt(pA(1−pA)/nA+pB(1−pB)/nB), Δ ± 1.96×SE. Adequate expected counts and independent outcomes are required; small samples may benefit from exact or score-based approaches.
+
+$$
+\widehat\Delta=\hat p_B-\hat p_A,\qquad CI_{95\%}=\widehat\Delta\pm1.96\,SE
+$$
+
+## Excel application
+
+[Download the practice dataset](data/32-ab-testing.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Group | Assigned_eligible_users | Converted_users |
+| --- | --- | --- |
+| A Control | 1000 | 80 |
+| B Treatment | 1000 | 110 |
+
+### Procedure in Excel
+
+1. D1 Conversion; D2 `=C2/B2`; copy D3. In F2 enter `=D3-D2` (absolute difference), F3 `=IF(D2>0,F2/D2,"")` (relative lift).
+
+   Conversion = converted users/assigned eligible users (include the assigned denominator). D2=80/1000=.08; D3=110/1000=.11. Absolute difference F2=.03, reported as +3 percentage points (format 3% but label pp); relative lift F3=.03/.08=.375 or 37.5%. Enter the formulas by clicking numerator and denominator cells.
+
+2. F4 pooled p: `=SUM(C2:C3)/SUM(B2:B3)`; F5 pooled SE `=SQRT(F4*(1-F4)*(1/B2+1/B3))`; F6 z `=F2/F5`; F7 two-sided p `=2*(1-NORM.S.DIST(ABS(F6),TRUE))`.
+
+   The pooled rate assumes a common proportion under the null: (80+110)/(1000+1000)=.095. SQRT computes the standard error of the difference under that null: pooled p×(1−p) times the sum of inverse group sizes, then square root. z divides observed difference by this SE. NORM.S.DIST(ABS(z),TRUE) returns cumulative standard-normal probability; 2×(1−CDF) yields the two-sided p-value. Use fx for SQRT and NORM.S.DIST to inspect arguments. Check independent random assignment and sufficiently large counts before using this approximation.
+
+3. F8 unpooled SE `=SQRT(D2*(1-D2)/B2+D3*(1-D3)/B3)`; F9 lower `=F2-NORM.S.INV(0.975)*F8`; F10 upper `=F2+NORM.S.INV(0.975)*F8`.
+
+   The interval uses the two observed proportions rather than pooling them: sum pA(1−pA)/nA and pB(1−pB)/nB, then square root. NORM.S.INV(.975) gives approximately 1.96, so subtract and add 1.96×unpooled SE to the observed difference. This approximate interval is in the same units as F2. The p-value and confidence interval use related but not identical standard errors; avoid mechanically equating their cutoffs.
+
+4. Format D2:D3,F2:F3,F9:F10 as percentage (absolute differences are percentage points when expressed ×100). Plot both conversion rates and separately plot the risk difference with its 95% interval. Preregister the stopping rule, primary metric, and planned analysis.
+
+   Format rates, choose the two group labels/conversion values, Insert → Column with zero baseline. For the difference, build a small table with estimate, lower and upper distances (estimate−lower, upper−estimate), then Insert → Scatter and Chart Design → Add Chart Element → Error Bars → More Options → Custom; supply positive distances. Label the difference in pp and show the sample sizes.
+
+### Check your work
+
+Control 8%, treatment 11%; difference +3 percentage points, relative lift 37.5%. Pooled z ≈ 2.288, two-sided p ≈ 0.0221. Approximate 95% CI for difference: [0.43, 5.57] percentage points. Point estimate implies 30 additional conversions per 1,000 assigned users if the effect transfers to comparable conditions.
+
+## Results and interpretation
+
+![Estimated conversion difference and approximate 95% interval, in percentage points.](figures/32.png){fig-alt="Estimated conversion difference and approximate 95% interval, in percentage points." width="95%"}
+
+The interval excludes zero under the test's assumptions, supporting evidence of a positive assignment effect. It still contains a range of effect sizes; compare that range to the meaningful effect and costs. It does not prove the probability of the hypothesis or guarantee future performance.
+
+## Assumptions and limitations
+
+- Unequal exposure, bots, sample ratio mismatch, spillover and repeated user observations can harm validity.
+- Analyze by assigned condition where appropriate (intention-to-treat), not a post hoc subgroup chosen by outcomes.
+- Peeking and multiple tests can inflate false positives; use a planned design.
+- Normal approximations may be poor near zero or with sparse counts.
+
+
+
+## Exercises
+
+1. Calculate conversion if group B instead records 90 conversions (keep group A unchanged).
+2. What does a p-value of 0.02 mean under the null model?
+3. Why is 37.5% relative lift not 37.5 percentage points?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 9% versus 8%, +1 percentage point, +12.5% relative. 2. Under the null model and assumptions, a test statistic at least as extreme as observed occurs with probability about 0.02. It is not the probability that the null is true. 3. Relative lift divides the 3-point change by the 8% baseline.
+
+</details>
+
+## Chapter summary
+
+- Randomisation supports causal assignment contrasts when properly implemented.
+- Report counts, effect size, uncertainty and test assumptions.
+- Decisions also depend on practical value and costs.

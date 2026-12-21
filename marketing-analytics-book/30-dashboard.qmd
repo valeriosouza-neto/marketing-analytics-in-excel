@@ -1,0 +1,90 @@
+# Marketing dashboards and metric systems
+
+**Analytical question:** How can a small set of coordinated metrics support ongoing marketing decisions?
+
+**Curriculum source:** Extension: integrated decision support. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Choose metrics aligned with a decision and define each one.
+- Create a transparent dashboard from underlying data and formulas.
+- Use thresholds, comparisons and appropriate weighting.
+- Avoid vanity metrics and confusing aggregation.
+
+## Conceptual foundations
+
+A dashboard is a decision interface, not a collection of decorative charts. Define its audience, action cadence and key questions first. A good dashboard links outcomes (profit, retention) to operational indicators (traffic, conversion, costs). Maintain a metric dictionary, raw data, calculated table and summary. Use consistent period, units and source refresh dates.
+
+## Measurement and calculation
+
+Useful metrics include revenue, conversion = orders/eligible visits, CPA = spend/acquisitions, contribution = revenue−variable costs, ROI = (contribution−campaign spend)/campaign spend when outcomes are incremental. Compare actual with a meaningful target, prior period or baseline. An alert should signal an action or investigation rather than merely decorate a chart.
+
+## Excel application
+
+[Download the practice dataset](data/30-dashboard.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Month | Visits | Orders | Revenue | Variable_cost | Campaign_spend | New_customers |
+| --- | --- | --- | --- | --- | --- | --- |
+| Jan | 10000 | 300 | 24000 | 14400 | 5000 | 200 |
+| Feb | 11000 | 330 | 26400 | 15840 | 5200 | 220 |
+| Mar | 12000 | 300 | 24000 | 14400 | 6000 | 180 |
+
+### Procedure in Excel
+
+1. H1 Conversion: `=IF(B2>0,C2/B2,"")`; I1 CAC_proxy: `=IF(G2>0,F2/G2,"")`; J1 Contribution: `=D2-E2`; K1 Net_campaign_scenario: `=J2-F2`; L1 ROI_scenario: `=IF(F2>0,K2/F2,"")`. Fill down; campaign spend-only CAC is a proxy, and attributed revenue is not established incremental.
+
+   Conversion divides orders by visits; CAC proxy divides campaign spend by new customers; contribution subtracts variable cost; net campaign scenario subtracts campaign spend; scenario ROI divides net by spend. January: 300/10,000=3%, 5,000/200=$25, 24,000−14,400=$9,600 contribution, $4,600 net, 92% scenario ROI. These are attributed measures, not necessarily incremental campaign effects. Fill H2:L4 down and format units.
+
+2. Create a Dashboard sheet. Link latest period values from the calculation table (not retyped numbers). Show period, units, and target (e.g. conversion ≥3%); use conditional formatting for below-target cells.
+
+   Click the plus beside worksheet tabs to add Dashboard. In a dashboard cell type equals, click the calculation worksheet and relevant March metric (e.g., H4), and press Enter. Excel writes a sheet-qualified link so the displayed value updates. Use labels, reporting month, currency and percentage formats; select conversion KPI, Home → Conditional Formatting → Highlight Cells Rules → Less Than, enter .03.
+
+3. Show monthly revenue and conversion in separate charts; include new customers/CAC and cost contribution. Add a slicer to a PivotTable if using segment-level source data.
+
+   Select the source's Month and Revenue, Insert → Line. Move the chart to the dashboard (Chart Design → Move Chart → Object in Dashboard, if available, or cut/paste). Repeat for conversion with a percentage axis, CAC with dollars, etc. If working with a PivotTable, PivotTable Analyze → Insert Slicer adds an interactive category filter. This dataset has only monthly totals, so no segment slicer is implied.
+
+4. Add a reconciliation: total orders/visits across periods is `=SUM(C2:C4)/SUM(B2:B4)`; check counts and local data refresh. Document metric scope, source and update date.
+
+   SUM orders across months divided by SUM visits across months is the pooled conversion rate. Reconcile totals and compare target periods; a dashboard should display when it was updated. Inspect refresh and formulas after changing an input and restore the original values.
+
+### Check your work
+
+March revenue $24,000, conversion 2.5%, CAC proxy $33.33, contribution $9,600, net campaign scenario $3,600. January conversion 3%, spend-based CAC proxy $25. Total conversion 930/33,000 = 2.82%. March trails illustrative conversion target of 3%.
+
+## Results and interpretation
+
+![Four complementary dashboard panels for the same three months.](figures/30.png){fig-alt="Four complementary dashboard panels for the same three months." width="95%"}
+
+More visits in March did not increase orders relative to February. Conversion declined, spend increased and new customers fell. The dashboard surfaces a question for investigation, not proof of a campaign failure. Examine acquisition channels, traffic mix, changes in landing pages and demand.
+
+## Assumptions and limitations
+
+- Do not mix attribution-based ROI with incremental ROI without labeling.
+- Avoid target lines without rationale and red/green-only encoding.
+- Data refresh lag and changing definitions can invalidate apparent trends.
+- More metrics are not necessarily better; include owners and actions.
+
+
+
+## Exercises
+
+1. Calculate February CAC proxy and conversion.
+2. What is the pooled conversion across months?
+3. Choose one metric you would investigate first and explain why.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. $5,200/220 = $23.64, conversion 3%. 2. 2.82%. 3. E.g. conversion fell below target despite rising visits; investigate traffic mix or site changes before acting.
+
+</details>
+
+## Chapter summary
+
+- Define the decision, then select a compact set of metrics.
+- Connect dashboard figures to auditable calculations.
+- Interpret signals and document follow-up actions.

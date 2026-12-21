@@ -1,0 +1,89 @@
+# Customer acquisition cost (CAC)
+
+**Analytical question:** How much does it cost to acquire one new customer?
+
+**Curriculum source:** Extension: acquisition efficiency. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Define acquisition and distinguish CAC from advertising CPA.
+- Calculate channel-specific and blended CAC.
+- Compare CAC with contribution-based customer value using aligned periods.
+
+## Conceptual foundations
+
+Acquisition cost includes the costs of bringing new customers into a defined customer relationship. Marketing spend is sometimes only one part of that cost: sales staff, agency fees, incentives or tools may matter. The choice of cost scope should be explicit. A lead or repeat order is not automatically a newly acquired customer.
+
+## Measurement and calculation
+
+CAC = relevant acquisition expenditures / new customers acquired. Blended CAC = sum of expenditures / sum of new customers (not mean of channel CACs). CLV:CAC may be useful when the numerator is lifetime contribution **before** subtracting CAC, and the horizon and cost basis are aligned.
+
+$$
+\text{CAC}=\frac{\text{Acquisition expenditure}}{\text{New customers}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/21-cac.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Channel | Ad_spend | Sales_and_other_acq | New_customers |
+| --- | --- | --- | --- |
+| Search | 2000 | 1000 | 100 |
+| Social | 1200 | 600 | 30 |
+| Referral | 500 | 500 | 25 |
+
+### Procedure in Excel
+
+1. E1 Total_acq_cost: `=B2+C2`; F1 CAC: `=IF(D2>0,E2/D2,"")`; fill down.
+
+   Total acquisition cost adds ad spend and other eligible acquisition expenditure for the channel. CAC divides that cost by new customers (not clicks, leads or returning buyers). For Search: ($2,000+$1,000)/100=$30. Type the two formulas in E2/F2; copy down via Home → Fill → Down.
+
+2. In D5 total new customers, E5 total cost. F5 `=IF(D5>0,E5/D5,"")`. Compare to `=AVERAGE(F2:F4)` so students see the weighting difference.
+
+   In D5 calculate `=SUM(D2:D4)` and E5 `=SUM(E2:E4)`. Home → AutoSum is an alternative: check it selects only channel rows. F5 divides total spend by total new customers, weighting channel CAC by customer counts. The unweighted mean gives each channel equal weight and answers a different question.
+
+3. Create a column chart of CAC by channel. Display customer counts or include them in a companion table. Compare acquisition costs to expected contribution and customer quality by cohort.
+
+   Select A1:A4 and F1:F4 (exclude the blended total), Insert → Column. Label y-axis Acquisition cost per customer ($). Add the channel customer counts next to the chart; lower CAC does not establish higher CLV or incremental customers.
+
+### Check your work
+
+Search $30 CAC (100 customers), Social $60 (30), Referral $40 (25). Blended CAC $5,800/155 = $37.42. Unweighted mean channel CAC = $43.33.
+
+## Results and interpretation
+
+![Observed acquisition cost per new customer across channels.](figures/21.png){fig-alt="Observed acquisition cost per new customer across channels." width="95%"}
+
+Search has the lowest observed CAC, but a cheaper customer may also be less valuable. Differences can arise from targeting, demand, customer quality, timing and attribution. A channel's next marginal acquisition may cost more than its historical average.
+
+## Assumptions and limitations
+
+- Define new customers and deduplicate across channels.
+- Align spend and acquisition windows; pay attention to lag.
+- Attribution and incrementality are distinct.
+- When acquisitions are zero, CAC is undefined; report costs and acquisition count.
+
+
+
+## Exercises
+
+1. If social acquires 45 customers at unchanged cost, compute CAC.
+2. Why not average channel-level CACs?
+3. What additional metric would help assess whether the cheapest channel is best?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. $1,800/45 = $40. 2. The blended result weights channels by customers. 3. Cohort contribution or CLV, retention, and incremental acquisitions.
+
+</details>
+
+## Chapter summary
+
+- Specify scope and acquisition event.
+- Aggregate cost and customer volumes correctly.
+- Compare value and cost, not cost alone.

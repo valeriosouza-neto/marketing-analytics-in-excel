@@ -1,0 +1,95 @@
+# Cohort analysis and retention heatmaps
+
+**Analytical question:** Are customers acquired in different periods behaving differently as they age?
+
+**Curriculum source:** Extension: compare behavioural change across acquisition groups; related to Exercise 7. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Define cohort and tenure rather than calendar periods alone.
+- Calculate retention by cohort-age and use a triangular heatmap.
+- Distinguish zero activity from not-yet-observed periods and compare equivalent tenure.
+
+## Conceptual foundations
+
+A cohort groups users sharing a starting event, such as first purchase or signup month. Comparing cohorts at age 1, 2 or 3 months is more informative than comparing all calendar-month activity, because acquisition mix and customer age can change. Cohort retention can be contractual survival or periodic observed active use; define which one applies. The example assumes non-reactivating subscriptions.
+
+## Measurement and calculation
+
+Cohort retention at age k = active members at that age / original cohort size. Age 0 = 100% if all entrants count as active. Missing future periods are structurally unobserved, not zero churn or zero retention. Aggregate cohorts by summed active count / sum of eligible original cohort sizes.
+
+$$
+R_{c,k}=\frac{\text{Active at age }k\text{ of cohort }c}{\text{Original size of cohort }c}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/29-cohort-analysis.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Cohort | Original_size | Age0 | Age1 | Age2 | Age3 | Age4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Jan | 100 | 100 | 80 | 70 | 60 | 55 |
+| Feb | 120 | 120 | 102 | 90 | 78 | — |
+| Mar | 80 | 80 | 72 | 65 | — | — |
+| Apr | 150 | 150 | 120 | — | — | — |
+| May | 110 | 110 | — | — | — | — |
+
+### Procedure in Excel
+
+1. In I1:M1 enter Age0_rate through Age4_rate. I2 `=IF(C2="","",IF($B2>0,C2/$B2,""))`; copy across to M2 and down to row 6 (unobserved cells remain blank).
+
+   The outer IF keeps a period blank when an observation has not occurred. Otherwise divide the age-specific active count by original cohort size, guarded against zero size. In I2 the reference C2 shifts right to D2, E2 etc.; $B2 locks original-size column B but allows cohort row to change. A missing cell stays blank; an observed zero returns zero. Fill right to M2 and down to row 6.
+
+2. Format as Percentage; apply conditional formatting colour scale to I2:M6 with fixed limits 0–1, leaving blanks uncoloured. Check no active count exceeds original size, and survival is nonincreasing in this scenario.
+
+   Select I2:M6, Home → Number → Percentage. Conditional Formatting → New Rule → 2-Color Scale, set Type Number, minimum 0 and maximum 1. Confirm how your Excel edition treats formula-returned empty strings. If coloured, add a higher-priority blank rule or colour only observed cells so unavailable periods remain distinguishable.
+
+3. For age 1 overall, compute `=SUM(D2:D5)/SUM(B2:B5)`; include only observed cohorts. For general formula, use SUMIF(D2:D6,"<>",B2:B6) as denominator with SUM of observed active.
+
+   For age 1 divide active counts of Jan–Apr by their starting sizes, excluding May. SUMIF with criterion "<>" selects nonblank observed age cells, including observed zero, for its original-size sum_range. Check the source has genuinely empty unobserved cells. Do not count an unobserved cohort in the denominator.
+
+4. Chart retention by age for Jan–Apr only where observed; do not fill absent observations with zeros.
+
+   For each cohort, select its observed age headings and rates, Insert → Line and add other cohorts via Select Data. If constructing separate series with blanks at end, use hidden/empty cells as gaps and inspect the chart; do not connect beyond observed ages or fill missing ages with zero.
+
+### Check your work
+
+January age 2 = 70%, February age 2 = 75%, March age 2 = 81.25%. Age 1 pooled retention = (80+102+72+120)/(100+120+80+150) = 83.11%. May has no age-1 observation.
+
+## Results and interpretation
+
+![Cohort-age retention heatmap; grey squares are not yet observed.](figures/29.png){fig-alt="Cohort-age retention heatmap; grey squares are not yet observed." width="95%"}
+
+Newer cohorts appear to retain better at the same tenure in some comparisons, but changes in acquisition mix, onboarding, pricing or seasonality could explain patterns. Later columns have fewer observed cohorts; do not compare diagonal calendar observations as if tenure were constant.
+
+## Assumptions and limitations
+
+- Do not impute unobserved future periods as zero.
+- Cohort composition, eligibility and definitions can differ across time.
+- For noncontractual activity, users may return after inactivity, so rates can rise; this is not survival.
+- A descriptive pattern cannot establish that an onboarding change caused retention.
+
+
+
+## Exercises
+
+1. Calculate February age 3.
+2. Compare March and January age 1.
+3. Why is April age 3 blank and not 0%?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. 78/120 = 65%. 2. 90% versus 80%. 3. The follow-up period has not yet occurred in the observation window.
+
+</details>
+
+## Chapter summary
+
+- Align by time since acquisition.
+- Use original cohort denominators and distinguish missing from zero.
+- Compare retention with product, pricing and acquisition context.

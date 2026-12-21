@@ -1,0 +1,25 @@
+:root {
+  --bs-body-font-family: Georgia, Cambria, "Times New Roman", serif;
+  --bs-body-font-size: 1.05rem;
+  --bs-body-line-height: 1.75;
+  --bs-link-color: #24587a;
+  --bs-link-hover-color: #153d57;
+  --bs-body-color: #24303b;
+}
+h1,h2,h3,h4 { font-family: Georgia, Cambria, serif; font-weight: 600; color: #243849; }
+h1 { font-size: 2.15rem; line-height: 1.2; }
+h2 { margin-top: 2.25rem; padding-bottom: .35rem; border-bottom: 1px solid #dbe1e6; }
+h3 { margin-top: 1.5rem; font-size: 1.27rem; }
+p,li { line-height: 1.75; }
+nav, .sidebar, #quarto-margin-sidebar, .page-navigation, .navbar, .quarto-title-meta { font-family: system-ui, sans-serif; }
+.sidebar-item { line-height: 1.45; font-size: .86rem; }
+.sidebar-title { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; }
+table { font-variant-numeric: tabular-nums; font-size: .93rem; }
+table thead { background: #f1f4f6; }
+figure { margin: 1.6rem auto; }
+figure img { max-width: 100%; height: auto; }
+figcaption { color: #4e6071; font: .85rem/1.5 system-ui,sans-serif; }
+details { background: #f6f8fa; border-left: 3px solid #547b98; padding: .8rem 1rem; margin: 1rem 0; }
+summary { color: #254f70; font-weight: 600; cursor: pointer; }
+code { overflow-wrap: anywhere; font-size: .88em; color: #214d6c; background: #eef2f4; padding: .1em .23em; border-radius: 2px; }
+.quarto-title-block .title { font-size: clamp(1.9rem,4vw,2.7rem); line-height: 1.2; }

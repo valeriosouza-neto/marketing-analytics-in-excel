@@ -1,0 +1,94 @@
+# The Bass diffusion model
+
+**Analytical question:** How might a new product spread through a potential market?
+
+**Curriculum source:** Paper-inspired: Exercise 8; Bass (1969). The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Identify market potential and innovation/imitation parameters.
+- Calculate new and cumulative adopters period by period.
+- Compare diffusion scenarios and distinguish model curves from observed forecasts.
+
+## Conceptual foundations
+
+A new service may initially attract consumers independently of prior adopters, then grow as others learn from existing adopters. The Bass model formalises these two mechanisms in a parsimonious model of first-time adoption. It is particularly instructive because simple assumptions generate non-linear patterns.
+
+## Measurement and calculation
+
+Let m be total market potential, p the innovation coefficient, q the imitation coefficient, and Nₜ₋₁ cumulative prior adopters. Discrete approximation: new adopters nₜ = (p + q·Nₜ₋₁/m)·(m−Nₜ₋₁). Update Nₜ = Nₜ₋₁ + nₜ. The first period uses the initial cumulative adopters; constrain increments to the remaining market and nonnegative plausible parameters. Parameters reflect a model mechanism, not direct measurements of advertising effects.
+
+$$
+n_t=\left(p+q\frac{N_{t-1}}{m}\right)(m-N_{t-1}),\quad N_t=N_{t-1}+n_t
+$$
+
+## Excel application
+
+[Download the practice dataset](data/12-bass-diffusion.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Scenario | Market_potential | Innovation_p | Imitation_q | Initial_adopters |
+| --- | --- | --- | --- | --- |
+| Base | 10000 | 0.03 | 0.38 | 0 |
+| Slow_seed | 10000 | 0.005 | 0.5 | 0 |
+| Fast_innovation | 10000 | 0.08 | 0.15 | 0 |
+| Preseeded | 10000 | 0.03 | 0.38 | 1000 |
+
+### Procedure in Excel
+
+1. Use the first row (Base) as inputs B2:E2. In G1:I1 write Period, New_adopters, Cumulative. G2=0, H2=0, I2 `=$E$2`.
+
+   The market potential B2 is the maximum adoption pool, C2 the innovation parameter, D2 imitation, E2 initial adopters. Period 0 has no new adoption because the seed already exists. I2 references the seed; entering the formula rather than a fixed value ensures the model updates.
+
+2. G3 `=G2+1`; H3 `=MIN($B$2-I2,MAX(0,($C$2+$D$2*I2/$B$2)*($B$2-I2)))`; I3 `=I2+H3`. Copy G3:I3 through row 32 (period 30).
+
+   G3 increments time by one. In H3, I2/$B$2 is the previously adopted fraction; C2 plus D2 times that fraction is the adoption tendency; multiply by remaining potential B2−I2. MAX(0,...) prevents negative adoption under the illustrated scenarios; MIN limits new adoption to those still eligible. I3 adds new to cumulative. For period 1 with no seed the result is .03×10,000=300; period 2 is 401.58. Enter the three row-3 formulas, select G3:I32, and Home → Fill → Down. Do not round intermediate expected counts.
+
+3. Create three more blocks, adapting B2:E2 to B3:E3, B4:E4 and B5:E5 respectively; check all references.
+
+   Use three blocks with separate columns for each scenario; replace the dollar-locked input row in each formula with its scenario row. Check period 0 seed and period 1 calculations separately. The fill handle cannot automatically change an intentionally fixed reference.
+
+4. Insert a line chart of cumulative adoption for all scenarios. In another line chart compare period-by-period new adopters (exclude the initial seed from new adoption).
+
+   Select period and cumulative columns for Base, Insert → Line; Chart Design → Select Data → Add each scenario with the same period labels. Repeat for new adopters. The total-to-date curve is distinct from the flow of new adopters during each period.
+
+### Check your work
+
+Base period 1: (0.03 + 0.38 × 0/10,000) × 10,000 = 300. Period 2: (0.03 + 0.38 × 300/10,000) × 9,700 = 401.58. Cumulative period 2 = 701.58. Preseeded period 1: (0.03 + 0.38×0.1)×9,000 = 612 new adopters.
+
+## Results and interpretation
+
+![Bass scenarios: cumulative adoption and period-by-period new adoption.](figures/12.png){fig-alt="Bass scenarios: cumulative adoption and period-by-period new adoption." width="95%"}
+
+The cumulative curve approaches the assumed market potential. New adoption may rise before falling as fewer potential buyers remain. Innovation affects early adoption, imitation increases the role of previously adopted customers, and initial seeding changes the starting point. The panels make the stock (cumulative) and flow (new) distinction visible.
+
+## Assumptions and limitations
+
+- The simple model does not account for repeat purchases, competing products, shocks or changing market size.
+- Parameters need calibration from data for genuine forecasting; the supplied values are illustrative.
+- A similar cumulative curve can arise from different underlying mechanisms.
+- Never infer the causal effect of advertising merely from a fitted p.
+
+
+
+## Exercises
+
+1. Calculate new adopters at N=2,000 under the base scenario.
+2. What happens to new adoption when N approaches m?
+3. Explain what a higher q changes and what it cannot prove.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. (0.03 + 0.38×0.2)×8,000 = 848. 2. Remaining non-adopters decline and new adoption approaches zero. 3. The modeled dependence on prior adoption increases; it does not prove word-of-mouth causally drove real purchases.
+
+</details>
+
+## Chapter summary
+
+- Distinguish new adoption from cumulative adoption.
+- Simulate the model recursively.
+- Use plausible assumptions and validate predictions on independent data.

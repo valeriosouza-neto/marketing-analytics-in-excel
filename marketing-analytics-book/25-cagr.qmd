@@ -1,0 +1,95 @@
+# Compound annual growth rate (CAGR)
+
+**Analytical question:** What constant annual growth rate connects the first and last observed values?
+
+**Curriculum source:** Extension: multi-period growth. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Calculate CAGR using the number of elapsed periods.
+- Distinguish compound growth from arithmetic mean annual growth.
+- Interpret CAGR alongside the actual trajectory.
+
+## Conceptual foundations
+
+CAGR expresses a smooth constant annual growth rate that would turn the starting value into the ending value. It is a summary of endpoints, not the path or a forecast. A volatile business can have the same CAGR as a steady business.
+
+## Measurement and calculation
+
+CAGR = (ending / starting)^(1/n) − 1, where n is the number of elapsed years. Starting and ending values should be positive for the usual conventional interpretation. From 2022 to 2026 there are four elapsed years, not five observations.
+
+$$
+\operatorname{CAGR}=\left(\frac{V_{\mathrm{end}}}{V_{\mathrm{start}}}\right)^{1/n}-1
+$$
+
+## Excel application
+
+[Download the practice dataset](data/25-cagr.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Year | Sales |
+| --- | --- |
+| 2022 | 100000 |
+| 2023 | 80000 |
+| 2024 | 140000 |
+| 2025 | 125000 |
+| 2026 | 160000 |
+
+### Procedure in Excel
+
+1. C1 Annual_growth; leave C2 blank as there is no prior year. C3 `=IF(B2>0,B3/B2-1,"")`; fill to C6.
+
+   Annual growth compares adjacent sales values: 80,000/100,000−1=−20%. The first year has no prior year, so C2 remains blank. Select C3:C6 and fill down; the relative references move to the next adjacent pair.
+
+2. E1 CAGR; E2 `=IF(AND(B2>0,B6>0,A6>A2),(B6/B2)^(1/(A6-A2))-1,"")`.
+
+   CAGR raises final/initial sales to the reciprocal of the elapsed years (2026−2022=4), then subtracts 1. The ^ operator denotes exponentiation; AND checks both values and the time interval are positive. Use `=(160000/100000)^(1/4)-1` as an arithmetic check: about .1247. Format E2 as Percentage.
+
+3. D1 Smooth_path; D2 `=$B$2*(1+$E$2)^(A2-$A$2)`; fill down.
+
+   The smooth path starts at B2 in the base year. For each year raise 1+CAGR to elapsed years and multiply by beginning sales. $ locks starting sales, CAGR and starting year while A2 changes. Fill D2:D6 and confirm the final value matches 160,000 within arithmetic precision.
+
+4. Compare E2 with `=AVERAGE(C3:C6)`. Plot actual sales and smooth equivalent on a line chart. Format rates as percentages.
+
+   AVERAGE gives the arithmetic mean of yearly rates; it does not recreate compounded ending sales. Select year and actual/smooth sales columns, Insert → Line, distinguishing actual values from an illustrative equivalent growth path. Label monetary units and years.
+
+### Check your work
+
+CAGR = (160,000/100,000)^(1/4)−1 = 12.47%. Actual annual growth rates are −20%, +75%, −10.71% and +28%. Their arithmetic mean is about 18.07%, not the CAGR.
+
+## Results and interpretation
+
+![The smoothed CAGR path hides substantial variation in actual annual sales.](figures/25.png){fig-alt="The smoothed CAGR path hides substantial variation in actual annual sales." width="95%"}
+
+The smooth growth line ends exactly at the observed final value but hides the substantial drawdown and recovery. CAGR is useful for endpoint comparison over aligned periods, but not for describing year-to-year volatility or predicting the next year.
+
+## Assumptions and limitations
+
+- Do not use standard CAGR for zero or negative baselines without a defensible alternative.
+- CAGR ignores intermediate fluctuations and cash flows.
+- Compare identical elapsed periods and units, including currency and inflation conventions.
+- Avoid treating historical growth as guaranteed future growth.
+
+
+
+## Exercises
+
+1. Starting sales $50,000 reach $72,000 in two years. Calculate CAGR.
+2. If CAGR is 10% for three years on $100,000, what is final sales?
+3. What additional summary describes risk/volatility?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. (72/50)^(.5)−1 = 20%. 2. $133,100. 3. Year-by-year growth, standard deviation, maximum decline or a full time series.
+
+</details>
+
+## Chapter summary
+
+- Count elapsed years correctly.
+- CAGR connects endpoints by compounding.
+- Always show actual time-series patterns.

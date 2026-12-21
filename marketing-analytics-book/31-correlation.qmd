@@ -1,0 +1,100 @@
+# Correlation analysis
+
+**Analytical question:** Are two numerical variables associated, and what does the association mean?
+
+**Curriculum source:** Extension: interpreting associations. The example data in this chapter are synthetic and independently designed for this book.
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+- Calculate Pearson correlation and interpret sign and magnitude.
+- Use a scatterplot to identify outliers, nonlinearity and range restriction.
+- Distinguish Pearson and Spearman correlation and avoid causal interpretation.
+
+## Conceptual foundations
+
+Correlation measures the degree of association between two variables. Pearson correlation measures linear association on a scale from −1 to +1. Positive correlation means higher values tend to co-occur; negative means one tends to decrease as the other increases. A zero correlation does not establish independence; a curved relationship can have zero linear correlation.
+
+## Measurement and calculation
+
+Pearson r = covariance(X,Y)/(SD(X) × SD(Y)), using consistent sample definitions. In Excel `=CORREL(x_range,y_range)`. Spearman rank correlation applies Pearson correlation to ranked values (use RANK.AVG to handle tied observations). r² is proportion of variance explained by a simple linear regression with intercept, not percentage causation.
+
+$$
+r=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum_i(x_i-\bar{x})^2\sum_i(y_i-\bar{y})^2}}
+$$
+
+## Excel application
+
+[Download the practice dataset](data/31-correlation.csv).
+
+Open the CSV in Excel, check the column types, and **save a working copy as an Excel workbook (.xlsx)** before entering formulas. Keep row 1 as the header; the first data row is row 2. Formulas in this book use English Excel function names and comma separators. In some locales Excel requires semicolons instead.
+
+| Advertising_hours | Weekly_leads_hundreds |
+| --- | --- |
+| 1 | 2.4 |
+| 2 | 2.7 |
+| 3 | 3.7 |
+| 4 | 3.3 |
+| 5 | 4.1 |
+| 6 | 4.6 |
+| 7 | 4.3 |
+| 8 | 5.4 |
+| 9 | 5.1 |
+| 10 | 6 |
+
+### Procedure in Excel
+
+1. Check one row represents an independent observation and both measurements are available. Select A:B and insert Scatter (not a connected line chart).
+
+   Each row pairs advertising hours with weekly leads measured in hundreds. Select A1:B11, Insert → Scatter with only markers. A scatter chart reveals curvature, outliers or clustering that a correlation coefficient alone cannot show.
+
+2. D2 `=CORREL(A2:A11,B2:B11)`. D3 `=D2^2`.
+
+   CORREL measures the Pearson correlation between two equal-length numeric arrays. Select D2, click fx or Formulas → Insert Function, search CORREL; choose A2:A11 as Array1 and B2:B11 as Array2. r near +1 indicates a strong positive linear association. Squaring r produces r²; with a simple OLS regression containing an intercept it equals R², but r² discards direction.
+
+3. C1 X_rank; C2 `=RANK.AVG(A2,$A$2:$A$11,1)`; E1 Y_rank; E2 `=RANK.AVG(B2,$B$2:$B$11,1)`; fill down. F2 `=CORREL(C2:C11,E2:E11)` for Spearman.
+
+   RANK.AVG assigns each value its ascending rank (argument 1) and gives tied values their mean rank. The fixed reference range ensures every row is ranked against the same dataset; relative A2 or B2 changes with the row. Fill C2:C11 and E2:E11, then correlate the ranks. The result is Spearman's rank correlation. Inspect paired missingness before ranking.
+
+4. For an illustrative two-sided Pearson test under independent paired observations and usual bivariate-normal null assumptions: n=COUNT(A2:A11); t=r*SQRT((n-2)/(1-r^2)); p=`=T.DIST.2T(ABS(t_cell),n_cell-2)`. Test only with an appropriate sampling design and check missing pairs.
+
+   Use G2 for n: `=COUNT(A2:A11)` after confirming both columns have ten complete pairs. H2: `=D2*SQRT((G2-2)/(1-D2^2))` computes the Pearson test statistic; I2: `=T.DIST.2T(ABS(H2),G2-2)` returns a two-sided tail probability with n−2 degrees of freedom. ABS removes the sign because the test uses both tails; SQRT is a square root. Use only with appropriate independent pairs and null assumptions; a small p-value does not imply causation or managerial importance.
+
+### Check your work
+
+Pearson r ≈ 0.964; r² ≈ 0.930. Spearman ≈ 0.964. With n=10, the conventional two-sided Pearson test p ≈ 0.00001 under its assumptions. These are synthetic observations.
+
+## Results and interpretation
+
+![Advertising hours and leads exhibit an illustrative positive association.](figures/31.png){fig-alt="Advertising hours and leads exhibit an illustrative positive association." width="95%"}
+
+The points show a positive approximately linear association: observations with more advertising hours generally show more leads. This does not establish advertising caused the increase. An underlying demand trend, campaign targeting or other variables might drive both. In repeated weekly observations, time-series dependence would require a method that accounts for it.
+
+## Assumptions and limitations
+
+- Correlation is sensitive to influential observations, nonlinearity and measurement error.
+- No universally correct labels such as weak/strong apply in every context.
+- A significance test assumes a suitable sample and independence; clustered/repeated data violate that simple calculation.
+- A pooled association can differ from within-group associations.
+
+**Reporting example:** “In this synthetic sample of ten observations, advertising hours and leads were positively associated (Pearson r ≈ 0.96). The descriptive result does not establish a causal effect.”
+
+## Exercises
+
+1. What does r = −0.70 describe?
+2. Can r equal 0 with a deterministic U-shaped pattern?
+3. How would you investigate a possible common cause?
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+1. A negative linear association of magnitude 0.70. 2. Yes; linear correlation may cancel symmetric curvature. 3. Plot by time/group, measure confounders and use a research design or random intervention if causal inference is the goal.
+
+</details>
+
+## Chapter summary
+
+- Inspect scatterplots before reporting a coefficient.
+- Pearson measures linear and Spearman monotonic association.
+- Neither establishes causation.
