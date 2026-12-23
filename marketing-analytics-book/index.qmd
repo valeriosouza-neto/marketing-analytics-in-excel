@@ -15,7 +15,7 @@ citation:
 **Marketing Analytics: From Numbers to Decisions**  
 *A practical Excel-first book for marketing, tourism and service management students*
 
-**Author:** Valério Rodrigues de Souza Neto  
+**Author:** Valério Souza-NetoNeto  
 **December 2026**
 
 ## Scope and objectives
@@ -23,8 +23,6 @@ citation:
 Marketing decisions increasingly depend on quantitative evidence. Yet knowing which button to press in Excel is not the same as understanding what a number means. A marketing analyst must know **the measure, its purpose, its calculation, the conclusions supported by evidence and the remaining uncertainty**.
 
 This book develops that competence progressively, combining practical spreadsheet skills, marketing concepts, worked examples and critical interpretations. It is suitable for undergraduate marketing and business analytics, introductory tourism and hospitality management, and postgraduate refreshers. No programming is required.
-
-## Relationship to previous scholarship
 
 The first twenty chapters are an **instructional adaptation and expansion** inspired by Weathers and Swain (2024), *A scaffolded learning approach to increasing student comfort with Microsoft Excel*, and its 59-page online supplementary appendix. Their course introduces spreadsheet skills through fourteen exercises and a consumer viewing project. This book does not reproduce their assignments or original course datasets. It builds new synthetic examples, explanatory material, figures, calculations and interpretation activities.
 
@@ -52,7 +50,7 @@ Begin with the [introductory overview](introduction.qmd), then Chapters 1 and 2 
 
 For Excel's Mac version, menu wording and ribbon options may differ. Where a feature cannot be used, reproduce the calculation with a standard formula or PivotTable and explain the difference. If regional settings use decimal commas or semicolon argument separators, adapt formulas accordingly. Save as .xlsx before creating formulas, PivotTables or charts.
 
-## Curriculum
+## Curriculum of this Book
 
 - **Part I — Spreadsheet and descriptive foundations:** data quality, formulas, descriptive metrics, sales productivity.
 - **Part II — Market and brand performance:** revenue, market share, growth, portfolio analysis, positioning.
