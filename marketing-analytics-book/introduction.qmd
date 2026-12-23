@@ -102,16 +102,43 @@ Each linked chapter provides a definition, worked example, Excel implementation,
 
 ## Measurement before calculation
 
-A metric's name does not fully specify its definition. Document the following before starting an analysis:
+A metric's name does not fully specify its definition. Before performing a calculation, analysts must understand what is being measured, how it is measured and under which conditions the results can be meaningfully interpreted.
 
-- **Observation:** What does one row represent: customer, order, visit, brand, territory or period?
-- **Numerator and denominator:** What is counted in each? Do they refer to the same population and time?
-- **Units:** Dollars, people, units sold, rates recorded as fractions, or percentage points?
-- **Reference:** Prior period, competitor, control group, target or baseline?
-- **Assumptions:** Which inputs are observed, estimated or hypothetical?
-- **Inference:** Is the result descriptive, predictive or supported by a design capable of identifying causal effects?
+Document the following before starting an analysis:
 
-For example, a campaign's conversion rate changes from 8% to 11%. The absolute difference is 3 percentage points; the relative change is 37.5%. Neither tells us by itself whether the campaign caused the improvement, whether it will persist, or whether the additional conversion value exceeds its cost.
+- **Unit of observation:** What does one row represent: a customer, order, visit, brand, territory or period?
+- **Numerator and denominator:** What is counted in each? Do they refer to the same population and time period?
+- **Units of measurement:** Are the results expressed in dollars, people, units sold, percentages or percentage points?
+- **Reference point:** Is the comparison based on a prior period, competitor, control group, target or baseline?
+- **Assumptions:** Which inputs are directly observed, estimated or hypothetical? Under what conditions is the calculation valid?
+- **Inference:** What conclusions can reasonably be drawn from the available evidence?
+
+### From calculation to interpretation
+
+Consider a marketing campaign whose conversion rate increased from 8% to 11%.
+
+Two calculations can describe this change:
+
+- **Absolute change:** 11% − 8% = 3 percentage points.
+- **Relative change:** (11% − 8%) / 8% × 100 = 37.5%.
+
+Both calculations are correct, but they communicate different aspects of the same result.
+
+Assuming that conversion was defined and measured consistently across the two periods, the observed increase provides an initial indication of improved conversion performance. The difference corresponds to approximately three more conversions per 100 visitors in the second period. This does not establish that the marketing campaign caused the improvement. Establishing a cause-and-effect relationship requires appropriate causal methods and research designs, which we will explore in later chapters. 
+
+From a managerial perspective, this finding provides a starting point for further investigation and decision-making. To develop a more robust interpretation of the observed improvement, analysts should consider the following:
+
+- **Sample size and uncertainty:** How many visitors were observed in each period? An increase based on thousands of observations may provide more precise evidence than one based on a small number of visitors.
+- **Comparability:** Were the audiences, measurement procedures and market conditions sufficiently comparable?
+- **Causal attribution:** Can the improvement reasonably be attributed to the campaign, or might other factors, such as seasonality, pricing or changes in customer composition, explain it?
+- **Economic relevance:** Did the additional conversions generate sufficient contribution to justify the campaign expenditure?
+- **Persistence:** Is the improvement sustained over time, or does it reflect a temporary fluctuation?
+
+These questions illustrate how a simple marketing metric can lead to several complementary analyses. Descriptive statistics help characterise observed performance; A/B testing can support causal attribution; statistical inference helps quantify uncertainty; return on investment assesses economic relevance; and time-series analysis helps examine persistence.
+
+The purpose of marketing analytics is therefore not merely to produce numerical results, but to develop interpretations that are proportionate to the available evidence and useful for decision-making.
+
+Throughout this book, we will develop the analytical tools needed to move progressively from calculation and description to comparison, explanation, prediction, evaluation, and managerial decision-making.
 
 ## Learning sequence and conventions
 
