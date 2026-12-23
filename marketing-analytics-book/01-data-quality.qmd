@@ -15,13 +15,73 @@ By the end of this chapter, you should be able to:
 
 ## Conceptual foundations
 
-Imagine a tourism retailer recording monthly sales, store size and customer feedback. A misplaced decimal or a score outside the permitted scale can change a ranking. Before calculating anything, identify the **unit of observation**: here, one store. A variable records a property of that observation. Numerical variables can be counts or measured quantities; categorical variables describe groups. An identifier is a label, not a quantity to average.
+The quality of an analytical result depends not only on the appropriateness of the analytical method but also on the quality of the data used. Even a sophisticated statistical technique can produce misleading results when applied to inaccurate, incomplete, inconsistent or poorly organised data.
 
-A tidy table has one header, one record per row, consistent units, no merged cells, and no subtotals mixed into raw records. Preserve an untouched copy of the input; keep corrections in a separate working sheet and record their reason.
+Data preparation encompasses several interconnected activities that precede formal analysis:
+
+- **Data organisation:** Structuring observations and variables in a consistent and accessible format.
+- **Data validation:** Assessing whether recorded values comply with predefined rules, measurement scales and acceptable formats.
+- **Data cleaning:** Identifying, investigating and addressing errors, inconsistencies and duplicate records.
+- **Missing data management:** Identifying unavailable observations, investigating potential reasons for their absence and determining an appropriate treatment.
+- **Outlier management:** Identifying unusually high or low observations and assessing whether they represent measurement errors or genuine phenomena.
+- **Data transformation:** Modifying the format, scale or structure of variables to facilitate analysis, such as standardising currencies, converting dates or calculating derived variables.
+- **Data quality assessment:** Evaluating whether the available data are sufficiently accurate, complete, consistent and relevant to address the analytical question.
+
+These activities vary in complexity. For example, missing data management may involve advanced statistical techniques such as multiple imputation, while outlier management may require statistical diagnostics and substantive knowledge of the phenomenon under investigation.
+
+For the sake of simplicity, this introductory chapter focuses on the fundamental principles of data organisation, cleaning and validation using Microsoft Excel.
+
+### Understanding observations and variables
+
+Imagine a tourism retailer recording monthly sales, store size and customer feedback. A misplaced decimal, an incorrectly recorded store identifier or a satisfaction score outside the permitted scale can affect the conclusions drawn from the analysis.
+
+Before performing calculations, identify the **unit of observation**, which refers to the entity represented by each row. In this example, each observation represents an individual store.
+
+A **variable** represents a characteristic of that observation. Variables can generally be classified as:
+
+- **Numerical variables:** Quantities that can be counted or measured, such as sales revenue, store area or number of customers.
+- **Categorical variables:** Characteristics that classify observations into groups, such as store location, product category or customer segment.
+- **Identifiers:** Labels used to distinguish individual observations, such as store codes or customer identification numbers. Although identifiers may contain numbers, they are not quantities that should be averaged or summed.
+
+A well-organised dataset typically follows several fundamental principles:
+
+- Each row represents one observation.
+- Each column represents one variable.
+- Each cell contains a single value.
+- Column names are meaningful and consistent.
+- Units of measurement are consistent within each variable.
+- Merged cells and manually inserted subtotals are avoided within the raw dataset.
+
+Preserve an untouched copy of the original data. Perform cleaning and transformations in a separate working file and document any decisions that modify the original records.
 
 ## Measurement and calculation
 
-**Validation** enforces a rule at entry; **cleaning** investigates data already collected. Missing is not the same as zero. For a valid 1–7 satisfaction scale, neither 0 nor 9 is permissible, while a blank means there is no recorded score. Investigate before correcting or excluding. Use unique identifiers to check duplication; do not assume that two customers with identical values are the same person.
+Data validation and data cleaning serve related but distinct purposes. Validation establishes rules that data should satisfy, whereas cleaning investigates and addresses problems identified in existing records.
+
+Consider a customer satisfaction scale ranging from 1 to 7.
+
+| Recorded value | Classification | Recommended action |
+|---|---|---|
+| 5 | Valid | Retain the observation. |
+| 7 | Valid | Retain the observation; the highest permissible score is not necessarily an outlier. |
+| 9 | Invalid | Investigate the original source before correcting or excluding the value. |
+| 0 | Invalid | Investigate whether zero represents an error or an incorrectly coded missing value. |
+| Blank | Missing | Investigate why the observation is unavailable. |
+
+An invalid value violates the measurement rules established for a variable. An unusual value, by contrast, may satisfy those rules but differ substantially from other observations.
+
+For example, a store reporting monthly revenue of $100,000 when most comparable stores report approximately $20,000 may warrant investigation. However, the difference could reflect a successful promotional campaign, a larger customer base or a genuinely exceptional month.
+
+Automatically removing unusual observations may distort the dataset and eliminate meaningful information about consumer behaviour or business performance.
+
+Similarly, missing observations should not automatically be replaced with zero. A missing satisfaction score indicates that no score was recorded, whereas zero may represent an actual measured quantity in other contexts.
+
+Before correcting, replacing or excluding any observation, analysts should consider:
+
+- Whether the original value can be verified.
+- Whether the apparent problem reflects a recording error or a genuine phenomenon.
+- How the proposed treatment might affect subsequent calculations.
+- Whether the decision can be transparently documented and reproduced.
 
 ## Excel application
 
@@ -52,7 +112,7 @@ Open the CSV in Excel, check the column types, and **save a working copy as an E
 
    Use the Name Box to the left of the formula bar: type F2:F7 and press Enter. On the Data tab choose Data Validation; under Settings choose Whole number, between, minimum 1, maximum 7. Under Error Alert choose Stop. This prevents many future invalid entries, but does not retroactively repair the existing score of 9. Set Ignore blank according to the measurement protocol.
 
-4. Add G1: Data_check. In G2 enter `=IF(F2="","Missing",IF(AND(ISNUMBER(F2),F2>=1,F2<=7),"Valid","Investigate"))`; fill through G7.
+4. Add G1: Data_check. In G2 enter `=IF(F2="","Missing",IF(ISNUMBER(F2),IF(AND(F2>=1,F2<=7,F2=INT(F2)),"Valid","Investigate"),"Investigate"))`; fill through G7.
 
    The first IF tests whether F2 is empty and labels it Missing. If not, AND tests three conditions simultaneously: the entry must be numeric, at least 1, and at most 7. The inner IF labels all three true conditions Valid and other entries Investigate. Enter the formula into G2, not G1 (the label). To copy, select G2:G7 and choose Home → Fill → Down, or drag the small square at G2's bottom-right corner.
 
@@ -68,16 +128,33 @@ S03 has an invalid value, S04 has a missing value, and four scores are valid. Th
 
 ![Four valid scores, one missing score and one out-of-range score.](figures/01.png){fig-alt="Four valid scores, one missing score and one out-of-range score." width="95%"}
 
-The chart counts validity statuses, not customer satisfaction. It makes the different problems visible so you can investigate their sources. A valid score is not necessarily a truthful measure: validity rules cannot detect a valid number entered for the wrong store.
+The data quality assessment identifies four valid satisfaction scores, one missing score and one invalid score. Therefore, two of the six observations require further consideration before satisfaction can be analysed.
+
+This does not necessarily mean that the two stores should be removed from the entire dataset. Their revenue and store area measurements may still be suitable for other analytical purposes.
+
+From a managerial perspective, the assessment provides an initial indication of the completeness and conformity of the recorded satisfaction data. Before comparing customer satisfaction across stores, the analyst should investigate the missing and invalid values and determine an appropriate treatment.
+
+Importantly, passing a validation rule does not guarantee measurement accuracy. A satisfaction score of 5 may be permissible but could still have been incorrectly recorded or attributed to the wrong store.
+
+Data quality assessment is therefore an ongoing process rather than a single task performed before analysis.
 
 ## Assumptions and limitations
 
-- A missing value is not automatically zero.
-- An unusually high but permissible sale may be genuine; check the source rather than deleting it.
-- Filters hide records rather than delete them, and many ordinary formulas still include hidden rows.
-- If the original data cannot be verified, document how you handled the problem.
+### Assumptions
 
+- The dataset accurately represents the intended units of observation.
+- Variables are defined and measured consistently across observations.
+- Valid ranges and formats are established according to the original measurement procedures.
+- Data cleaning decisions are informed by both analytical reasoning and knowledge of the phenomenon under investigation.
 
+### Limitations
+
+- A missing value does not necessarily represent zero. Its appropriate treatment depends on the reasons for its absence.
+- Unusually high or low observations may represent genuine phenomena rather than recording errors.
+- Passing a validation rule does not guarantee that a value was accurately recorded.
+- Filters hide records rather than delete them. Standard Excel functions may still include filtered observations in their calculations.
+- Data cleaning cannot resolve fundamental limitations in sampling, research design or measurement validity.
+- Decisions to correct, transform or exclude observations may influence subsequent analytical results and should therefore be documented.
 
 ## Exercises
 
@@ -93,6 +170,16 @@ The chart counts validity statuses, not customer satisfaction. It makes the diff
 3. Excel should reject the value if the Stop alert is active; validation detects rule violations, not accuracy within the allowed range.
 
 </details>
+
+## Supplementary learning resources
+
+### Data cleaning in Microsoft Excel
+
+For an additional practical demonstration of data cleaning techniques in Microsoft Excel, watch the following tutorial by [Kenji Explains](https://www.youtube.com/@KenjiExplains).
+
+**Master Data Cleaning Essentials on Excel in Just 10 Minutes**
+
+{{< video https://www.youtube.com/embed/jxq4-KSB_OA title="Master Data Cleaning Essentials on Excel in Just 10 Minutes" >}}
 
 ## Chapter summary
 
